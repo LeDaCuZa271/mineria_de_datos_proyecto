@@ -1,111 +1,58 @@
-# ==============================================================================
-# 1. Material local de referencia (no forma parte del repositorio entregable)
-# ==============================================================================
+# Material local de referencia de la materia (no subir al repositorio)
 Contenido/
 
-# ==============================================================================
-# 2. R, RStudio, credenciales y gestión de entornos
-# ==============================================================================
-.Rproj.user/
+# R, RStudio, Quarto y credenciales locales
 .Rhistory
 .RData
 .RDataTmp
-.Ruserdata
-*.Rcheck/
-.httr-oauth
+.Rproj.user/
+*.Ruserdata
 .Renviron
 .env
-
-# Entorno renv (en caso de activarse más adelante; renv.lock sí se versiona)
-renv/library/
-renv/local/
-renv/cellar/
-renv/lock/
-renv/python/
-renv/staging/
-
-# ==============================================================================
-# 3. Quarto y R Markdown (cachés y directorios temporales de renderizado)
-# ==============================================================================
-/.quarto/
-**/.quarto/
+.httr-oauth
 *_cache/
 *_files/
+.quarto/
+**/.quarto/
 
-# ==============================================================================
-# 4. Datos crudos, geoespaciales pesados y objetos binarios/comprimidos
-# ==============================================================================
-# Ignorar descargas originales en data/raw/, conservando estructura y guía
+# Datos crudos pesados (reproducibles vía scripts/01_descarga_datos.R)
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/README.md
 
-# Objetos serializados de R (.rds / .rda) ignorados por defecto para evitar binarios pesados.
-# Para versionar puntualmente un .rds liviano, descomenta y adapta una excepción con !:
-*.rds
-*.rda
-# !data/processed/nombre_archivo_liviano.rds
+# Capas intermedias pesadas (mientras data/processed/ sí queda versionado)
+data/interim/*.tif
+data/interim/*.tiff
+data/interim/*.gpkg
+data/interim/*.shp
+data/interim/*.shx
+data/interim/*.dbf
+data/interim/*.prj
+data/interim/*.cpg
+data/interim/*.rds
+# Para forzar una excepción puntual sobre un archivo ignorado, usar !:
+# !data/interim/ejemplo_liviano.rds
 
-# Ráster y mallas satelitales / climáticas
-*.tif
-*.tiff
-*.img
-*.nc
-*.hdf
-*.grd
-*.gri
-
-# Capas vectoriales geoespaciales (Shapefile + archivos auxiliares, GeoPackage, etc.)
-*.shp
-*.shx
-*.dbf
-*.prj
-*.sbn
-*.sbx
-*.cpg
-*.qpj
-*.shp.xml
-*.gpkg
-*.geojson
-*.kml
-*.kmz
-
-# Archivos comprimidos y bases tabulares binarias pesadas
+# Archivos comprimidos pesados sueltos
 *.zip
-*.rar
 *.7z
-*.tar
-*.gz
-*.sav
-*.dta
-*.parquet
-*.feather
+*.rar
 
-# ==============================================================================
-# 5. Archivos temporales de compilación LaTeX / PDF
-# ==============================================================================
+# Archivos temporales de LaTeX y sistema
 *.aux
 *.bbl
 *.bcf
 *.blg
-*.fdb_latexmk
-*.fls
-*.lof
 *.log
-*.lot
-*.nav
 *.out
-*.run.xml
-*.snm
-*.synctex.gz
 *.toc
-*.vrb
-*.xdv
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.run.xml
+*.synctex.gz
 missfont.log
-
-# ==============================================================================
-# 6. Archivos temporales del sistema operativo
-# ==============================================================================
 .DS_Store
 Thumbs.db
 Desktop.ini

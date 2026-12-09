@@ -1,101 +1,31 @@
-# Proyecto Final — Minería de Datos 1 (2026): Medición de Pobreza en Bolivia con Datos Censales y Satelitales
+# Del Censo a los Satélites en Bolivia: Pobreza Estructural (NBI) y Datos Geoespaciales
 
-Repositorio reproducible del proyecto final grupal (2 integrantes) de la materia **Minería de Datos 1 (2026)**, basado en la replicación y adaptación para Bolivia del estudio *"From the Census to Satellites: New Tools for Measuring Poverty in Ecuador"* (Peñafiel).
+Proyecto Final de **Minería de Datos 1** (MSc. Álvaro Limber Chirino Gutiérrez, 2026) — Modalidad grupal: Artículo de investigación reproducible + Dashboard interactivo.
 
----
+## Enlaces clave
+- **Repositorio público:** https://github.com/LeDaCuZa271/mineria_de_datos_proyecto.git
+- **Dashboard interactivo (público):** [Pendiente de publicación en GitHub Pages — Fase 4] (URL prevista: https://ledacuza271.github.io/mineria_de_datos_proyecto/)
+- **Revista objetivo:** Revista Estudiantil de la Sociedad Científica Estudiantil de Economía (SCEE)
+- **Normas para autores:** Estilo APA 7 y formato LaTeX institucional de la SCEE (`[Agregar enlace oficial o ruta a docs/normas_scee.txt]`)
+- **Artículo fuente:** `paper/articulo_scee.qmd` (bibliografía en `paper/references.bib`)
 
-## 1. Objetivo del proyecto
+## Autores y contribuciones (CRediT)
+- **Leandro David Cusicanqui Zárate:** Conceptualization, Data curation, Investigation, Software (ingesta, integración espacial y auditoría de calidad), Validation, Writing – original draft, Writing – review & editing.
+- **Estefanía Emily Benitez Salas:** Conceptualization, Formal analysis, Methodology, Software (ingeniería de características, PCA, clustering, modelos espaciales y dashboard), Validation, Visualization, Writing – original draft, Writing – review & editing.
 
-- **Objetivo general:** `[POR DEFINIR]`
-- **Objetivos específicos:** `[POR DEFINIR]`
-- **Unidad territorial de análisis en Bolivia:** `[POR DEFINIR]`
+## Flujo de trabajo (CRISP-DM)
+1. **Comprensión del negocio:** Adaptación crítica de Peñafiel (2026) a las 343 unidades municipales de Bolivia (CPV-2024).
+2. **Comprensión de los datos:** `scripts/01_descarga_datos.R` y `scripts/02_integracion_nbi.R`.
+3. **Preparación de los datos:** `scripts/03_calidad_anomalias.R` y `scripts/04_ingenieria_eda.R`.
+4. **Modelado:** `scripts/05_pca_clustering.R` y `scripts/06_modelos_espaciales.R`.
+5. **Evaluación:** Validación interna y fuera de muestra (*k-Fold CV*, *Bootstrap*, silueta, correlación cofenética y diagnósticos espaciales).
+6. **Despliegue:** `dashboard/index.qmd` → `docs/index.html` y `paper/articulo_scee.qmd`.
 
----
+## Reproducibilidad
+1. Abrir `mineria_de_datos_proyecto.Rproj`.
+2. Ejecutar `source("scripts/00_setup_entorno.R")` para verificar dependencias.
+3. Ejecutar secuencialmente los scripts `01_` a `07_` en la carpeta `scripts/`.
+4. Compilar el dashboard (`quarto render dashboard/index.qmd`) y el artículo (`quarto render paper/articulo_scee.qmd`).
 
-## 2. Flujo de trabajo metodológico
-
-- **Marco de trabajo adoptado:** `[POR DEFINIR: CRISP-DM / KDD / OSEMN]`
-- **Métodos de la materia integrados:** `[POR DEFINIR]`
-- **Descripción resumida de etapas:**
-  1. `[POR DEFINIR]`
-  2. `[POR DEFINIR]`
-  3. `[POR DEFINIR]`
-
----
-
-## 3. Artículo científico y revista objetivo
-
-- **Revista objetivo:** `[POR DEFINIR]`
-- **Enlace a normas para autores:** `[POR DEFINIR]`
-- **Formato fuente del manuscrito:** `[POR DEFINIR: .qmd (Quarto) / .rmd (R Markdown - rticles)]`
-- **Compilación final a PDF:** `[POR DEFINIR / Overleaf]` (límite máximo grupal: 15 páginas; resumen <= 250 palabras)
-
----
-
-## 4. Dashboard interactivo
-
-- **Plataforma:** `[POR DEFINIR: flexdashboard / otro]`
-- **Enlace público al dashboard desplegado:** `[POR DEFINIR]`
-
----
-
-## 5. Estructura del repositorio
-
-```text
-.
-├── data/
-│   ├── raw/            # Datos originales descargados (solo lectura; archivos pesados ignorados en Git)
-│   └── processed/      # Tablas limpias, capas espaciales integradas y matriz final de modelado
-├── R/                  # Scripts de R numerados por etapa y reproducibles
-├── dashboard/          # Código fuente del dashboard interactivo
-├── paper/              # Manuscrito (.qmd o .rmd), references.bib, plantilla de revista y figuras
-├── output/
-│   ├── figures/        # Figuras generadas por script
-│   └── tables/         # Tablas generadas por script
-├── docs/
-│   └── ai_usage_log.md # Bitácora transparente de uso de herramientas de IA
-├── GEMINI.md           # Reglas operativas y de reproducibilidad del workspace
-└── README.md           # Documentación general y guía de reproducción
-```
-
----
-
-## 6. Instrucciones de reproducción
-
-1. **Requisitos de software y paquetes:**
-   - R (`>= 4.6.x`) y Quarto / R Markdown: `[POR DEFINIR lista exacta de paquetes o renv.lock]`
-   - Todas las rutas del proyecto son relativas a la raíz del repositorio (vía `here::here()`) y los procedimientos estocásticos fijan semilla explícita (`set.seed(...)`).
-2. **Descarga y ubicación de datos crudos (`data/raw/`):**
-   - `[POR DEFINIR: fuentes oficiales, enlaces de descarga y nombres esperados de archivos]`
-3. **Ejecución secuencial de scripts en `R/`:**
-   - `[POR DEFINIR: ej. Rscript R/01_extraccion.R, R/02_limpieza.R, R/03_eda_features.R, R/04_modelado.R]`
-4. **Generación del dashboard y del manuscrito:**
-   - **Dashboard:** `[POR DEFINIR comando de compilación]`
-   - **Manuscrito:** `[POR DEFINIR comando de compilación local y exportación a Overleaf]`
-
----
-
-## 7. Declaración de contribuciones de autoría (Taxonomía CRediT)
-
-| Rol CRediT | Integrante 1: `[POR DEFINIR]` | Integrante 2: `[POR DEFINIR]` |
-| :--- | :---: | :---: |
-| Conceptualización (*Conceptualization*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Curación de datos (*Data curation*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Análisis formal (*Formal analysis*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Adquisición de fondos (*Funding acquisition*) | `[POR DEFINIR / N/A]` | `[POR DEFINIR / N/A]` |
-| Investigación (*Investigation*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Metodología (*Methodology*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Administración del proyecto (*Project administration*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Recursos (*Resources*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Software (*Software*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Supervisión (*Supervision*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Validación (*Validation*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Visualización (*Visualization*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Redacción – borrador original (*Writing – original draft*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-| Redacción – revisión y edición (*Writing – review & editing*) | `[POR DEFINIR]` | `[POR DEFINIR]` |
-
----
-
-## 8. Declaración y registro de uso de IA
-
-El registro detallado de asistencia de herramientas de inteligencia artificial en código, estructuración o compilación se documenta de forma continua en [`docs/ai_usage_log.md`](docs/ai_usage_log.md) como respaldo verificable para la declaración de transparencia del artículo final.
+## Declaración de uso de IA generativa
+*(Se completará en Fase 5 siguiendo las directrices del docente y las buenas prácticas de transparencia académica; el registro técnico continuo se mantiene en [`docs/ai_usage_log.md`](docs/ai_usage_log.md)).*

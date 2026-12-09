@@ -6,4 +6,4 @@ Este documento registra cada intervención de herramientas de IA durante la impl
 
 | Fecha | Fase | Herramienta | Uso específico | Integrante que validó |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-09 | Fase 0 — Inicialización | Antigravity | Creación del esqueleto estándar de carpetas (`.gitkeep`), configuración de `.gitignore`, plantilla base de `README.md` (con marcadores `[POR DEFINIR]` y tabla CRediT) y plantilla de esta bitácora | `[POR DEFINIR]` |
+| 2026-12-09 | Fase 0 — Definición y Setup | Gemini / Antigravity | Estructura reproducible CRISP-DM (`data/`, `scripts/`, `dashboard/`, `docs/`, `paper/`, `outputs/`), configuración de `.gitignore`, `.Rproj`, `README.md` y ejecución/verificación de `scripts/00_setup_entorno.R` | Leandro David Cusicanqui Zárate |
