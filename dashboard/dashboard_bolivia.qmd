@@ -1,0 +1,448 @@
+---
+title: "Del Censo a los Satélites: Pobreza NBI y Tipologías Municipales en Bolivia (CPV-2024)"
+author: "Leandro Cusicanqui & Estefanía Benitez | U.C.B. — Minería de Datos"
+lang: es
+format:
+  dashboard:
+    theme: cosmo
+    embed-resources: true
+    html-math-method: plain
+    orientation: rows
+    nav-buttons: []
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup-datos
+#| include: false
+
+library(here)
+library(dplyr)
+library(tidyr)
+library(sf)
+library(leaflet)
+library(plotly)
+library(DT)
+library(htmltools)
+
+ruta_rds <- here::here("data", "processed", "bolivia_343_final_dashboard.rds")
+stopifnot(file.exists(ruta_rds))
+df_raw <- readRDS(ruta_rds)
+stopifnot(nrow(df_raw) == 343L)
+
+# Etiquetas descriptivas de política pública para los 3 clústeres PAM (ordenados 1=menor NBI -> 3=mayor NBI)
+niveles_cl <- c(
+  "1" = "1. Urbano-Metropolitano",
+  "2" = "2. Rural Tierras Bajas en Transición",
+  "3" = "3. Rural Andino-Valles de Alta Pobreza"
+)
+colores_cl <- c(
+  "1. Urbano-Metropolitano" = "#1B4F72",
+  "2. Rural Tierras Bajas en Transición" = "#2E86C1",
+  "3. Rural Andino-Valles de Alta Pobreza" = "#D35400"
+)
+
+# Identificar la carencia crítica dominante entre los 6 componentes del NBI 2024 por municipio
+mat_comp <- cbind(
+  df_raw$comp_mat_viv,
+  df_raw$comp_esp_viv,
+  df_raw$comp_agua_san,
+  df_raw$comp_energia,
+  df_raw$comp_educ,
+  df_raw$comp_salud
+)
+nombres_comp <- c(
+  "Materiales de vivienda",
+  "Espacio / hacinamiento",
+  "Agua y saneamiento",
+  "Insumos energéticos",
+  "Educación",
+  "Atención en salud"
+)
+idx_max_comp <- max.col(mat_comp, ties.method = "first")
+val_max_comp <- mat_comp[cbind(seq_len(nrow(mat_comp)), idx_max_comp)]
+
+# Simplificar geometrías en EPSG:32720 y redondear precisión en EPSG:4326 (~11 m) para HTML < 10 MB
+df_sf_full <- df_raw |>
+  st_transform(32720) |>
+  st_simplify(preserveTopology = TRUE, dTolerance = 750) |>
+  st_make_valid() |>
+  st_transform(4326)
+st_precision(df_sf_full) <- 1e4
+st_geometry(df_sf_full) <- st_as_sfc(st_as_binary(st_geometry(df_sf_full)), crs = 4326)
+df_sf_full <- df_sf_full |>
+  st_make_valid() |>
+  mutate(
+    cluster_desc = factor(niveles_cl[as.character(cluster_pam)], levels = unname(niveles_cl)),
+    nbi_2024_pct = round(nbi_2024 * 100, 1),
+    nbi_2012_pct = round(nbi_2012 * 100, 1),
+    delta_nbi_pp = round(delta_nbi_12_24 * 100, 1),
+    pred_sem_pct = round(nbi_pred_signal * 100, 1),
+    resid_sem_pp = round(nbi_resid_signal * 100, 1),
+    carencia_dom = paste0(nombres_comp[idx_max_comp], " (", sprintf("%.1f%%", val_max_comp * 100), ")")
+  )
+
+df_tab <- st_drop_geometry(df_sf_full)
+df_sf <- df_sf_full |>
+  select(cod_mun, nombre_mun, nombre_dep, macroregion, pob_nbi_2024,
+         cluster_desc, nbi_2024_pct, nbi_2012_pct, delta_nbi_pp,
+         pred_sem_pct, resid_sem_pp, carencia_dom)
+
+# Métricas KPI verificadas desde los datos
+kpi_n_mun    <- sprintf("%d / 343", nrow(df_tab))
+kpi_nbi_med  <- sprintf("%.1f%%", median(df_tab$nbi_2024) * 100)
+kpi_delta_pp <- sprintf("%+.1f pp", mean(df_tab$delta_nbi_12_24) * 100)
+kpi_r2_sem   <- sprintf("R² = %.3f", cor(df_tab$nbi_2024, df_tab$nbi_pred_signal)^2)
+```
+
+# Panorama Nacional y Mapa Territorial
+
+## Row {height=19%}
+
+```{r}
+#| content: valuebox
+#| title: "Municipios analizados (CPV-2024)"
+list(
+  icon = "geo-alt-fill",
+  color = "primary",
+  value = kpi_n_mun
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "NBI mediano municipal 2024"
+list(
+  icon = "house-exclamation-fill",
+  color = "warning",
+  value = kpi_nbi_med
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Reducción intercensal media (2012–2024)"
+list(
+  icon = "graph-down-arrow",
+  color = "success",
+  value = kpi_delta_pp
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Ajuste Modelo Espacial SEM-B"
+list(
+  icon = "layers-fill",
+  color = "info",
+  value = kpi_r2_sem
+)
+```
+
+## Row {height=81%}
+
+```{r}
+#| title: "Mapa Territorial Interactivo: Tipología PAM, Pobreza NBI 2024 y Residuos Espaciales SEM-B"
+
+pal_pam <- colorFactor(
+  palette = unname(colores_cl),
+  domain = df_sf$cluster_desc
+)
+
+pal_nbi <- colorNumeric(
+  palette = "YlOrRd",
+  domain = c(0, 100)
+)
+
+lim_res <- ceiling(max(abs(df_sf$resid_sem_pp)))
+pal_res <- colorNumeric(
+  palette = c("#2166AC", "#F7F7F7", "#B2182B"),
+  domain = c(-lim_res, lim_res)
+)
+
+popups_mun <- sprintf(
+  paste0(
+    "<div><b>%s</b> (%s, %s)<hr style='margin:4px 0'/>",
+    "<b>Clúster:</b> %s<br/>",
+    "<b>NBI 2024:</b> %.1f%% (SEM-B: %.1f%% | Res: %+.1f pp)<br/>",
+    "<b>Cambio 12–24:</b> %+.1f pp (2012: %.1f%%)<br/>",
+    "<b>Población 2024:</b> %s hab.<br/>",
+    "<b>Carencia dominante:</b> %s</div>"
+  ),
+  df_sf$nombre_mun,
+  df_sf$nombre_dep,
+  as.character(df_sf$macroregion),
+  as.character(df_sf$cluster_desc),
+  df_sf$nbi_2024_pct,
+  df_sf$pred_sem_pct,
+  df_sf$resid_sem_pp,
+  df_sf$delta_nbi_pp,
+  df_sf$nbi_2012_pct,
+  format(df_sf$pob_nbi_2024, big.mark = ","),
+  df_sf$carencia_dom
+) |> lapply(htmltools::HTML)
+
+labels_mun <- sprintf(
+  "%s (%s) — NBI 2024: %.1f%% | %s",
+  df_sf$nombre_mun, df_sf$nombre_dep, df_sf$nbi_2024_pct, as.character(df_sf$cluster_desc)
+)
+
+g1 <- "Tipología Municipal PAM"
+g2 <- "Pobreza NBI 2024 (%)"
+g3 <- "Residuos Modelo SEM-B (pp)"
+
+leaflet(df_sf) |>
+  addProviderTiles(providers$CartoDB.Positron) |>
+  addPolygons(
+    group = g1,
+    fillColor = ~pal_pam(cluster_desc),
+    fillOpacity = 0.78,
+    color = "#FFFFFF",
+    weight = 0.7,
+    popup = popups_mun,
+    label = labels_mun,
+    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.92, bringToFront = TRUE)
+  ) |>
+  addPolygons(
+    group = g2,
+    fillColor = ~pal_nbi(nbi_2024_pct),
+    fillOpacity = 0.80,
+    color = "#FFFFFF",
+    weight = 0.7,
+    popup = popups_mun,
+    label = labels_mun,
+    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.92, bringToFront = TRUE)
+  ) |>
+  addPolygons(
+    group = g3,
+    fillColor = ~pal_res(resid_sem_pp),
+    fillOpacity = 0.82,
+    color = "#444444",
+    weight = 0.5,
+    popup = popups_mun,
+    label = labels_mun,
+    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.92, bringToFront = TRUE)
+  ) |>
+  addLayersControl(
+    baseGroups = c(g1, g2, g3),
+    options = layersControlOptions(collapsed = FALSE)
+  ) |>
+  addLegend(
+    position = "bottomleft",
+    pal = pal_pam,
+    values = ~cluster_desc,
+    title = "Tipología PAM (K = 3)",
+    opacity = 0.88
+  ) |>
+  addLegend(
+    position = "bottomright",
+    pal = pal_nbi,
+    values = c(0, 100),
+    title = "NBI 2024 (%)",
+    labFormat = labelFormat(suffix = "%"),
+    opacity = 0.85
+  ) |>
+  addLegend(
+    position = "bottomright",
+    pal = pal_res,
+    values = c(-lim_res, lim_res),
+    title = "Residuo SEM-B (pp)",
+    labFormat = labelFormat(suffix = " pp"),
+    opacity = 0.85
+  )
+```
+
+# Diagnóstico de Carencias y Modelo Espacial
+
+## Row {height=52%}
+
+```{r}
+#| title: "Perfil de los 6 Componentes del NBI 2024 por Clúster PAM (Priorización de Política Pública)"
+
+df_comp_cl <- df_tab |>
+  group_by(cluster_desc) |>
+  summarise(
+    `Materiales vivienda` = round(mean(comp_mat_viv) * 100, 1),
+    `Espacio / hacinamiento` = round(mean(comp_esp_viv) * 100, 1),
+    `Agua y saneamiento` = round(mean(comp_agua_san) * 100, 1),
+    `Insumos energéticos` = round(mean(comp_energia) * 100, 1),
+    `Insuf. educación` = round(mean(comp_educ) * 100, 1),
+    `Atención salud` = round(mean(comp_salud) * 100, 1),
+    .groups = "drop"
+  ) |>
+  pivot_longer(
+    cols = -cluster_desc,
+    names_to = "componente",
+    values_to = "carencia_pct"
+  ) |>
+  mutate(
+    componente = factor(
+      componente,
+      levels = c("Agua y saneamiento", "Espacio / hacinamiento", "Insumos energéticos",
+                 "Materiales vivienda", "Insuf. educación", "Atención salud")
+    )
+  )
+
+plot_ly(
+  data = df_comp_cl,
+  x = ~componente,
+  y = ~carencia_pct,
+  color = ~cluster_desc,
+  colors = colores_cl,
+  type = "bar",
+  hovertemplate = "<b>%{x}</b><br>%{fullData.name}: <b>%{y:.1f}%</b><extra></extra>"
+) |>
+  layout(
+    barmode = "group",
+    xaxis = list(title = ""),
+    yaxis = list(title = "Incidencia media municipal (%)", ticksuffix = "%", range = c(0, 85)),
+    legend = list(orientation = "h", x = 0, y = 1.15),
+    margin = list(t = 40, b = 45, l = 55, r = 15)
+  ) |>
+  partial_bundle()
+```
+
+```{r}
+#| title: "NBI 2024 Observado vs. Predicho por Modelo Espacial SEM-B (n = 343)"
+
+plot_ly(
+  data = df_tab,
+  x = ~pred_sem_pct,
+  y = ~nbi_2024_pct,
+  color = ~cluster_desc,
+  colors = colores_cl,
+  type = "scatter",
+  mode = "markers",
+  marker = list(size = 7, opacity = 0.78, line = list(width = 0.4, color = "#FFFFFF")),
+  text = ~sprintf(
+    "<b>%s</b> (%s)<br>Clúster: %s<br>NBI observado: %.1f%%<br>Predicción SEM-B: %.1f%%<br>Residuo: %+.1f pp",
+    nombre_mun, nombre_dep, as.character(cluster_desc), nbi_2024_pct, pred_sem_pct, resid_sem_pp
+  ),
+  hoverinfo = "text"
+) |>
+  add_trace(
+    x = c(5, 95),
+    y = c(5, 95),
+    type = "scatter",
+    mode = "lines",
+    line = list(color = "#555555", dash = "dash", width = 1.3),
+    name = "Ajuste perfecto (45°)",
+    inherit = FALSE,
+    hoverinfo = "skip"
+  ) |>
+  layout(
+    xaxis = list(title = "NBI 2024 predicho por SEM-B (%)", ticksuffix = "%", range = c(0, 100)),
+    yaxis = list(title = "NBI 2024 observado CPV-2024 (%)", ticksuffix = "%", range = c(0, 100)),
+    legend = list(orientation = "h", x = 0, y = 1.15),
+    margin = list(t = 40, b = 45, l = 55, r = 15)
+  ) |>
+  partial_bundle()
+```
+
+## Row {height=48%}
+
+```{r}
+#| title: "Evolución Intercensal de la Pobreza Estructural (NBI 2012 vs. NBI 2024) por Macroregión"
+
+df_evol <- df_tab |>
+  select(cod_mun, nombre_mun, nombre_dep, macroregion, nbi_2012_pct, nbi_2024_pct, delta_nbi_pp) |>
+  pivot_longer(
+    cols = c(nbi_2012_pct, nbi_2024_pct),
+    names_to = "censo",
+    values_to = "nbi_pct"
+  ) |>
+  mutate(
+    censo = factor(
+      ifelse(censo == "nbi_2012_pct", "CPV-2012", "CPV-2024"),
+      levels = c("CPV-2012", "CPV-2024")
+    )
+  )
+
+plot_ly(
+  data = df_evol,
+  x = ~macroregion,
+  y = ~nbi_pct,
+  color = ~censo,
+  colors = c("CPV-2012" = "#7F8C8D", "CPV-2024" = "#1B4F72"),
+  type = "box",
+  boxpoints = "outliers",
+  boxmean = TRUE
+) |>
+  layout(
+    boxmode = "group",
+    xaxis = list(title = "Macroregión"),
+    yaxis = list(title = "Población con NBI (%)", ticksuffix = "%", range = c(0, 102)),
+    legend = list(orientation = "h", x = 0.02, y = 1.12),
+    margin = list(t = 35, b = 40, l = 55, r = 20)
+  ) |>
+  partial_bundle()
+```
+
+# Explorador Municipal
+
+## Row {height=100%}
+
+```{r}
+#| title: "Explorador Municipal Detallado (343 Municipios — Filtros por Columna y Exportación CSV / Excel)"
+
+tabla_mun <- df_tab |>
+  transmute(
+    cod_mun          = cod_mun,
+    nombre_dep       = nombre_dep,
+    nombre_mun       = nombre_mun,
+    macroregion      = macroregion,
+    cluster_pam      = cluster_desc,
+    pob_nbi_2024     = as.integer(round(pob_nbi_2024)),
+    nbi_2024         = round(nbi_2024 * 100, 2),
+    delta_nbi_12_24  = round(delta_nbi_12_24 * 100, 2),
+    comp_mat_viv     = round(comp_mat_viv * 100, 1),
+    comp_esp_viv     = round(comp_esp_viv * 100, 1),
+    comp_agua_san    = round(comp_agua_san * 100, 1),
+    comp_energia     = round(comp_energia * 100, 1),
+    comp_educ        = round(comp_educ * 100, 1),
+    comp_salud       = round(comp_salud * 100, 1),
+    viirs_avg_2024   = round(viirs_avg_2024, 3),
+    er_2024          = round(er_2024 * 100, 2),
+    pred_sem_b       = round(nbi_pred_signal * 100, 2)
+  )
+
+DT::datatable(
+  tabla_mun,
+  rownames = FALSE,
+  filter = "top",
+  extensions = "Buttons",
+  colnames = c(
+    "Cód. Mun." = "cod_mun",
+    "Departamento" = "nombre_dep",
+    "Municipio" = "nombre_mun",
+    "Macroregión" = "macroregion",
+    "Clúster PAM" = "cluster_pam",
+    "Pob. 2024" = "pob_nbi_2024",
+    "NBI 2024 (%)" = "nbi_2024",
+    "Cambio 12-24 (pp)" = "delta_nbi_12_24",
+    "Mat. Viv. (%)" = "comp_mat_viv",
+    "Esp. Viv. (%)" = "comp_esp_viv",
+    "Agua/San. (%)" = "comp_agua_san",
+    "Energía (%)" = "comp_energia",
+    "Educación (%)" = "comp_educ",
+    "Salud (%)" = "comp_salud",
+    "VIIRS 2024" = "viirs_avg_2024",
+    "Empleo er (%)" = "er_2024",
+    "Pred. SEM-B (%)" = "pred_sem_b"
+  ),
+  options = list(
+    dom = "Bfrtip",
+    buttons = list(
+      list(extend = "csv", filename = "bolivia_343_nbi_satelites_cpv2024"),
+      list(extend = "excel", filename = "bolivia_343_nbi_satelites_cpv2024")
+    ),
+    pageLength = 15,
+    scrollX = TRUE,
+    autoWidth = TRUE
+  )
+) |>
+  DT::formatCurrency("Pob. 2024", currency = "", interval = 3, mark = ",", digits = 0)
+```
