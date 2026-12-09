@@ -1,0 +1,91 @@
+======================================================================
+FASE 2 (PASO 2.2) — INGENIERÍA DE CARACTERÍSTICAS, DOBLE ICL Y EDA
+Ejecución: 2026-12-09 13:24:28 | Semilla: 2026
+======================================================================
+
+1. Distribución territorial por macroregion:
+
+Altiplano    Valles    Llanos 
+      164        88        91 
+
+=== 2. CÁLCULO Y CRÍTICA EMPÍRICA DEL DOBLE ICL (PEÑAFIEL, 2026, EC. 2) ===
+Constantes de estabilización: eps1 = 0.0228 nW*m^-2*sr^-1 (0.5 * min pos VIIRS[m^2]) | eps2 = 0.50 edificaciones (0.5 * min pos edi)
+Municipios con icl_penafiel = NA por ceros rurales (VIIRS==0 o edi==0): 10 / 343 (2.92%)
+Municipios finitos con icl_adj: 343 / 343 (100.00%)
+
+Municipios perdidos bajo fórmula original icl_penafiel:
+   cod_mun nombre_dep                           nombre_mun   pop viirs_avg_2024 edi  nbi_2024    icl_adj
+1   010303 Chuquisaca                             Mojocoya  8934    0.014056826   0 0.5406313 0.28175605
+2   010405 Chuquisaca                            El Villar  5601    0.003622948   0 0.6202464 0.34867471
+3   010704 Chuquisaca                        Villa Charcas 13896    0.024419952   0 0.6748705 0.26443638
+4   020307     La Paz                  Nazacara de Pacajes  3885    0.255133361   0 0.7371943 0.03305978
+5   020404     La Paz                             Humanata  5454    0.012782125   0 0.8608361 0.27883659
+6   050204     Potosí            Chuquihuta Ayllu Jucumani  7818    0.036242474   0 0.6779227 0.22938967
+7   080703       Beni                         Puerto Siles  1040    0.000000000  27 0.4442308 1.13558407
+8   080901       Beni TIOC-Territorio Indígena Multiétnico  3842    0.000000000  13 0.7790213 1.03243929
+9   090402      Pando                               Ingavi  2507    0.000000000   7 0.7606701 0.99566154
+10  090503      Pando                       Santos Mercado  2083    0.000000000 132 0.7873260 1.53333865
+
+Sesgo de selección (Wilcoxon nbi_2024 según is.na(icl_penafiel)):
+  NBI mediano con icl_penafiel = NA (n=10): 0.7076 (media=0.6883) vs válidos (n=333): 0.5100 (media=0.5063) | W = 767.0, p = 0.00367429
+  Correlación icl_penafiel vs icl_adj en muestra válida (n=333): Pearson r = 0.9999 | Spearman rho = 0.9999
+
+=== 3. VERIFICACIÓN DE INTEGRIDAD EN bolivia_343_maestro ===
+NAs inesperados fuera de icl_penafiel: 0 
+Datasets maestros guardados:
+  - data/processed/bolivia_343_maestro.rds ( 773069 bytes )
+  - data/processed/bolivia_343_maestro.csv ( 485201 bytes )
+
+=== 4. ESTANDARIZACIÓN Z-SCORE (recipes::recipe + step_normalize) ===
+Objeto guardado -> data/processed/bolivia_343_zscore.rds
+Predictores estandarizados (27):
+  log_viirs, log_viirs_pc, delta_viirs_12_24, log_auo, ndvi_2024, mndwi_2024, icl_adj, log_crts, log_km_vias, log_dens_vial, log_ct, log_dt, log_edi, log_edi_x_10k, log_edu, log_edu_x_10k, log_serv, log_serv_x_10k, log_cs, log_ds, er, tbp_2024, tgp_2024, ice_2024, log_pop, log_dens_pob, log_area
+Verificación de exclusión estricta (nbi_*, delta_nbi_*, nbs_*, umbral_*, pobre_*, comp_*): OK (0 fugas).
+
+=== 5. ESTADÍSTICOS DESCRIPTIVOS Y REDUCCIÓN DE ASIMETRÍA (g1) ===
+            variable par_transformado   n      media          DE      min       p25    mediana        p75          max asimetria_cruda asimetria_transf
+1           nbi_2024                - 343     0.5116      0.2039   0.0699    0.3599     0.5153     0.6749       0.9463          -0.036               NA
+2           nbi_2012                - 343     0.7054      0.1897   0.1432    0.5984     0.7371     0.8587       0.9832          -0.804               NA
+3    delta_nbi_12_24                - 343    -0.1939      0.0880  -0.6469   -0.2478    -0.1870    -0.1333       0.0632          -0.793               NA
+4                pop          log_pop 343 31770.3090 112596.2317 863.0000 6304.5000 11480.0000 19972.0000 1551843.0000           9.644            0.785
+5           area_km2         log_area 343  3126.3663   6429.4736  13.9901  526.0634  1087.2956  2818.4983   71160.6022           5.809           -0.126
+6           dens_pob     log_dens_pob 343    57.8152    238.7459   0.2128    4.1013    10.2123    25.1708    2491.4180           8.117            0.337
+7                 er                - 343     0.7590      0.0622   0.6163    0.7145     0.7630     0.8068       0.9041          -0.206               NA
+8     viirs_avg_2024        log_viirs 343     0.5684      3.0055   0.0000    0.0078     0.0260     0.1156      32.4419           8.621            4.441
+9     viirs_avg_2012   log_viirs_2012 343     0.2851      1.6702   0.0000    0.0010     0.0052     0.0275      17.6192           8.752            5.570
+10          viirs_pc     log_viirs_pc 343     0.0256      0.0271   0.0000    0.0075     0.0173     0.0362       0.2411           2.813            2.550
+11 delta_viirs_12_24                - 343     0.0813      0.1536  -0.3367    0.0060     0.0185     0.0724       0.7716           2.638               NA
+12               auo          log_auo 343     0.0222      0.0730   0.0000    0.0011     0.0028     0.0099       0.7966           6.453            0.565
+13         ndvi_2024                - 343     0.3976      0.2204   0.0934    0.2060     0.3237     0.5832       0.8496           0.493               NA
+14        mndwi_2024                - 343    -0.4702      0.0863  -0.6177   -0.5388    -0.4905    -0.4189      -0.1629           0.904               NA
+15      icl_penafiel                - 333     0.3643      0.2068  -0.1866    0.2217     0.3468     0.4858       1.0814           0.411               NA
+16           icl_adj                - 343     0.3719      0.2233  -0.1866    0.2244     0.3469     0.4874       1.5333           0.872               NA
+17              crts         log_crts 343  1601.3644   3703.5414  46.0000  380.5000   781.0000  1597.5000   36148.0000           7.283            0.244
+18           km_vias      log_km_vias 343  1285.8524   1865.5279  36.6832  420.4433   760.6702  1459.5088   20414.5128           5.307           -0.001
+19         dens_vial    log_dens_vial 343     1.1011      1.6401   0.0266    0.3641     0.6638     1.2219      15.0473           5.525           -0.154
+20                ct           log_ct 343   832.8630   1624.1219  18.0000  186.0000   381.0000   856.0000   18989.0000           6.697            0.155
+21                dt           log_dt 343     0.0021      0.0029   0.0000    0.0005     0.0012     0.0024       0.0216           3.553           -0.149
+22               edi          log_edi 343  1363.1283   6321.7021   0.0000   31.0000   158.0000   586.0000   97631.0000          11.684            0.009
+23         edi_x_10k    log_edi_x_10k 343   472.7619    850.3843   0.0000   30.0574   120.9441   484.6920    5336.2981           3.190           -0.223
+24               edu          log_edu 343    27.0904     45.4933   0.0000    7.0000    14.0000    32.5000     422.0000           5.542           -0.017
+25         edu_x_10k    log_edu_x_10k 343    17.8201     17.1796   0.0000    4.7047    11.5844    27.0811     101.2829           1.449           -0.175
+26              serv         log_serv 343   171.7551    992.9347   1.0000   14.0000    35.0000    73.0000   10674.0000           9.330            0.488
+27        serv_x_10k   log_serv_x_10k 343    37.7202     34.6001   1.5870   16.8225    31.1523    47.3227     276.8400           3.360           -0.353
+28                cs           log_cs 343    20.8426     20.2734   1.0000    7.0000    13.0000    28.0000     111.0000           1.918           -0.446
+29                ds           log_ds 343     0.1789      0.2130   0.0000    0.0303     0.1071     0.2279       1.0000           2.027            1.558
+
+Top correlaciones de predictores con nbi_2024 (referencia EDA):
+      log_auo     log_viirs        log_ct      log_crts       log_edi        log_ds  log_dens_pob      log_serv log_dens_vial     ndvi_2024       log_edu 
+      -0.5099       -0.4691       -0.3966       -0.3566       -0.3338       -0.3314       -0.2988       -0.2960       -0.2867       -0.1435       -0.0141 
+   mndwi_2024        log_cs        log_dt       icl_adj            er 
+       0.0470        0.1215        0.3812        0.4089        0.6265 
+
+Tablas exportadas -> outputs/tables/fase2_descriptivos_343.csv y fase2_correlaciones.csv
+
+Figuras EDA generadas (4.3 in = 11 cm, 300 dpi):
+  - paper/figures/fig01_distribucion_nbi_bolivia.png
+  - paper/figures/fig02_transformaciones_eda.png
+  - paper/figures/fig03_correlacion_predictores.png
+======================================================================
+FIN INGENIERÍA Y EDA FASE 2: 2026-12-09 13:24:30 
+======================================================================

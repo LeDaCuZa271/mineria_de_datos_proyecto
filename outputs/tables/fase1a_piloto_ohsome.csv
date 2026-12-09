@@ -1,0 +1,11 @@
+codigo,departamento,municipio,area_km2,crts_vias,edi_edif,edu_escuel,serv_total,http_codes,http_ok,seg_total,detalle_api
+020101,La Paz,Nuestra Señora de La Paz,2046.5,NA,NA,NA,NA,401/401/401/401,FALSE,1.1,"{ ""error"": ""Authorization field missing"" }"
+020105,La Paz,El Alto,349.2,NA,NA,NA,NA,401/401/401/401,FALSE,1.04,"{ ""error"": ""Authorization field missing"" }"
+070101,Santa Cruz,Santa Cruz de la Sierra,1304.2,NA,NA,NA,NA,401/401/401/401,FALSE,1.05,"{ ""error"": ""Authorization field missing"" }"
+021703,La Paz,Tito Yupanqui,14,NA,NA,NA,NA,401/401/401/401,FALSE,0.96,"{ ""error"": ""Authorization field missing"" }"
+020307,La Paz,Nazacara de Pacajes,18.3,NA,NA,NA,NA,401/401/401/401,FALSE,0.96,"{ ""error"": ""Authorization field missing"" }"
+040202,Oruro,Santuario de Quillacas,936.2,NA,NA,NA,NA,401/401/401/401,FALSE,1.02,"{ ""error"": ""Authorization field missing"" }"
+090102,Pando,Porvenir,1078.5,NA,NA,NA,NA,401/401/401/401,FALSE,1.15,"{ ""error"": ""Authorization field missing"" }"
+051402,Potosí,Tahua,1293.8,NA,NA,NA,NA,401/401/401/401,FALSE,1.19,"{ ""error"": ""Authorization field missing"" }"
+070301,Santa Cruz,San Ignacio,49569.3,NA,NA,NA,NA,401/401/401/401,FALSE,1.33,"{ ""error"": ""Authorization field missing"" }"
+070702,Santa Cruz,Charagua (Autonomía Guaraní Charagua Iyambae),71160.6,NA,NA,NA,NA,401/401/401/401,FALSE,1.24,"{ ""error"": ""Authorization field missing"" }"

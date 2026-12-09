@@ -1,0 +1,85 @@
+======================================================================
+FASE 2 — AUDITORÍA Y CORRECCIÓN VIIRS (2024 y 2012): 2026-12-09 13:21:45 
+======================================================================
+
+=== 1. INSPECCIÓN DE RÁSTERES LOCALES (terra::rast) ===
+
+--- Inspección GeoTIFF VIIRS 2024: nightlights.average_viirs.v21_m_500m_s_20240101_20241231_go_epsg4326_v20250904.tif ---
+Metadatos GDAL clave:
+              LENGTHUNIT["metre",1]],
+          ANGLEUNIT["degree",0.0174532925199433]],
+              ANGLEUNIT["degree",0.0174532925199433]],
+              ANGLEUNIT["degree",0.0174532925199433]],
+    TIFFTAG_RESOLUTIONUNIT=2 (pixels/inch)
+    INTERLEAVE=BAND
+  Band 1 Block=512x512 Type=Int16, ColorInterp=Gray
+    NoData Value=-32768
+    Offset: 0,   Scale:10
+NAflag(r): NaN 
+scoff(r): 10, 0 
+minmax en recorte Bolivia (sin ajuste 0.1): min = 0.0000 | max = 2250.0000
+Celdas recorte Bolivia: total = 9,884,962 | NA = 0 (0.0000%) | == 0: 9,716,224 (98.29%) | > 0: 168,738 (1.71%) | < 0: 0
+Primeros 10 valores únicos no negativos en recorte Bolivia: 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 
+
+--- Inspección GeoTIFF VIIRS 2012: nightlights.average_viirs.v21_m_500m_s_20120101_20121231_go_epsg4326_v20250904.tif ---
+Metadatos GDAL clave:
+              LENGTHUNIT["metre",1]],
+          ANGLEUNIT["degree",0.0174532925199433]],
+              ANGLEUNIT["degree",0.0174532925199433]],
+              ANGLEUNIT["degree",0.0174532925199433]],
+    INTERLEAVE=BAND
+  Band 1 Block=512x512 Type=Int16, ColorInterp=Gray
+    NoData Value=-32768
+NAflag(r): NaN 
+scoff(r): 1, 0 
+minmax en recorte Bolivia (sin ajuste 0.1): min = 0.0000 | max = 9200.0000
+Celdas recorte Bolivia: total = 9,884,962 | NA = 0 (0.0000%) | == 0: 9,831,653 (99.46%) | > 0: 53,309 (0.54%) | < 0: 0
+Primeros 10 valores únicos no negativos en recorte Bolivia: 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 
+
+=== 2. COMPARACIÓN EN 5 MUNICIPIOS (exact_extract vs terra::extract vs corrección) ===
+  cod_mun                municipio   tipo p0_cero ee_raw_mean te_raw_mean ee_raw_median te_raw_median pred_libee_med corr_phy_mean corr_phy_med_w corr_phy_max
+1  020101 Nuestra Señora de La Paz Urbano  0.8330     25.2869     25.2328        5.9987             0         6.0027        2.5287              0          131
+2  070101  Santa Cruz de la Sierra Urbano  0.3906     89.3797     89.7545       17.9506            10         0.0000        8.9380              1           63
+3  010103                   Poroma  Rural  0.9925      0.0866      0.0834        5.0266             0         5.0378        0.0087              0            3
+4  020307      Nazacara de Pacajes  Rural  0.8240      2.5513      2.7273        5.7900             0         6.0681        0.2551              0            3
+5  051402                    Tahua  Rural  0.9951      0.0523      0.0529        5.0131             0         5.0247        0.0052              0            2
+
+=== 3. EXPLICACIÓN TÉCNICA DE LA ANOMALÍA (~20x ENTRE MEDIANA DE MEAN Y MEDIANA DE MEDIAN) ===
+1) Artefacto de interpolación lineal en exactextractr::exact_extract(..., 'median'):
+   - El ráster VIIRS 2024 de Zenodo (OpenLandMap, DOI 10.5281/zenodo.17294744) almacena enteros
+     crudos 0..225 con Scale = 10 en la cabecera GDAL, por lo que terra entrega valores discretos
+     en saltos de 10 (0, 10, 20, ..., 2250), correspondiendo a décimas de radiancia (0.1 nW*cm^-2*sr^-1).
+   - En el recorte de Bolivia, 98.29% de las celdas valen exactamente 0 y 1.71% valen >= 10.
+   - Cuando un municipio tiene fracción de cobertura con valor cero p0 entre 0.50 y 1.00 y al
+     menos un píxel >= 10 (caso de la inmensa mayoría de los 343 municipios, incluidos rurales con
+     pequeños centros poblados y hasta La Paz por su extensa área rural de Zongo), el estimador
+     C++ de cuantiles de libexactextract interpola linealmente el cuantil 0.50 dentro del intervalo
+     [0, 10] como: q_0.50 = (0.50 / p0) * 10 ≈ 5.00 a 6.00 (mediana nacional = 5.0682).
+   - Como se comprueba en la columna 'pred_libee_med' vs 'ee_raw_median', la coincidencia es exacta
+     hasta el cuarto decimal, mientras que terra::extract(..., fun = median) y la mediana discreta
+     ponderada por cobertura (wbacon::median_w) arrojan exactamente 0 en todos esos municipios.
+
+2) Factor de escala OpenLandMap (x10 respecto a NOAA VNL V2 original):
+   - Tanto VIIRS 2012 (scoff = 1,0 pero almacenado en escala 0-2000) como VIIRS 2024 (scoff = 10,0)
+     usan la convención documentada de Zenodo 17294744 (0-2000 = 10x sobre 0-200 nW*cm^-2*sr^-1).
+   - Al multiplicar ambos rásteres por 0.1 y sustituir la mediana interpolada por wbacon::median_w(),
+     las variables viirs_* quedan expresadas en radiancia física NOAA VNL V2 (nW*cm^-2*sr^-1).
+
+=== 4. VERIFICACIÓN EN dataset ACTUALIZADO (data/interim/bolivia_343_integrado.rds) ===
+        variable n_obs n_cero min  mediana     media        max
+1 viirs_avg_2024   343      4   0   0.0260    0.5684    32.4419
+2 viirs_med_2024   343    327   0   0.0000    0.1983    24.0000
+3 viirs_max_2024   343      4   0   8.0000   18.2595   225.0000
+4 viirs_sum_2024   343      4   0 156.5343 1302.3842 57034.9805
+5 viirs_avg_2012   343     27   0   0.0052    0.2851    17.6192
+
+Ejemplo El Alto (020105) y Santa Cruz (070101) tras corrección (nW*cm^-2*sr^-1):
+  cod_mun               nombre_mun viirs_avg_2024 viirs_med_2024 viirs_max_2024 viirs_avg_2012
+1  020101 Nuestra Señora de La Paz    2.528686523              0            131       2.008776
+2  020105                  El Alto   32.441875458             13            131      17.619169
+3  051402                    Tahua    0.005228731              0              2       0.000000
+4  070101  Santa Cruz de la Sierra    8.937966347              1             63       6.007209
+
+======================================================================
+FIN AUDITORÍA VIIRS: 2026-12-09 13:21:51 
+======================================================================

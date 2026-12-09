@@ -1,0 +1,60 @@
+nombre,fuente,anio,tipo,unidad,rol_analitico,n_obs,n_na,n_cero,completitud_pct
+idep,Lab TecnoSocial / GeoJSON,2024,character,Código 2 dígitos,Identificador,343,0,NA,100
+nombre_dep,Lab TecnoSocial / GeoJSON,2024,character,Texto,Identificador,343,0,NA,100
+iprov,Lab TecnoSocial / GeoJSON,2024,character,Código 2 dígitos,Identificador,343,0,NA,100
+nombre_prov,Lab TecnoSocial / GeoJSON,2024,character,Texto,Identificador,343,0,NA,100
+imun,Lab TecnoSocial / GeoJSON,2024,character,Código 2 dígitos,Identificador,343,0,NA,100
+nombre_mun,Lab TecnoSocial / GeoJSON,2024,character,Texto,Identificador,343,0,NA,100
+capital,Lab TecnoSocial / GeoJSON,2024,character,Texto,Metadato,343,0,NA,100
+superficie_km2,Lab TecnoSocial / GeoJSON,2024,numeric,km^2 (oficial),Metadato,343,0,0,100
+cod_mun,Lab TecnoSocial / GeoJSON,2024,character,Código 6 dígitos,Identificador,343,0,NA,100
+area_km2,Cálculo sf::st_area(),2024,numeric,km^2 (geodésica),Control / Denominador,343,0,0,100
+dep_norm,Normalización Record Linkage,2024,character,Texto ASCII,Control Linkage,343,0,NA,100
+prov_norm,Normalización Record Linkage,2024,character,Texto ASCII,Control Linkage,343,0,NA,100
+mun_norm,Normalización Record Linkage,2024,character,Texto ASCII,Control Linkage,343,0,NA,100
+pop_wp2020,WorldPop UNadj Constrained,2020,numeric,Habitantes,Control externo,343,0,4,100
+dep_ine,INE POBREZA.xlsx,2024,character,Texto,Control Linkage,343,0,NA,100
+prov_ine,INE POBREZA.xlsx,2024,character,Texto,Control Linkage,343,0,NA,100
+mun_ine,INE POBREZA.xlsx,2024,character,Texto,Control Linkage,343,0,NA,100
+pob_nbi_2012,INE POBREZA.xlsx (Hoja 2),2012,numeric,Habitantes,Contexto histórico,343,0,0,100
+nbi_2012,INE POBREZA.xlsx (Hoja 2),2012,numeric,"Proporción [0,1]",Target histórico (excluido PCA),343,0,0,100
+pob_nbi_2024,INE POBREZA.xlsx (Hoja 2),2024,numeric,Habitantes,Denominador oficial (pop),343,0,0,100
+nbs_2024,INE POBREZA.xlsx (Hoja 2),2024,numeric,"Proporción [0,1]",Partición NBI (excluido PCA),343,0,0,100
+umbral_2024,INE POBREZA.xlsx (Hoja 2),2024,numeric,"Proporción [0,1]",Partición NBI (excluido PCA),343,0,0,100
+nbi_2024,INE POBREZA.xlsx (Hoja 2),2024,numeric,"Proporción [0,1]",Variable objetivo principal (Y),343,0,0,100
+pobre_mod_2024,INE POBREZA.xlsx (Hoja 2),2024,numeric,"Proporción [0,1]",Subestrato NBI (excluido PCA),343,0,0,100
+pobre_indig_2024,INE POBREZA.xlsx (Hoja 2),2024,numeric,"Proporción [0,1]",Subestrato NBI (excluido PCA),343,0,0,100
+pobre_marg_2024,INE POBREZA.xlsx (Hoja 2),2024,numeric,"Proporción [0,1]",Subestrato NBI (excluido PCA),343,0,42,100
+delta_nbi_12_24,Derivada INE (2024 - 2012),2012-2024,numeric,Diferencia [pp/100],Target cambio (excluido PCA),343,0,0,100
+comp_mat_viv,INE POBREZA.xlsx (Hoja 4),2024,numeric,"Proporción [0,1]",Componente NBI (excluido PCA),343,0,0,100
+comp_esp_viv,INE POBREZA.xlsx (Hoja 4),2024,numeric,"Proporción [0,1]",Componente NBI (excluido PCA),343,0,0,100
+comp_agua_san,INE POBREZA.xlsx (Hoja 4),2024,numeric,"Proporción [0,1]",Componente NBI (excluido PCA),343,0,0,100
+comp_energia,INE POBREZA.xlsx (Hoja 4),2024,numeric,"Proporción [0,1]",Componente NBI (excluido PCA),343,0,0,100
+comp_educ,INE POBREZA.xlsx (Hoja 4),2024,numeric,"Proporción [0,1]",Componente NBI (excluido PCA),343,0,0,100
+comp_salud,INE POBREZA.xlsx (Hoja 4),2024,numeric,"Proporción [0,1]",Componente NBI (excluido PCA),343,0,0,100
+er_2012,INE CARACT. ECON. (Hoja 3),2012,numeric,"Proporción [0,1]",Contexto laboral 2012,343,0,0,100
+tbp_2024,INE CARACT. ECON. (Hoja 3),2024,numeric,"Proporción [0,1]",Predictor / Control laboral,343,0,0,100
+tgp_2024,INE CARACT. ECON. (Hoja 3),2024,numeric,"Proporción [0,1]",Predictor / Control laboral,343,0,0,100
+ice_2024,INE CARACT. ECON. (Hoja 3),2024,numeric,Ratio,Predictor laboral,343,0,0,100
+er_2024,INE CARACT. ECON. (Hoja 3),2024,numeric,"Proporción [0,1]",Predictor laboral clave (er),343,0,0,100
+fuente_satelital,Metadato pipeline,2024,character,Texto,Metadato,343,0,NA,100
+viirs_avg_2024,Zenodo VNL V2.1 (escala x0.1),2024,numeric,nW*cm^-2*sr^-1,Predictor satelital nocturno,343,0,4,100
+viirs_med_2024,Zenodo VNL V2.1 + median_w,2024,numeric,nW*cm^-2*sr^-1,Predictor satelital (mediana),343,0,327,100
+viirs_max_2024,Zenodo VNL V2.1 (escala x0.1),2024,numeric,nW*cm^-2*sr^-1,Predictor satelital (máximo),343,0,4,100
+viirs_sum_2024,Zenodo VNL V2.1 (escala x0.1),2024,numeric,nW*cm^-2*sr^-1 (suma),Insumo viirs_pc,343,0,4,100
+viirs_avg_2012,Zenodo VNL V2.1 (escala x0.1),2012,numeric,nW*cm^-2*sr^-1,Insumo delta_viirs_12_24,343,0,27,100
+ndvi_2024,STAC MODIS MOD13Q1-061,2024,numeric,"Índice [-1,1]",Predictor biofísico (vegetación),343,0,0,100
+mndwi_2024,STAC MODIS MOD09A1-061,2024,numeric,"Índice [-1,1]",Predictor biofísico (agua/humedad),343,0,0,100
+m2_auo_dw,STAC io-lulc-annual-v02 (c7),2023,numeric,m^2,Insumo auo e ICL,343,0,0,100
+modis_year,Metadato LULC/MODIS,2023,numeric,Año,Metadato,343,0,0,100
+crts,OSM Geofabrik + sf,2025,numeric,Conteo,Predictor vial (carreteras),343,0,0,100
+km_vias,OSM Geofabrik + sf,2025,numeric,Kilómetros,Insumo dens_vial,343,0,0,100
+ct,OSM Geofabrik + igraph,2025,numeric,Conteo,Predictor grafos viales,343,0,0,100
+dt,OSM Geofabrik + igraph,2025,numeric,"Densidad [0,1]",Predictor grafos viales,343,0,0,100
+vias_n_nodos,OSM Geofabrik + igraph,2025,numeric,Conteo,Diagnóstico grafo vial,343,0,0,100
+vias_n_aristas,OSM Geofabrik + igraph,2025,numeric,Conteo,Diagnóstico grafo vial,343,0,0,100
+edi,OSM Geofabrik + sf,2025,numeric,Conteo,Predictor infraestructura edificada,343,0,6,100
+edu,OSM Geofabrik + sf,2025,numeric,Conteo,Predictor educativo,343,0,5,100
+serv,OSM Geofabrik + sf,2025,numeric,Conteo,Predictor servicios,343,0,0,100
+cs,OSM Geofabrik + igraph,2025,numeric,Conteo,Predictor diversidad servicios,343,0,0,100
+ds,OSM Geofabrik + igraph,2025,numeric,"Densidad [0,1]",Predictor densidad diversidad,343,0,18,100

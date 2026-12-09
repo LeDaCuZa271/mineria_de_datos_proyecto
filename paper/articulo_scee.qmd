@@ -1,0 +1,123 @@
+---
+format:
+  pdf:
+    documentclass: book
+    classoption:
+      - b5paper
+      - 10pt
+      - openany
+      - table
+      - dvipsnames
+    pdf-engine: pdflatex
+    keep-tex: true
+    number-sections: true
+    top-level-division: section
+    toc: false
+    include-in-header: redes_preamble.tex
+    fig-width: 4.3
+    fig-height: 3.1
+    fig-pos: "H"
+bibliography: references.bib
+csl: apa.csl
+lang: es
+link-citations: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=latex}
+\thispagestyle{plain}
+
+\chapter*{\textsc{Del Censo a los Satélites en Bolivia: Medición y Tipologías Territoriales de la Pobreza Estructural (NBI) mediante Datos Geoespaciales, PCA, Agrupamiento y Modelos Espaciales}}
+\markboth{\small\textit{Del Censo a los Satélites en Bolivia}}{\small\textit{}}
+\begin{center}
+\footnotesize\textit{Recibido: 13-12-2026 / Aceptado: Pendiente de evaluación}
+\end{center}
+\begin{autor}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\renewcommand{\footnotesize}{\scriptsize}
+\setcounter{footnote}{0}
+Leandro David Cusicanqui Zárate\footnote{Estudiante de la Carrera de Economía, Universidad Católica Boliviana ``San Pablo'' (U.C.B.), \href{mailto:leandro.cusicanqui.z@ucb.edu.bo}{leandro.cusicanqui.z@ucb.edu.bo}. CRediT: Conceptualization, Data curation, Investigation, Software, Validation, Writing -- original draft, Writing -- review \& editing.}
+\\
+Estefanía Emily Benitez Salas\footnote{Estudiante de la Carrera de Economía, Universidad Católica Boliviana ``San Pablo'' (U.C.B.), \href{mailto:estefania.benitez@ucb.edu.bo}{estefania.benitez@ucb.edu.bo}. CRediT: Conceptualization, Formal analysis, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.}\footnote{Nota de transparencia en uso de IA generativa: Durante el desarrollo del estudio se emplearon herramientas de inteligencia artificial generativa (Gemini y Google Antigravity) como apoyo para depuración de código en R, estructuración metodológica y revisión editorial. Los autores diseñaron la estrategia analítica, verificaron íntegramente todas las salidas estadísticas y asumen plena responsabilidad por el contenido. El registro completo figura en el repositorio público del proyecto.}
+\end{autor}
+\begin{center}
+\textbf{\textit{Resumen}}
+\end{center}
+\vspace{-0.5cm}
+
+\HRule \\[0.3cm]
+
+\begin{abstractredes}
+[Borrador de Fase 2 -- estructura verificada para compilación REDES: Un solo párrafo de 150 a 240 palabras que sintetizará en Fase 5 la pregunta de investigación, los datos de los 343 municipios de Bolivia (CPV-2024 y capas satelitales/OSM), el flujo CRISP-DM (calidad, doble ICL, PCA, agrupamiento y modelo espacial SEM) y los hallazgos principales para política pública.]
+\end{abstractredes}
+
+\vspace{0.2cm}
+
+\small\textit{\textbf{Palabras clave:}} \textit{pobreza multidimensional, datos geoespaciales, minería de datos, componentes principales, modelos espaciales} \\
+\small\textbf{Códigos JEL:} I32, C21, C38, R11, O18 \\
+\HRule \\[0.3cm]
+
+\begin{center}
+\textbf{\textit{Abstract}}
+\end{center}
+\vspace{-0.5cm}
+
+\HRule \\[0.3cm]
+
+\begin{abstractredes}
+[Draft in Phase 2 -- verified REDES template structure: Single paragraph of 150--240 words matching the Spanish abstract in Phase 5.]
+\end{abstractredes}
+
+\vspace{0.2cm}
+
+\small\textit{\textbf{Keywords:}} \textit{multidimensional poverty, geospatial data, data mining, principal component analysis, spatial econometrics} \\
+\small\textbf{JEL Codes:} I32, C21, C38, R11, O18 \\
+\HRule \\[0.2cm]
+
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\renewcommand{\footnotesize}{\scriptsize}
+\setcounter{footnote}{0}
+\lhead[\thepage]{\small{\textit{CUSICANQUI ZÁRATE, L. D. \& BENITEZ SALAS, E. E.}}}
+\newpage
+```
+
+# Introducción
+
+*(Borrador estructural de Fase 2: se redactará en Fase 5 con los resultados finales para los 343 municipios de Bolivia y la pregunta de investigación orientada a hacedores de política pública, adaptando @penafiel2026 al Censo de Población y Vivienda 2024 de @ine2026cpv).*
+
+# Revisión de literatura
+
+*(Síntesis temática dialogada con @cepal2007 sobre el enfoque de Necesidades Básicas Insatisfechas, @elvidge2009 y @andreano2021 sobre luces nocturnas satelitales, @jean2016 y @masaki2020 sobre aprendizaje automático y estimación en áreas pequeñas con datos geoespaciales, y @penafiel2026 como estudio de referencia directa).*
+
+# Datos y Metodología
+
+## Datos y fuentes territoriales
+
+*(Descripción reproducible de las 343 unidades municipales de @labtecnosocial2026, los tabulados censales de @ine2026cpv, las series de radiancia nocturna VIIRS 2012--2024 de @hengl2025viirs, la cobertura urbana construida de @karra2021lulc, el control poblacional de @worldpop2020 y los extractos históricos de infraestructura vial y urbana de OpenStreetMap por @osm2025geofabrik).*
+
+## Flujo CRISP-DM y estrategia metodológica
+
+*(Implementación reproducible bajo @chapman2000 y @chirino2026: auditoría de cinco dimensiones de calidad, diagnóstico de ceros estructurales, detección robusta de anomalías sin eliminación muestral, ingeniería de características con doble ICL, análisis de componentes principales, agrupamiento territorial y econometría espacial siguiendo @anselin1988).*
+
+![Distribución intercensal del NBI (2012--2024) y gradiente por macroregión en 343 municipios](figures/fig01_distribucion_nbi_bolivia.png){#fig-nbi-bolivia width=100%}
+
+![Reducción de asimetría en predictores geoespaciales y de infraestructura tras transformación logarítmica](figures/fig02_transformaciones_eda.png){#fig-transf-eda width=100%}
+
+![Matriz de correlaciones entre predictores geoespaciales, de red y laborales previa al PCA](figures/fig03_correlacion_predictores.png){#fig-corr-pred width=100%}
+
+# Resultados
+
+*(Tablas `booktabs` sin líneas verticales y resultados de PCA, tipologías municipales y modelo espacial SEM que se incorporarán tras la ejecución de la Fase 3).*
+
+# Discusión y Limitaciones
+
+*(Contraste crítico entre los municipios rurales con cero señal satelital u OSM en Bolivia y la exclusión muestral reportada en @penafiel2026, junto con implicaciones de política pública e integración de limitaciones).*
+
+# Conclusiones
+
+*(Síntesis accionable para la focalización territorial de infraestructura y servicios básicos en Bolivia).*
+
+# Referencias {.unnumbered}

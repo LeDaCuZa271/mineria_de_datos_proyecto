@@ -1,0 +1,557 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  spanish,
+  b5paper,
+  10pt,
+  openany,
+  table,
+  dvipsnames]{book}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+% ==============================================================================
+% Preámbulo corregido para Quarto -> REDES (SCEE - U.C.B.)
+% Formato libro 14cm x 21cm, tipografía Charter, APA 7 vía pandoc-citeproc
+% ==============================================================================
+\makeatletter
+\@ifpackageloaded{babel}{%
+  \addto\captionsspanish{\renewcommand{\tablename}{Tabla}}%
+}{%
+  \usepackage[spanish,es-tabla]{babel}%
+}
+\makeatother
+\usepackage[papersize={14cm, 21cm}, lmargin=1.5cm, rmargin=1.5cm, top=2.5cm, bottom=2cm]{geometry}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{longtable}
+\usepackage{lscape}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage[bitstream-charter]{mathdesign}
+\usepackage{textcomp}
+\usepackage{adjustbox}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{ragged2e}
+\usepackage{paralist}
+\usepackage{afterpage}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+
+% Colores de enlaces compatibles con xcolor ya cargado por la clase (sin choque)
+\colorlet{mylinkcolor}{black}
+\colorlet{mycitecolor}{black}
+\colorlet{myurlcolor}{black}
+\AtBeginDocument{
+  \hypersetup{
+    linkcolor  = mylinkcolor,
+    citecolor  = mycitecolor,
+    urlcolor   = myurlcolor,
+    colorlinks = true
+  }
+}
+
+% Encabezados y pies de página estilo REDES Nro. 12
+\chead[]{}
+\rhead[\leftmark]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\lfoot[]{}
+\cfoot[]{}
+\rfoot[]{}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhead[L]{Diciembre - 2026}
+  \fancyhead[C]{S.C.E.E.}
+  \fancyhead[R]{REDES Nro. 12}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\pagestyle{fancy}
+
+% Entornos y jerarquía de títulos REDES
+\newenvironment{abstractredes}{\normalfont\itshape\small}{}
+\newenvironment{autor}{\begin{flushright}\normalfont\scshape\small}{\end{flushright}}
+
+\renewcommand\thesection{\Roman{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+\titleformat{\section}[block]{\normalsize\scshape\centering}{\thesection.\ }{0pt}{}
+\titleformat{\subsection}[block]{\normalsize\bfseries}{\thesubsection.\ }{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titleformat{\chapter}[display]{\large\bfseries\scshape\centering}{\chaptertitlename\ \thechapter}{14pt}{\large}
+\titlespacing*{\chapter}{0pt}{10pt}{8pt}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{0.25cm}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdflang={es},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\author{}
+\date{}
+\begin{document}
+\frontmatter
+
+
+\mainmatter
+\thispagestyle{plain}
+
+\chapter*{\textsc{Del Censo a los Satélites en Bolivia: Medición y Tipologías Territoriales de la Pobreza Estructural (NBI) mediante Datos Geoespaciales, PCA, Agrupamiento y Modelos Espaciales}}
+\markboth{\small\textit{Del Censo a los Satélites en Bolivia}}{\small\textit{}}
+\begin{center}
+\footnotesize\textit{Recibido: 13-12-2026 / Aceptado: Pendiente de evaluación}
+\end{center}
+\begin{autor}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\renewcommand{\footnotesize}{\scriptsize}
+\setcounter{footnote}{0}
+Leandro David Cusicanqui Zárate\footnote{Estudiante de la Carrera de Economía, Universidad Católica Boliviana ``San Pablo'' (U.C.B.), \href{mailto:leandro.cusicanqui.z@ucb.edu.bo}{leandro.cusicanqui.z@ucb.edu.bo}. CRediT: Conceptualization, Data curation, Investigation, Software, Validation, Writing -- original draft, Writing -- review \& editing.}
+\\
+Estefanía Emily Benitez Salas\footnote{Estudiante de la Carrera de Economía, Universidad Católica Boliviana ``San Pablo'' (U.C.B.), \href{mailto:estefania.benitez@ucb.edu.bo}{estefania.benitez@ucb.edu.bo}. CRediT: Conceptualization, Formal analysis, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.}\footnote{Nota de transparencia en uso de IA generativa: Durante el desarrollo del estudio se emplearon herramientas de inteligencia artificial generativa (Gemini y Google Antigravity) como apoyo para depuración de código en R, estructuración metodológica y revisión editorial. Los autores diseñaron la estrategia analítica, verificaron íntegramente todas las salidas estadísticas y asumen plena responsabilidad por el contenido. El registro completo figura en el repositorio público del proyecto.}
+\end{autor}
+\begin{center}
+\textbf{\textit{Resumen}}
+\end{center}
+\vspace{-0.5cm}
+
+\HRule \\[0.3cm]
+
+\begin{abstractredes}
+[Borrador de Fase 2 -- estructura verificada para compilación REDES: Un solo párrafo de 150 a 240 palabras que sintetizará en Fase 5 la pregunta de investigación, los datos de los 343 municipios de Bolivia (CPV-2024 y capas satelitales/OSM), el flujo CRISP-DM (calidad, doble ICL, PCA, agrupamiento y modelo espacial SEM) y los hallazgos principales para política pública.]
+\end{abstractredes}
+
+\vspace{0.2cm}
+
+\small\textit{\textbf{Palabras clave:}} \textit{pobreza multidimensional, datos geoespaciales, minería de datos, componentes principales, modelos espaciales} \\
+\small\textbf{Códigos JEL:} I32, C21, C38, R11, O18 \\
+\HRule \\[0.3cm]
+
+\begin{center}
+\textbf{\textit{Abstract}}
+\end{center}
+\vspace{-0.5cm}
+
+\HRule \\[0.3cm]
+
+\begin{abstractredes}
+[Draft in Phase 2 -- verified REDES template structure: Single paragraph of 150--240 words matching the Spanish abstract in Phase 5.]
+\end{abstractredes}
+
+\vspace{0.2cm}
+
+\small\textit{\textbf{Keywords:}} \textit{multidimensional poverty, geospatial data, data mining, principal component analysis, spatial econometrics} \\
+\small\textbf{JEL Codes:} I32, C21, C38, R11, O18 \\
+\HRule \\[0.2cm]
+
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\renewcommand{\footnotesize}{\scriptsize}
+\setcounter{footnote}{0}
+\lhead[\thepage]{\small{\textit{CUSICANQUI ZÁRATE, L. D. \& BENITEZ SALAS, E. E.}}}
+\newpage
+
+\section{Introducción}\label{introducciuxf3n}
+
+\emph{(Borrador estructural de Fase 2: se redactará en Fase 5 con los
+resultados finales para los 343 municipios de Bolivia y la pregunta de
+investigación orientada a hacedores de política pública, adaptando
+Peñafiel (\citeproc{ref-penafiel2026}{2026}) al Censo de Población y
+Vivienda 2024 de Instituto Nacional de Estadística
+(\citeproc{ref-ine2026cpv}{2026})).}
+
+\section{Revisión de literatura}\label{revisiuxf3n-de-literatura}
+
+\emph{(Síntesis temática dialogada con Comisión Económica para América
+Latina y el Caribe (\citeproc{ref-cepal2007}{2007}) sobre el enfoque de
+Necesidades Básicas Insatisfechas, Elvidge et~al.
+(\citeproc{ref-elvidge2009}{2009}) y Andreano et~al.
+(\citeproc{ref-andreano2021}{2021}) sobre luces nocturnas satelitales,
+Jean et~al. (\citeproc{ref-jean2016}{2016}) y Masaki et~al.
+(\citeproc{ref-masaki2020}{2020}) sobre aprendizaje automático y
+estimación en áreas pequeñas con datos geoespaciales, y Peñafiel
+(\citeproc{ref-penafiel2026}{2026}) como estudio de referencia
+directa).}
+
+\section{Datos y Metodología}\label{datos-y-metodologuxeda}
+
+\subsection{Datos y fuentes
+territoriales}\label{datos-y-fuentes-territoriales}
+
+\emph{(Descripción reproducible de las 343 unidades municipales de Lab
+TecnoSocial (\citeproc{ref-labtecnosocial2026}{2026}), los tabulados
+censales de Instituto Nacional de Estadística
+(\citeproc{ref-ine2026cpv}{2026}), las series de radiancia nocturna
+VIIRS 2012--2024 de Hengl (\citeproc{ref-hengl2025viirs}{2025}), la
+cobertura urbana construida de Karra et~al.
+(\citeproc{ref-karra2021lulc}{2021}), el control poblacional de WorldPop
+(\citeproc{ref-worldpop2020}{2020}) y los extractos históricos de
+infraestructura vial y urbana de OpenStreetMap por OpenStreetMap
+Contributors \& Geofabrik (\citeproc{ref-osm2025geofabrik}{2025})).}
+
+\subsection{Flujo CRISP-DM y estrategia
+metodológica}\label{flujo-crisp-dm-y-estrategia-metodoluxf3gica}
+
+\emph{(Implementación reproducible bajo Chapman et~al.
+(\citeproc{ref-chapman2000}{2000}) y Chirino Gutiérrez
+(\citeproc{ref-chirino2026}{2026}): auditoría de cinco dimensiones de
+calidad, diagnóstico de ceros estructurales, detección robusta de
+anomalías sin eliminación muestral, ingeniería de características con
+doble ICL, análisis de componentes principales, agrupamiento territorial
+y econometría espacial siguiendo Anselin
+(\citeproc{ref-anselin1988}{1988})).}
+
+\begin{figure}[H]
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig01_distribucion_nbi_bolivia.png}
+
+}
+
+\caption{\label{fig-nbi-bolivia}Distribución intercensal del NBI
+(2012--2024) y gradiente por macroregión en 343 municipios}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig02_transformaciones_eda.png}
+
+}
+
+\caption{\label{fig-transf-eda}Reducción de asimetría en predictores
+geoespaciales y de infraestructura tras transformación logarítmica}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/fig03_correlacion_predictores.png}
+
+}
+
+\caption{\label{fig-corr-pred}Matriz de correlaciones entre predictores
+geoespaciales, de red y laborales previa al PCA}
+
+\end{figure}%
+
+\section{Resultados}\label{resultados}
+
+\emph{(Tablas \texttt{booktabs} sin líneas verticales y resultados de
+PCA, tipologías municipales y modelo espacial SEM que se incorporarán
+tras la ejecución de la Fase 3).}
+
+\section{Discusión y Limitaciones}\label{discusiuxf3n-y-limitaciones}
+
+\emph{(Contraste crítico entre los municipios rurales con cero señal
+satelital u OSM en Bolivia y la exclusión muestral reportada en Peñafiel
+(\citeproc{ref-penafiel2026}{2026}), junto con implicaciones de política
+pública e integración de limitaciones).}
+
+\section{Conclusiones}\label{conclusiones}
+
+\emph{(Síntesis accionable para la focalización territorial de
+infraestructura y servicios básicos en Bolivia).}
+
+\section*{Referencias}\label{referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-andreano2021}
+Andreano, M. S., Benedetti, R., Piersimoni, F., \& Savio, G. (2021).
+Mapping poverty of {Latin American} and {Caribbean} countries from
+heaven through night-light satellite images. \emph{Social Indicators
+Research}, \emph{156}, 533-562.
+\url{https://doi.org/10.1007/s11205-020-02267-1}
+
+\bibitem[\citeproctext]{ref-anselin1988}
+Anselin, L. (1988). \emph{Spatial Econometrics: Methods and Models}.
+Kluwer Academic Publishers.
+
+\bibitem[\citeproctext]{ref-chapman2000}
+Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T.,
+Shearer, C., \& Wirth, R. (2000). \emph{{CRISP-DM} 1.0: Step-by-step
+data mining guide}. SPSS Inc.
+
+\bibitem[\citeproctext]{ref-chirino2026}
+Chirino Gutiérrez, Á. L. (2026). \emph{Miner{í}a de Datos}. Edici{ó}n
+digital de c{á}tedra.
+\url{https://alvarolimber.github.io/data_mining/_book/}
+
+\bibitem[\citeproctext]{ref-cepal2007}
+Comisión Económica para América Latina y el Caribe. (2007). \emph{La
+medida de necesidades b{á}sicas insatisfechas ({NBI}) como instrumento
+de medici{ó}n de la pobreza y focalizaci{ó}n de programas} (Serie
+Estudios y Perspectivas LC/L.2840-P). CEPAL.
+\url{https://www.cepal.org/es/publicaciones/3544}
+
+\bibitem[\citeproctext]{ref-elvidge2009}
+Elvidge, C. D., Sutton, P. C., Ghosh, T., Tuttle, B. T., Baugh, K. E.,
+Bhaduri, B., \& Bright, E. (2009). A global poverty map derived from
+satellite data. \emph{Computers \& Geosciences}, \emph{35}(8),
+1652-1660. \url{https://doi.org/10.1016/j.cageo.2009.01.009}
+
+\bibitem[\citeproctext]{ref-hengl2025viirs}
+Hengl, T. (2025). \emph{Annual time series of global {VIIRS} nighttime
+lights for 2000--2024 at 500-m spatial resolution}. OpenGeoHub / Zenodo.
+\url{https://doi.org/10.5281/zenodo.17294744}
+
+\bibitem[\citeproctext]{ref-ine2026cpv}
+Instituto Nacional de Estadística. (2026). \emph{Censo de Poblaci{ó}n y
+Vivienda 2024: Tabulados de Pobreza por Necesidades B{á}sicas
+Insatisfechas ({NBI}) y Caracter{í}sticas Econ{ó}micas}. Estado
+Plurinacional de Bolivia. \url{https://cpv2024.ine.gob.bo/}
+
+\bibitem[\citeproctext]{ref-jean2016}
+Jean, N., Burke, M., Xie, M., Davis, W. M., Lobell, D. B., \& Ermon, S.
+(2016). Combining satellite imagery and machine learning to predict
+poverty. \emph{Science}, \emph{353}(6301), 790-794.
+\url{https://doi.org/10.1126/science.aaf7894}
+
+\bibitem[\citeproctext]{ref-karra2021lulc}
+Karra, K., Kontgis, C., Statman-Weil, Z., Mazzariello, J. C., Mathis,
+M., \& Brumby, S. P. (2021). Global land use/land cover with
+{Sentinel-2} and deep learning. \emph{2021 {IEEE} International
+Geoscience and Remote Sensing Symposium ({IGARSS})}, 4704-4707.
+\url{https://doi.org/10.1109/IGARSS47720.2021.9553499}
+
+\bibitem[\citeproctext]{ref-labtecnosocial2026}
+Lab TecnoSocial. (2026). \emph{Unidades territoriales del nivel
+municipal de {Bolivia} 2024 ({CPV-2024})}. Conjunto de datos
+geogr{á}ficos, Licencia CC BY 4.0.
+\url{https://lab-tecnosocial.github.io/municipios-bolivia-2024/}
+
+\bibitem[\citeproctext]{ref-masaki2020}
+Masaki, T., Newhouse, D., Silwal, A. R., Bedada, A., \& Engstrom, R.
+(2020). \emph{Small Area Estimation of Non-Monetary Poverty with
+Geospatial Data} (Policy Research Working Paper No. 9383). World Bank.
+\url{https://openknowledge.worldbank.org/server/api/core/bitstreams/9d4473f3-104f-5fa4-8758-0e5035dad36e/content}
+
+\bibitem[\citeproctext]{ref-osm2025geofabrik}
+OpenStreetMap Contributors, \& Geofabrik. (2025). \emph{{OpenStreetMap}
+historical data extract for {Bolivia} (2025-01-01)}. Conjunto de datos
+geoespaciales en formato PBF.
+\url{https://download.geofabrik.de/south-america/bolivia-250101.osm.pbf}
+
+\bibitem[\citeproctext]{ref-penafiel2026}
+Peñafiel, M. (2026). From the Census to Satellites: New Tools for
+Measuring Poverty in {Ecuador}. \emph{Revista Cuestiones Econ{ó}micas},
+\emph{36}(1), 100-126. \url{https://doi.org/10.47550/RCE/36.1.4}
+
+\bibitem[\citeproctext]{ref-worldpop2020}
+WorldPop. (2020). \emph{Global High Resolution Population Denominators
+Project: {Bolivia} 2020 Constrained {UN}-adjusted (100 m)}. University
+of Southampton.
+\url{https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/BOL/}
+
+\end{CSLReferences}
+
+
+\backmatter
+
+
+\end{document}

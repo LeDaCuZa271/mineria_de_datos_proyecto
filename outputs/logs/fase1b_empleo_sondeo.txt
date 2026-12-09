@@ -1,0 +1,211 @@
+======================================================================
+SONDEO DE VELOCIDAD Y EMPLEO INE CPV-2024: 2026-12-09 12:49:00 
+======================================================================
+
+=== 1. MEDICIÓN EMPÍRICA DE VELOCIDAD (VENTANA 15 SEGUNDOS POR SERVIDOR) ===
+                                             fuente http_head accept_ranges
+1 nube.ine.gob.bo (CARACTERISTICAS_ECONOMICAS.xlsx)       200          none
+2         nimbus.ine.gob.bo (Base de datos CSV.zip)       200          none
+  tamano_mb seg_muestra kb_descargados velocidad_kbs tiempo_est_min
+1     61.91          15         4224.0        281.52            3.6
+2    430.27          15        93947.8       6263.18            1.1
+
+=== 2. INSPECCIÓN DE ESTRUCTURA O RECOMENDACIÓN OPERATIVA ===
+Archivo Excel disponible localmente: data/raw/ine/CARACTERISTICAS_ECONOMICAS.xlsx | Bytes: 61906726 
+Total hojas ( 13 ): Índice | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Glosario | Ficha técnica 
+
+--- Contenido completo de la hoja Índice ---
+   CARACTERÍSTICAS ECONÓMICAS
+1                        <NA>
+2                      CUADRO
+3                           1
+4                           2
+5                           3
+6                           4
+7                           5
+8                           6
+9                           7
+10                          8
+11                          9
+12                         10
+13                   GLOSARIO
+14              FICHA TÉCNICA
+                                                                                                                                                                                                                                                  ...2
+1                                                                                                                                                                                                                                                 <NA>
+2                                                                                                                                                                                                                                              DETALLE
+3            BOLIVIA: POBLACIÓN DE 14 O MÁS AÑOS DE EDAD, POR CONDICIÓN DE ACTIVIDAD Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024\r\n(En número)
+4        BOLIVIA: POBLACIÓN DE 14 O MÁS AÑOS DE EDAD, POR CONDICIÓN DE ACTIVIDAD Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024\r\n(En porcentaje)
+5               BOLIVIA: INDICADORES DE EMPLEO 14 O MÁS AÑOS DE EDAD POR SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024\r\n(En porcentaje e índices)
+6      BOLIVIA: POBLACIÓN OCUPADA DE 14 O MÁS AÑOS DE EDAD POR CATEGORÍA OCUPACIONAL Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024\r\n(En número)
+7  BOLIVIA: POBLACIÓN OCUPADA DE 14 O MÁS AÑOS DE EDAD POR CATEGORÍA OCUPACIONAL Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024\r\n(En porcentaje)
+8          BOLIVIA: POBLACIÓN OCUPADA DE 14 O MÁS AÑOS DE EDAD POR GRUPO OCUPACIONAL Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024\r\n(En número)
+9      BOLIVIA: POBLACIÓN OCUPADA DE 14 O MÁS AÑOS DE EDAD POR GRUPO OCUPACIONAL Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024\r\n(En porcentaje)
+10       BOLIVIA: POBLACIÓN OCUPADA DE 14 O MÁS AÑOS DE EDAD POR ACTIVIDAD ECONÓMICA Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSO 2001 \r\n(En número y porcentaje)
+11            BOLIVIA: POBLACIÓN OCUPADA DE 14 O MÁS AÑOS DE EDAD POR ACTIVIDAD ECONÓMICA Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2012 Y 2024 \r\n(En número)
+12       BOLIVIA: POBLACIÓN OCUPADA DE 14 O MÁS AÑOS DE EDAD POR ACTIVIDAD ECONÓMICA Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA Y MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2012 Y 2024 \r\n(En porcentaje)
+13                                                                                                                                                                                                              GLOSARIO DE ESTADÍSTICAS E INDICADORES
+14                                                                                                                                                                                                         FICHA TÉCNICA DE ESTADÍSTICAS E INDICADORES
+
+--- Encabezados hoja '1' (primeras 8 filas) ---
+  Col  1: ÍNDICE
+  Col  2: Cuadro N° 1 | BOLIVIA: POBLACIÓN DE 14 O MÁS AÑOS DE EDAD, POR CONDICIÓN DE ACTIVIDAD Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024 | (En número) | N°
+  Col  3: NIVEL
+  Col  4: DEPARTAMENTO
+  Col  5: PROVINCIA
+  Col  6: MUNICIPIO/TIOC
+  Col  7: ÁREA Y GRUPO DE EDAD
+  Col  8: 2001 | POBLACIÓN TOTAL (PT)(1)
+  Col  9: POBLACIÓN EN EDAD DE NO TRABAJAR (PENT) | Total
+  Col 10: Hombres
+  Col 11: Mujeres
+  Col 12: POBLACIÓN EN EDAD DE TRABAJAR (14 O MÁS AÑOS DE EDAD) (PET) | Población económicamente activa (PEA) | Total
+  Col 13: Población ocupada (PO)
+  Col 14: 
+  Col 15: Población desocupada (PD)
+  Col 16: 
+  Col 17: Población económicamente inactiva (PEI) | Total
+  Col 18: Hombres
+  Col 19: Mujeres
+  Col 20: Sin especificar (2)
+  Col 21: 2012 | POBLACIÓN TOTAL (PT)(1)
+  Col 22: POBLACIÓN EN EDAD DE NO TRABAJAR (PENT) | Total
+  Col 23: Hombres
+  Col 24: Mujeres
+  Col 25: POBLACIÓN EN EDAD DE TRABAJAR (14 O MÁS AÑOS DE EDAD) (PET) | Población económicamente activa (PEA) | Total
+  Col 26: Población ocupada (PO)
+  Col 27: 
+  Col 28: Población desocupada (PD)
+  Col 29: 
+  Col 30: Población económicamente inactiva (PEI) | Total
+  Col 31: Hombres
+  Col 32: Mujeres
+  Col 33: Sin especificar (2)
+  Col 34: 2024 | POBLACIÓN TOTAL (PT)(1)
+  Col 35: POBLACIÓN EN EDAD DE NO TRABAJAR (PENT) | Total
+  Col 36: Hombres
+  Col 37: Mujeres
+  Col 38: POBLACIÓN EN EDAD DE TRABAJAR (14 O MÁS AÑOS DE EDAD) (PET) | Población económicamente activa (PEA) | Total
+  Col 39: Población ocupada (PO)
+  Col 40: 
+  Col 41: Población desocupada (PD)
+  Col 42: 
+  Col 43: Población económicamente inactiva (PEI) | Total
+  Col 44: Hombres
+  Col 45: Mujeres
+  Col 46: Sin especificar (2)
+
+--- Encabezados hoja '2' (primeras 8 filas) ---
+  Col  1: ÍNDICE
+  Col  2: Cuadro N° 2 | BOLIVIA: POBLACIÓN DE 14 O MÁS AÑOS DE EDAD, POR CONDICIÓN DE ACTIVIDAD Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024 | (En porcentaje) | N°
+  Col  3: NIVEL
+  Col  4: DEPARTAMENTO
+  Col  5: PROVINCIA
+  Col  6: MUNICIPIO/TIOC
+  Col  7: ÁREA Y GRUPO DE EDAD
+  Col  8: 2001 | POBLACIÓN TOTAL (PT) (1)
+  Col  9: POBLACIÓN EN EDAD DE NO TRABAJAR (PENT) | Total
+  Col 10: Hombres
+  Col 11: Mujeres
+  Col 12: POBLACIÓN EN EDAD DE TRABAJAR (14 O MÁS AÑOS DE EDAD) (PET) | Población económicamente activa (PEA) | Total
+  Col 13: Población ocupada (PO)
+  Col 14: 
+  Col 15: Población desocupada (PD)
+  Col 16: 
+  Col 17: Población económicamente inactiva (PEI) | Total
+  Col 18: Hombres
+  Col 19: Mujeres
+  Col 20: 2012 | POBLACIÓN TOTAL (PT) (1)
+  Col 21: POBLACIÓN EN EDAD DE NO TRABAJAR (PENT) | Total
+  Col 22: Hombres
+  Col 23: Mujeres
+  Col 24: POBLACIÓN EN EDAD DE TRABAJAR (14 O MÁS AÑOS DE EDAD) (PET) | Población económicamente activa (PEA) | Total
+  Col 25: Población ocupada (PO)
+  Col 26: 
+  Col 27: Población desocupada (PD)
+  Col 28: 
+  Col 29: Población económicamente inactiva (PEI) | Total
+  Col 30: Hombres
+  Col 31: Mujeres
+  Col 32: 2024 | POBLACIÓN TOTAL (PT) (1)
+  Col 33: POBLACIÓN EN EDAD DE NO TRABAJAR (PENT) | Total
+  Col 34: Hombres
+  Col 35: Mujeres
+  Col 36: POBLACIÓN EN EDAD DE TRABAJAR (14 O MÁS AÑOS DE EDAD) (PET) | Población económicamente activa (PEA) | Total
+  Col 37: Población ocupada (PO)
+  Col 38: 
+  Col 39: Población desocupada (PD)
+  Col 40: 
+  Col 41: Población económicamente inactiva (PEI) | Total
+  Col 42: Hombres
+  Col 43: Mujeres
+
+--- Encabezados hoja '3' (primeras 8 filas) ---
+  Col  1: ÍNDICE
+  Col  2: Cuadro N° 3 | BOLIVIA: INDICADORES DE EMPLEO DE LA POBLACIÓN DE 14 O MÁS AÑOS DE EDAD POR SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024 | (En porcentaje e índice) | N°
+  Col  3: NIVEL
+  Col  4: DEPARTAMENTO
+  Col  5: PROVINCIA
+  Col  6: MUNICIPIO/TIOC
+  Col  7: ÁREA Y GRUPO DE EDAD
+  Col  8: 2001 | Tasa bruta de participación (TBP) (En porcentaje) | Total
+  Col  9: Hombres
+  Col 10: Mujeres
+  Col 11: Tasa global de participación (TGP) (En porcentaje) | Total
+  Col 12: Hombres
+  Col 13: Mujeres
+  Col 14: Tasa de oferta potencial (TOP) (En porcentaje) | Total
+  Col 15: Hombres
+  Col 16: Mujeres
+  Col 17: Índice de carga económica (ICE) | Total
+  Col 18: Hombres
+  Col 19: Mujeres
+  Col 20: Tasa de ocupación (TO) (En porcentaje) | Total
+  Col 21: Hombres
+  Col 22: Mujeres
+  Col 23: 2012 | Tasa bruta de participación (TBP) (En porcentaje) | Total
+  Col 24: Hombres
+  Col 25: Mujeres
+  Col 26: Tasa global de participación (TGP) (En porcentaje) | Total
+  Col 27: Hombres
+  Col 28: Mujeres
+  Col 29: Tasa de oferta potencial (TOP) (En porcentaje) | Total
+  Col 30: Hombres
+  Col 31: Mujeres
+  Col 32: Índice de carga económica (ICE) | Total
+  Col 33: Hombres
+  Col 34: Mujeres
+  Col 35: Tasa de ocupación (TO) (En porcentaje) | Total
+  Col 36: Hombres
+  Col 37: Mujeres
+  Col 38: 2024 | Tasa bruta de participación (TBP) (En porcentaje) | Total
+  Col 39: Hombres
+  Col 40: Mujeres
+  Col 41: Tasa global de participación (TGP) (En porcentaje) | Total
+  Col 42: Hombres
+  Col 43: Mujeres
+  Col 44: Tasa de oferta potencial (TOP) (En porcentaje) | Total
+  Col 45: Hombres
+  Col 46: Mujeres
+  Col 47: Índice de carga económica (ICE) | Total
+  Col 48: Hombres
+  Col 49: Mujeres
+  Col 50: Tasa de ocupación (TO) (En porcentaje) | Total
+  Col 51: Hombres
+  Col 52: Mujeres
+
+--- Verificación de filas municipales en Hoja '3' (Indicadores de Empleo 2001/2012/2024) ---
+Dimensiones completas Hoja '3': 9796 x 52 
+Valores de NIVEL (Col 3):
+
+  Departamento Municipio/TIOC          NIVEL           País      Provincia 
+           189           7203              1             21           2373 
+Valores de ÁREA Y GRUPO DE EDAD (Col 7) dentro de NIVEL == 'Municipio' (primeros 20):
+character(0)
+Filas donde Col 6 (MUNICIPIO/TIOC) == Col 7 (Total municipal): 0 
+# A tibble: 0 × 10
+# ℹ 10 variables: ...3 <chr>, ...4 <chr>, ...5 <chr>, ...6 <chr>, ...7 <chr>,
+#   ...35 <chr>, ...38 <chr>, ...41 <chr>, ...47 <chr>, ...50 <chr>
+
+======================================================================
+FIN SONDEO EMPLEO: 2026-12-09 12:49:35 
+======================================================================

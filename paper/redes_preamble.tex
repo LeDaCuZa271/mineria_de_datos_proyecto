@@ -1,0 +1,83 @@
+% ==============================================================================
+% Preámbulo corregido para Quarto -> REDES (SCEE - U.C.B.)
+% Formato libro 14cm x 21cm, tipografía Charter, APA 7 vía pandoc-citeproc
+% ==============================================================================
+\makeatletter
+\@ifpackageloaded{babel}{%
+  \addto\captionsspanish{\renewcommand{\tablename}{Tabla}}%
+}{%
+  \usepackage[spanish,es-tabla]{babel}%
+}
+\makeatother
+\usepackage[papersize={14cm, 21cm}, lmargin=1.5cm, rmargin=1.5cm, top=2.5cm, bottom=2cm]{geometry}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{longtable}
+\usepackage{lscape}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage[bitstream-charter]{mathdesign}
+\usepackage{textcomp}
+\usepackage{adjustbox}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{ragged2e}
+\usepackage{paralist}
+\usepackage{afterpage}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+
+% Colores de enlaces compatibles con xcolor ya cargado por la clase (sin choque)
+\colorlet{mylinkcolor}{black}
+\colorlet{mycitecolor}{black}
+\colorlet{myurlcolor}{black}
+\AtBeginDocument{
+  \hypersetup{
+    linkcolor  = mylinkcolor,
+    citecolor  = mycitecolor,
+    urlcolor   = myurlcolor,
+    colorlinks = true
+  }
+}
+
+% Encabezados y pies de página estilo REDES Nro. 12
+\chead[]{}
+\rhead[\leftmark]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\lfoot[]{}
+\cfoot[]{}
+\rfoot[]{}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhead[L]{Diciembre - 2026}
+  \fancyhead[C]{S.C.E.E.}
+  \fancyhead[R]{REDES Nro. 12}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\pagestyle{fancy}
+
+% Entornos y jerarquía de títulos REDES
+\newenvironment{abstractredes}{\normalfont\itshape\small}{}
+\newenvironment{autor}{\begin{flushright}\normalfont\scshape\small}{\end{flushright}}
+
+\renewcommand\thesection{\Roman{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+\titleformat{\section}[block]{\normalsize\scshape\centering}{\thesection.\ }{0pt}{}
+\titleformat{\subsection}[block]{\normalsize\bfseries}{\thesubsection.\ }{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titleformat{\chapter}[display]{\large\bfseries\scshape\centering}{\chaptertitlename\ \thechapter}{14pt}{\large}
+\titlespacing*{\chapter}{0pt}{10pt}{8pt}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{0.25cm}

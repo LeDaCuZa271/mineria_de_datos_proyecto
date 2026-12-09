@@ -1,0 +1,31 @@
+======================================================================
+INICIO EXTRACCIÓN SATELITAL (RESPALDO R): 2026-12-09 13:21:03 
+======================================================================
+
+Municipios cargados: 343 
+
+=== 1. ZENODO VIIRS ANUAL 500m (2024 y 2012) ===
+VIIRS 2024 encontrado localmente: nightlights.average_viirs.v21_m_500m_s_20240101_20241231_go_epsg4326_v20250904.tif
+VIIRS 2024 listo | CRS: WGS 84 | scoff: 10,0
+VIIRS 2012 encontrado localmente: nightlights.average_viirs.v21_m_500m_s_20120101_20121231_go_epsg4326_v20250904.tif
+VIIRS 2012 listo | CRS: WGS 84 | scoff: 1,0
+VIIRS 2024 y 2012 extraídos con éxito para los 343 municipios.
+
+Reutilizando capas STAC ya extraídas localmente (m2_auo_dw, ndvi_2024, mndwi_2024) sin re-consultar Planetary Computer.
+
+======================================================================
+Respaldo satelital guardado en data/interim/satelital_343.csv
+Filas: 343 | Columnas: 13 | Tiempo total: 10.1 segundos
+            variable n_obs n_na n_cero        min      mediana           max
+1     viirs_avg_2024   343    0      4  0.000e+00       0.0260  3.244190e+01
+2     viirs_med_2024   343    0    327  0.000e+00       0.0000  2.400000e+01
+3     viirs_max_2024   343    0      4  0.000e+00       8.0000  2.250000e+02
+4     viirs_sum_2024   343    0      4  0.000e+00     156.5343  5.703498e+04
+5  viirs_cf_cvg_2024     0  343      0         NA           NA            NA
+6     viirs_avg_2012   343    0     27  0.000e+00       0.0052  1.761920e+01
+7          ndvi_2024   343    0      0  9.340e-02       0.3237  8.496000e-01
+8         mndwi_2024   343    0      0 -6.177e-01      -0.4905 -1.629000e-01
+9          m2_auo_dw   343    0      0  1.622e+05 3847158.0782  4.025412e+08
+10      m2_auo_modis     0  343      0         NA           NA            NA
+11        modis_year   343    0      0  2.023e+03    2023.0000  2.023000e+03
+======================================================================

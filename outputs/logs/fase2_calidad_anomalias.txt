@@ -1,0 +1,161 @@
+======================================================================
+FASE 2 (PASO 2.1) — CALIDAD, CEROS ESTRUCTURALES Y ANOMALÍAS
+Ejecución: 2026-12-09 13:23:30 | Semilla: 2026
+======================================================================
+
+1. Dataset integrado cargado: 343 filas x 62 columnas.
+Columnas vacías exclusivas de ruta GEE retiradas tras documentar 100% NA en respaldo R:
+  - viirs_cf_cvg_2024    (NA = 343 / 343)
+  - m2_auo_modis         (NA = 343 / 343)
+Columnas activas retenidas (incluyendo geometría): 60 
+
+=== 2. AUDITORÍA DE LAS 5 DIMENSIONES DE CALIDAD ===
+Dimensión Unicidad e Integridad Espacial: cod_mun únicos = 343/343 | geometrías inválidas = 0 | CRS = EPSG:4326
+Dimensión Completitud: total de valores NA en tabla de atributos (343 x 59) = 0 (100% completo).
+Dimensión Validez [0,1] en proporciones: máximo casos fuera de rango = 0 
+Dimensión Validez índices espectrales: ndvi_2024 [0.0934, 0.8496] | mndwi_2024 [-0.6177, -0.1629]
+
+Dimensión Consistencia:
+  - Identidad (nbs_2024 + umbral_2024 + nbi_2024 ≈ 1): max_abs_diff = 0.000000 | mediana = 0.000000 | <=0.002 en 343/343 municipios
+  - Descomposición (pobre_mod + pobre_indig + pobre_marg ≈ nbi_2024): max_abs_diff = 0.000000 | mediana = 0.000000 | <=0.002 en 343/343
+  - Consistencia laboral (er_2024 <= tgp_2024): violaciones = 0 | desocupación implícita relativa min=0.0052, med=0.0179, max=0.0702
+
+Dimensión Precisión (pob_nbi_2024 [INE CPV-2024] vs pop_wp2020 [WorldPop 2020 Constrained]):
+  - Suma nacional municipal: CPV-2024 NBI = 10,897,216 vs WorldPop 2020 = 11,643,073
+  - Correlación: Pearson r = 0.9984 | Spearman rho = 0.9490 | diferencia relativa mediana (en WP>0) = 4.36%
+  - Municipios con pop_wp2020 == 0 (4 casos; WorldPop Constrained enmascara asentamientos dispersos):
+  cod_mun nombre_dep    nombre_prov                                  nombre_mun  area_km2 pob_nbi_2024  nbi_2024 m2_auo_dw viirs_avg_2024
+1  040903      Oruro         Sabaya Uru Chipaya (Nación Originaria Uru Chipaya)  357.8918         2245 0.6708241  640100.0    0.003401374
+2  041502      Oruro     Mejillones                                Todos Santos  218.3644         1065 0.3633803  162200.0    0.011151888
+3  090202      Pando       Manuripi                                   San Pedro 2645.9557         3071 0.9462716  335514.9    0.003747784
+4  090503      Pando Federico Román                              Santos Mercado 6638.4429         2083 0.7873260  227800.0    0.000000000
+
+Diccionario de variables exportado -> outputs/tables/fase2_diccionario_variables.csv ( 59 variables).
+
+=== 3. DIAGNÓSTICO DE CEROS ESTRUCTURALES (TEMA 5.3: LA NO INFORMACIÓN ES INFORMACIÓN) ===
+Conteo de ceros estructurales recodificados temporalmente como NA:
+  - viirs_avg_2024 :  4 ceros (1.17%)
+  - viirs_avg_2012 : 27 ceros (7.87%)
+  - edi            :  6 ceros (1.75%)
+  - edu            :  5 ceros (1.46%)
+  - ds             : 18 ceros (5.25%)
+  - pop_wp2020     :  4 ceros (1.17%)
+
+--- 3.1 Patrones de ausencia (mice::md.pattern sobre las 6 variables con ceros) ---
+    viirs_avg_2024 pop_wp2020 edu edi ds viirs_avg_2012   
+296              1          1   1   1  1              1  0
+19               1          1   1   1  1              0  1
+7                1          1   1   1  0              1  1
+4                1          1   1   1  0              0  2
+5                1          1   1   0  1              1  1
+1                1          1   1   0  0              0  3
+2                1          1   0   1  1              1  1
+2                1          1   0   1  0              1  2
+2                1          0   1   1  1              1  1
+1                1          0   1   1  0              1  2
+1                0          1   1   1  1              0  2
+1                0          1   1   1  0              0  3
+1                0          1   0   1  0              0  4
+1                0          0   1   1  0              1  3
+                 4          4   5   6 18             27 64
+
+--- 3.2 Diagnóstico Influx / Outflux (mice::flux) ---
+                 pobs influx outflux   ainb   aout   fico
+nbi_2024       1.0000 0.0000  1.0000 0.0000 0.0187 0.1370
+er_2024        1.0000 0.0000  1.0000 0.0000 0.0187 0.1370
+ndvi_2024      1.0000 0.0000  1.0000 0.0000 0.0187 0.1370
+m2_auo_dw      1.0000 0.0000  1.0000 0.0000 0.0187 0.1370
+crts           1.0000 0.0000  1.0000 0.0000 0.0187 0.1370
+viirs_avg_2024 0.9883 0.0086  0.8125 0.8000 0.0153 0.1268
+viirs_avg_2012 0.9213 0.0696  0.3906 0.9556 0.0079 0.0633
+edi            0.9825 0.0156  0.8750 0.9667 0.0166 0.1217
+edu            0.9854 0.0121  0.8438 0.9000 0.0160 0.1243
+ds             0.9475 0.0442  0.4688 0.9111 0.0092 0.0892
+pop_wp2020     0.9883 0.0100  0.8906 0.9250 0.0168 0.1268
+
+--- 3.3 Test MCAR de Little (naniar::mcar_test) ---
+  statistic  df   p.value missing.patterns
+1  115.5821 117 0.5197102               14
+Interpretación Little MCAR: chi2 = 115.5821, df = 117, p = 0.51971 -> No se rechaza MCAR al 5%.
+
+--- 3.4 Prueba de Wilcoxon: nbi_2024 según presencia de cero satelital/OSM ---
+Criterio ampliado (VIIRS 12/24, edi, edu o ds == 0): n_cero = 45 vs n_completo = 298
+  Mediana NBI con cero señal = 0.6215 (media = 0.5811) vs señal completa = 0.5036 (media = 0.5011) | W = 5075.0, p = 0.00858488
+Criterio solo corte transversal actual (VIIRS 2024, edi, edu o ds == 0): n_cero = 26 vs n_completo = 317
+  Mediana NBI con cero señal = 0.5804 (media = 0.5438) vs señal completa = 0.5149 (media = 0.5089) | W = 3702.0, p = 0.389252
+null device 
+          1 
+
+Gráfico diagnóstico VIM::marginplot guardado -> outputs/logs/diag_marginplot_ceros.png
+
+=== 4. DETECCIÓN DE ANOMALÍAS (TEMA 5.2 — DECISIÓN 3A: NO ELIMINACIÓN) ===
+--- 4.1 Resumen de outliers univariantes sobre variables crudas ---
+         variable      mediana          iqr      mad_esc n_out_iqr pct_out_iqr n_out_z3 n_out_mad35
+1        nbi_2024       0.5153       0.3150       0.2312         0        0.00        0           0
+2        nbi_2012       0.7371       0.2602       0.1886         3        0.87        0           0
+3    pob_nbi_2024   11480.0000   13667.5000    8806.6440        41       11.95        4          39
+4        area_km2    1087.2956    2292.4348    1176.2958        44       12.83        6          53
+5         er_2024       0.7630       0.0924       0.0702         0        0.00        0           0
+6  viirs_avg_2024       0.0260       0.1077       0.0336        53       15.45        4          78
+7  viirs_avg_2012       0.0052       0.0265       0.0076        63       18.37        5          82
+8       ndvi_2024       0.3237       0.3772       0.2280         0        0.00        0           0
+9      mndwi_2024      -0.4905       0.1199       0.0862         6        1.75        4           2
+10      m2_auo_dw 3847158.0782 9440517.7898 4312079.9252        40       11.66        7          49
+11           crts     781.0000    1217.0000     702.7524        26        7.58        4          27
+12        km_vias     760.6702    1039.0654     658.5201        27        7.87        7          27
+13             ct     381.0000     670.0000     375.0978        27        7.87        4          32
+14             dt       0.0012       0.0018       0.0011        27        7.87        9          27
+15            edi     158.0000     555.0000     219.4248        47       13.70        2          61
+16            edu      14.0000      25.5000      14.8260        25        7.29        5          27
+17           serv      35.0000      59.0000      35.5824        26        7.58        4          26
+18             cs      13.0000      21.0000      11.8608        19        5.54        9          22
+19             ds       0.1071       0.1976       0.1259        26        7.58       10          24
+
+--- 4.2 Outliers multivariantes (MCD alpha=0.75 vs BACON alpha=0.05) ---
+Dimensión p = 12 | Umbral chi-cuadrado MCD (0.975, df=12) = 23.3367 (D = 4.8308)
+Outliers MCD (alpha=0.75):   87 / 343 municipios (25.36%)
+Outliers BACON (alpha=0.05): 40 / 343 municipios (11.66%)
+Consenso ambos métodos:      40 / 343 municipios
+
+Top 15 municipios atípicos multivariantes (ordenados por D^2 MCD; se conservan en muestra = 343):
+   cod_mun nombre_dep        nombre_prov               nombre_mun nbi_2024 pob_nbi_2024 dist_mah_mcd dist_mah_mcd_sq dist_bacon es_outlier_mcd es_outlier_bacon
+1   020105     La Paz            Murillo                  El Alto   0.1687       870023      95.4810        9116.614    42.0992           TRUE             TRUE
+2   030905 Cochabamba        Quillacollo              Colcapirhua   0.0699        65361      93.2672        8698.773    39.0569           TRUE             TRUE
+3   030101 Cochabamba            Cercado               Cochabamba   0.1698       645638      88.1714        7774.199    38.4894           TRUE             TRUE
+4   040101      Oruro            Cercado                    Oruro   0.1232       288663      80.2639        6442.290    34.1224           TRUE             TRUE
+5   070101 Santa Cruz      Andrés Ibáñez  Santa Cruz de la Sierra   0.1040      1551843      60.8733        3705.559    26.6601           TRUE             TRUE
+6   031401 Cochabamba             Punata                   Punata   0.2199        34172      45.2317        2045.911    18.3382           TRUE             TRUE
+7   020104     La Paz            Murillo                Achocalla   0.4324        43859      41.9668        1761.213    17.3761           TRUE             TRUE
+8   030801 Cochabamba      Germán Jordán                    Cliza   0.1564        20328      41.4685        1719.638    16.4382           TRUE             TRUE
+9   031001 Cochabamba            Chapare                   Sacaba   0.2035       212991      39.9406        1595.255    16.5372           TRUE             TRUE
+10  071001 Santa Cruz Obispo Santisteban                  Montero   0.1610       120410      39.1130        1529.830    16.0109           TRUE             TRUE
+11  030901 Cochabamba        Quillacollo              Quillacollo   0.1461       162762      37.5889        1412.922    15.4959           TRUE             TRUE
+12  020801     La Paz             Ingavi                   Viacha   0.2750       109291      34.4530        1187.008    14.3871           TRUE             TRUE
+13  020101     La Paz            Murillo Nuestra Señora de La Paz   0.0724       723535      33.8943        1148.821    16.8112           TRUE             TRUE
+14  050101     Potosí        Tomás Frías                   Potosí   0.1675       212009      33.4695        1120.208    13.9753           TRUE             TRUE
+15  030904 Cochabamba        Quillacollo                    Vinto   0.2093        54651      32.4236        1051.291    12.6516           TRUE             TRUE
+   ambos_metodos
+1           TRUE
+2           TRUE
+3           TRUE
+4           TRUE
+5           TRUE
+6           TRUE
+7           TRUE
+8           TRUE
+9           TRUE
+10          TRUE
+11          TRUE
+12          TRUE
+13          TRUE
+14          TRUE
+15          TRUE
+null device 
+          1 
+
+Gráfico matplot() guardado -> outputs/logs/diag_matplot_perfiles.png
+
+Dataset guardado con banderas diagnósticas -> data/interim/bolivia_343_con_flags.rds (343 filas).
+======================================================================
+FIN AUDITORÍA CALIDAD Y ANOMALÍAS: 2026-12-09 13:23:33 
+======================================================================

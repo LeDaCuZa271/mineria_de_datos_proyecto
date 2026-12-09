@@ -1,0 +1,366 @@
+======================================================================
+INICIO FASE 1A: 2026-12-09 10:40:51 
+======================================================================
+
+=== 1. CARTOGRAFÍA OFICIAL (343 UNIDADES) ===
+Archivo: data/raw/geo/municipios_bolivia_2024.geojson | Bytes: 1639144 
+Archivo: data/raw/geo/municipios_bolivia_2024.csv | Bytes: 27852 
+Archivo: data/raw/geo/departamentos_bolivia.geojson | Bytes: 331946 
+Filas (unidades territoriales): 343 
+CRS: WGS 84 
+Geometrías válidas: 343 / 343 
+Columnas: idep, nombre_dep, iprov, nombre_prov, imun, nombre_mun, capital, superficie_km2, geometry 
+  idep nombre_dep iprov nombre_prov imun nombre_mun       capital superficie_km2
+1   01 Chuquisaca    01     Oropeza   01      Sucre         Sucre         1671.1
+2   01 Chuquisaca    01     Oropeza   02     Yotala        Yotala          432.2
+3   01 Chuquisaca    01     Oropeza   03     Poroma        Poroma         1424.6
+4   01 Chuquisaca    02     Azurduy   01    Azurduy Villa Azurduy         1723.2
+5   01 Chuquisaca    02     Azurduy   02    Tarvita   Villa Orías         1348.3
+Área total calculada (km2): 1072344 
+
+=== 2. SONDEO Y DESCARGA INE CPV-2024 ===
+
+--- Enlaces detectados en Tabulados (página central de cuadros Excel INE) ---
+                              texto
+1        Características Económicas
+2                           REDATAM
+3                         DESCARGAS
+4  DESCARGA COMPLETA 140.7 MB (ZIP)
+5                                  
+6                                  
+7                                  
+8                                  
+9                                  
+10                                 
+11                                 
+12                                 
+13                                 
+14                                 
+15                                 
+16                                 
+17                                 
+18                                 
+19                                 
+20                                 
+21                                 
+22                                 
+23                                 
+                                                                                                                               href
+1  https://cpv2024.ine.gob.bo/index.php/resultados/sociales-y-economicas/resultados-caracteristicas-soc-eco-condicion-de-actividad/
+2                                                                                                        https://redatam.ine.gob.bo
+3                                                                         https://cpv2024.ine.gob.bo/index.php/principal/descargas/
+4                                                                      https://nube.ine.gob.bo/index.php/s/RqKGYvtj3FbWfVX/download
+5                                                                      https://nube.ine.gob.bo/index.php/s/0OrfPjzMB16fATQ/download
+6                                                                      https://nube.ine.gob.bo/index.php/s/DdjcB07o0QEmB6K/download
+7                                                                      https://nube.ine.gob.bo/index.php/s/215DY4tKKB5qkFc/download
+8                                                                      https://nube.ine.gob.bo/index.php/s/qv6LHox4fYKTUiv/download
+9                                                                      https://nube.ine.gob.bo/index.php/s/AOldF10m6NcyQTc/download
+10                                                                     https://nube.ine.gob.bo/index.php/s/9qnfXerusECUvnJ/download
+11                                                                     https://nube.ine.gob.bo/index.php/s/iwQNWYRQsQgs5lG/download
+12                                                                     https://nube.ine.gob.bo/index.php/s/NiqTDKlDXDcdVOL/download
+13                                                                     https://nube.ine.gob.bo/index.php/s/RdGsMfkYGpb7Ebh/download
+14                                                                     https://nube.ine.gob.bo/index.php/s/SCGzQtZ8qfryTaM/download
+15                                                                     https://nube.ine.gob.bo/index.php/s/BSHb8IVQGA997Pv/download
+16                                                                     https://nube.ine.gob.bo/index.php/s/Mu3eStaUZfi97Vp/download
+17                                                                     https://nube.ine.gob.bo/index.php/s/kp4IEAoiKeTKgAG/download
+18                                                                     https://nube.ine.gob.bo/index.php/s/KQSoTrfdRQ5jldM/download
+19                                                                     https://nube.ine.gob.bo/index.php/s/6H760RRaNemfydX/download
+20                                                                     https://nube.ine.gob.bo/index.php/s/dEJeTU4j0czYIdG/download
+21                                                                     https://nube.ine.gob.bo/index.php/s/EfpcaOuXhiHMMUr/download
+22                                                                     https://nube.ine.gob.bo/index.php/s/PfdV3BJc6Vm8sDj/download
+23                                                                     https://nube.ine.gob.bo/index.php/s/DyM0ks8i0zIL1tu/download
+
+--- Resolución HEAD (Content-Disposition) de archivos Nextcloud en Tabulados ---
+   status                                        archivo size_mb                                                          url
+1     200                          descarga_completa.zip  147.55 https://nube.ine.gob.bo/index.php/s/RqKGYvtj3FbWfVX/download
+2     200                                 POBLACIÓN.xlsx    6.17 https://nube.ine.gob.bo/index.php/s/0OrfPjzMB16fATQ/download
+3     200                                MORTALIDAD.xlsx    6.60 https://nube.ine.gob.bo/index.php/s/DdjcB07o0QEmB6K/download
+4     200                                 MIGRACIÓN.xlsx    6.01 https://nube.ine.gob.bo/index.php/s/215DY4tKKB5qkFc/download
+5     200                                EMIGRACIÓN.xlsx    1.59 https://nube.ine.gob.bo/index.php/s/qv6LHox4fYKTUiv/download
+6     200                                 MOVILIDAD.xlsx    0.25 https://nube.ine.gob.bo/index.php/s/AOldF10m6NcyQTc/download
+7     200                                CIUDADANÍA.xlsx    5.60 https://nube.ine.gob.bo/index.php/s/9qnfXerusECUvnJ/download
+8     200                                     SALUD.xlsx    4.89 https://nube.ine.gob.bo/index.php/s/iwQNWYRQsQgs5lG/download
+9     200                              DISCAPACIDAD.xlsx    1.29 https://nube.ine.gob.bo/index.php/s/NiqTDKlDXDcdVOL/download
+10    200                                 EDUCACIÓN.xlsx    5.40 https://nube.ine.gob.bo/index.php/s/RdGsMfkYGpb7Ebh/download
+11    200                                 IDIOMAS_1.xlsx   10.67 https://nube.ine.gob.bo/index.php/s/SCGzQtZ8qfryTaM/download
+12    200                                 IDIOMAS_2.xlsx    9.93 https://nube.ine.gob.bo/index.php/s/BSHb8IVQGA997Pv/download
+13    200                        AUTOIDENTIFICACIÓN.xlsx    5.36 https://nube.ine.gob.bo/index.php/s/Mu3eStaUZfi97Vp/download
+14    200                CARACTERÍSTICAS ECONÓMICAS.xlsx   61.91 https://nube.ine.gob.bo/index.php/s/kp4IEAoiKeTKgAG/download
+15    200                                   POBREZA.xlsx    1.00 https://nube.ine.gob.bo/index.php/s/KQSoTrfdRQ5jldM/download
+16    200                          VIVIENDA Y HOGAR.xlsx    9.12 https://nube.ine.gob.bo/index.php/s/6H760RRaNemfydX/download
+17    200                         SERVICIOS BÁSICOS.xlsx    4.29 https://nube.ine.gob.bo/index.php/s/dEJeTU4j0czYIdG/download
+18    200                    EQUIPAMIENTO DEL HOGAR.xlsx    1.12 https://nube.ine.gob.bo/index.php/s/EfpcaOuXhiHMMUr/download
+19    200 TECNOLOGÍAS DE INFORMACIÓN Y COMUNICACIÓN.xlsx    1.15 https://nube.ine.gob.bo/index.php/s/PfdV3BJc6Vm8sDj/download
+20    200                             TABULADOS_ODS.xlsx   12.81 https://nube.ine.gob.bo/index.php/s/DyM0ks8i0zIL1tu/download
+
+--- Enlaces detectados en Descargas Generales (Microdatos CSV / REDATAM) ---
+                                                            texto
+1                                      Características Económicas
+2                                                         REDATAM
+3                                                       DESCARGAS
+4                    DESCARGA DE BASE DE DATOS CSV 413.1 MB (ZIP)
+5 DESCARGA DE BASE DE DATOS EN FORMATO REDATAM 7 — 603.6 MB (ZIP)
+6 DESCARGA DE BASE DE DATOS EN FORMATO REDATAM X — 366.9 MB (ZIP)
+                                                                                                                              href
+1 https://cpv2024.ine.gob.bo/index.php/resultados/sociales-y-economicas/resultados-caracteristicas-soc-eco-condicion-de-actividad/
+2                                                                                                       https://redatam.ine.gob.bo
+3                                                                        https://cpv2024.ine.gob.bo/index.php/principal/descargas/
+4                                                                   https://nimbus.ine.gob.bo/index.php/s/qEmK9gnkGCZ3K7D/download
+5                                                                   https://nimbus.ine.gob.bo/index.php/s/ZFcZgQxeymG4DeP/download
+6                                                                   https://nimbus.ine.gob.bo/index.php/s/G6YCKRqzbdt3WAk/download
+
+--- Resolución HEAD de paquetes de microdatos en Descargas ---
+  status                     archivo size_mb                                                            url
+1    200       Base de datos CSV.zip  430.27 https://nimbus.ine.gob.bo/index.php/s/qEmK9gnkGCZ3K7D/download
+2    200 Base de datos Redatam 7.zip  632.89 https://nimbus.ine.gob.bo/index.php/s/ZFcZgQxeymG4DeP/download
+3    200 Base de datos Redatam X.zip  384.75 https://nimbus.ine.gob.bo/index.php/s/G6YCKRqzbdt3WAk/download
+
+--- Enlaces detectados en página Resultados Características Económicas ---
+                       texto                                                                                                                             href
+1 Características Económicas https://cpv2024.ine.gob.bo/index.php/resultados/sociales-y-economicas/resultados-caracteristicas-soc-eco-condicion-de-actividad/
+2                    REDATAM                                                                                                       https://redatam.ine.gob.bo
+3                  DESCARGAS                                                                        https://cpv2024.ine.gob.bo/index.php/principal/descargas/
+
+Archivo disponible: data/raw/ine/POBREZA.xlsx (original: POBREZA.xlsx ) | Bytes: 1003117 
+Total hojas ( 7 ): Índice | 1 | 2 | 3 | 4 | Glosario | Ficha técnica 
+Esquema completo Hoja '2' ( 1407 filas x 23 cols ):
+  Col  1: 
+  Col  2: N°
+  Col  3: NIVEL
+  Col  4: DEPARTAMENTO
+  Col  5: PROVINCIA
+  Col  6: MUNICIPIO / TIOC
+  Col  7: ÁREA
+  Col  8: 2012 > POBLACIÓN DE REFERENCIA PARA EL NBI(1)
+  Col  9: Total Población No Pobre
+  Col 10: NO POBRE > Necesidades Básicas Satisfechas
+  Col 11: Umbral
+  Col 12: Total Población Pobre
+  Col 13: POBRE > Moderada
+  Col 14: Indigente
+  Col 15: Marginal
+  Col 16: 2024 > Población
+ (Objeto de estudio)(1)
+  Col 17: Total Población No Pobre
+  Col 18: NO POBRE > Necesidades Básicas Satisfechas
+  Col 19: Umbral
+  Col 20: Total Población Pobre
+  Col 21: POBRE > Moderada
+  Col 22: Indigente
+  Col 23: Marginal
+Filas NIVEL=='Municipio': 1029 | Filas Total Municipal/TIOC (excl. Urbana/Rural): 343 
+
+Vista previa hoja 1 ['Índice'] (primeras 15 filas, hasta 10 cols):
+# A tibble: 8 × 2
+  `NECESIDADES BÁSICAS`
+  <chr>                
+1 <NA>                 
+2 CUADRO               
+3 1                    
+4 2                    
+5 3                    
+6 4                    
+7 GLOSARIO             
+8 FICHA TÉCNICA        
+  ...2                                                                                                                                                          
+  <chr>                                                                                                                                                         
+1  <NA>                                                                                                                                                         
+2 "DETALLE"                                                                                                                                                     
+3 "BOLIVIA: POBLACIÓN POR CONDICIÓN DE NECESIDADES BÁSICAS INSATISFECHAS, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (…
+4 "BOLIVIA: POBLACIÓN POR CONDICIÓN DE NECESIDADES BÁSICAS INSATISFECHAS, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (…
+5 "BOLIVIA: POBLACIÓN POR COMPONENTES DEL ÍNDICE DE NECESIDADES BÁSICAS INSATISFECHAS, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARI…
+6 "BOLIVIA: POBLACIÓN POR COMPONENTES DEL ÍNDICE DE NECESIDADES BÁSICAS INSATISFECHAS, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARI…
+7 "GLOSARIO DE ESTADÍSTICAS E INDICADORES"                                                                                                                      
+8 "FICHA TÉCNICA DE ESTADÍSTICAS E INDICADORES"                                                                                                                 
+
+Vista previa hoja 2 ['1'] (primeras 15 filas, hasta 10 cols):
+# A tibble: 15 × 10
+   ÍNDICE
+   <lgl> 
+ 1 NA    
+ 2 NA    
+ 3 NA    
+ 4 NA    
+ 5 NA    
+ 6 NA    
+ 7 NA    
+ 8 NA    
+ 9 NA    
+10 NA    
+11 NA    
+12 NA    
+13 NA    
+14 NA    
+15 NA    
+   `Cuadro N° 1`                                                                                                                                                
+   <chr>                                                                                                                                                        
+ 1 BOLIVIA: POBLACIÓN POR CONDICIÓN DE NECESIDADES BÁSICAS INSATISFECHAS, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (…
+ 2 (En número)                                                                                                                                                  
+ 3 N°                                                                                                                                                           
+ 4 <NA>                                                                                                                                                         
+ 5 <NA>                                                                                                                                                         
+ 6 <NA>                                                                                                                                                         
+ 7 1                                                                                                                                                            
+ 8 2                                                                                                                                                            
+ 9 3                                                                                                                                                            
+10 4                                                                                                                                                            
+11 5                                                                                                                                                            
+12 6                                                                                                                                                            
+13 7                                                                                                                                                            
+14 8                                                                                                                                                            
+15 9                                                                                                                                                            
+   ...3         ...4         ...5      ...6             ...7       ...8                                   ...9                    
+   <chr>        <chr>        <chr>     <chr>            <chr>      <chr>                                  <chr>                   
+ 1 <NA>         <NA>         <NA>      <NA>             <NA>       <NA>                                   <NA>                    
+ 2 <NA>         <NA>         <NA>      <NA>             <NA>       <NA>                                   <NA>                    
+ 3 NIVEL        DEPARTAMENTO PROVINCIA MUNICIPIO / TIOC ÁREA       2012                                   <NA>                    
+ 4 <NA>         <NA>         <NA>      <NA>             <NA>       POBLACIÓN DE REFERENCIA PARA EL NBI(1) NO POBRE                
+ 5 <NA>         <NA>         <NA>      <NA>             <NA>       <NA>                                   Total Población No Pobre
+ 6 <NA>         <NA>         <NA>      <NA>             <NA>       <NA>                                   <NA>                    
+ 7 Pais         <NA>         <NA>      <NA>             BOLIVIA    9736516                                5363140                 
+ 8 Pais         <NA>         <NA>      <NA>             Urbana     6577835                                4724443                 
+ 9 Pais         <NA>         <NA>      <NA>             Rural      3158681                                638697                  
+10 Departamento CHUQUISACA   <NA>      <NA>             CHUQUISACA 559287                                 254511                  
+11 Departamento CHUQUISACA   <NA>      <NA>             Urbana     270943                                 208465                  
+12 Departamento CHUQUISACA   <NA>      <NA>             Rural      288344                                 46046                   
+13 Provincia    CHUQUISACA   Oropeza   <NA>             Oropeza    277158                                 188799                  
+14 Provincia    CHUQUISACA   Oropeza   <NA>             Urbana     230094                                 179886                  
+15 Provincia    CHUQUISACA   Oropeza   <NA>             Rural      47064                                  8913                    
+   ...10                          
+   <chr>                          
+ 1 <NA>                           
+ 2 <NA>                           
+ 3 <NA>                           
+ 4 <NA>                           
+ 5 Necesidades Básicas Satisfechas
+ 6 <NA>                           
+ 7 2456704                        
+ 8 2311097                        
+ 9 145607                         
+10 122819                         
+11 111813                         
+12 11006                          
+13 103752                         
+14 101751                         
+15 2001                           
+
+Vista previa hoja 3 ['2'] (primeras 15 filas, hasta 10 cols):
+# A tibble: 15 × 10
+   ÍNDICE
+   <lgl> 
+ 1 NA    
+ 2 NA    
+ 3 NA    
+ 4 NA    
+ 5 NA    
+ 6 NA    
+ 7 NA    
+ 8 NA    
+ 9 NA    
+10 NA    
+11 NA    
+12 NA    
+13 NA    
+14 NA    
+15 NA    
+   `Cuadro N° 2`                                                                                                                                                
+   <chr>                                                                                                                                                        
+ 1 BOLIVIA: POBLACIÓN POR CONDICIÓN DE NECESIDADES BÁSICAS INSATISFECHAS, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (…
+ 2 (En número y porcentaje)                                                                                                                                     
+ 3 N°                                                                                                                                                           
+ 4 <NA>                                                                                                                                                         
+ 5 <NA>                                                                                                                                                         
+ 6 <NA>                                                                                                                                                         
+ 7 1                                                                                                                                                            
+ 8 2                                                                                                                                                            
+ 9 3                                                                                                                                                            
+10 4                                                                                                                                                            
+11 5                                                                                                                                                            
+12 6                                                                                                                                                            
+13 7                                                                                                                                                            
+14 8                                                                                                                                                            
+15 9                                                                                                                                                            
+   ...3         ...4         ...5      ...6             ...7       ...8                                   ...9                    
+   <chr>        <chr>        <chr>     <chr>            <chr>      <chr>                                  <chr>                   
+ 1 <NA>         <NA>         <NA>      <NA>             <NA>       <NA>                                   <NA>                    
+ 2 <NA>         <NA>         <NA>      <NA>             <NA>       <NA>                                   <NA>                    
+ 3 NIVEL        DEPARTAMENTO PROVINCIA MUNICIPIO / TIOC ÁREA       2012                                   <NA>                    
+ 4 <NA>         <NA>         <NA>      <NA>             <NA>       POBLACIÓN DE REFERENCIA PARA EL NBI(1) Total Población No Pobre
+ 5 <NA>         <NA>         <NA>      <NA>             <NA>       <NA>                                   <NA>                    
+ 6 <NA>         <NA>         <NA>      <NA>             <NA>       <NA>                                   <NA>                    
+ 7 Pais         <NA>         <NA>      <NA>             BOLIVIA    9736516                                55.082742122541603      
+ 8 Pais         <NA>         <NA>      <NA>             Urbana     6577835                                71.823677547399697      
+ 9 Pais         <NA>         <NA>      <NA>             Rural      3158681                                20.2203704647604        
+10 Departamento CHUQUISACA   <NA>      <NA>             CHUQUISACA 559287                                 45.506332169351303      
+11 Departamento CHUQUISACA   <NA>      <NA>             Urbana     270943                                 76.940537308585206      
+12 Departamento CHUQUISACA   <NA>      <NA>             Rural      288344                                 15.969120217518         
+13 Provincia    CHUQUISACA   Oropeza   <NA>             Oropeza    277158                                 68.119628515143006      
+14 Provincia    CHUQUISACA   Oropeza   <NA>             Urbana     230094                                 78.179352786252593      
+15 Provincia    CHUQUISACA   Oropeza   <NA>             Rural      47064                                  18.9380418154003        
+   ...10                          
+   <chr>                          
+ 1 <NA>                           
+ 2 <NA>                           
+ 3 <NA>                           
+ 4 NO POBRE                       
+ 5 Necesidades Básicas Satisfechas
+ 6 <NA>                           
+ 7 25.231859116751799             
+ 8 35.134614960697597             
+ 9 4.6097405847567403             
+10 21.959923974632002             
+11 41.268089598181199             
+12 3.8169686208140301             
+13 37.4342432836144               
+14 44.221492085843202             
+15 4.2516573176950496             
+
+=== 3. WORLDPOP BOLIVIA 2020 ===
+Archivos .tif en WorldPop BSGM/BOL:
+[1] "bol_ppp_2020_UNadj_constrained.tif" "bol_ppp_2020_constrained.tif"      
+WorldPop descargado: data/raw/worldpop/bol_ppp_2020_UNadj_constrained.tif | Bytes: 3180590 
+CRS: WGS 84 | Res: 0.000833333329982219 x 0.000833333330015121 
+Suma total poblacional WorldPop 2020: 11657504 
+
+=== 4A. SONDEO EOG VIIRS ANNUAL V2.2 (2024) ===
+v22_2024 -> Status: 200 | Redirigido a OAuth Login: TRUE | Final URL: https://eogauth.mines.edu/realms/eog/protocol/openid-connect/auth?response_type=code&scope=openid%20email&clie | TIFs detectados: 0 
+v22_2023 -> Status: 200 | Redirigido a OAuth Login: TRUE | Final URL: https://eogauth.mines.edu/realms/eog/protocol/openid-connect/auth?response_type=code&scope=openid%20email&clie | TIFs detectados: 0 
+
+=== 4B. SONDEO PLANETARY COMPUTER STAC (BOLIVIA BBOX) ===
+modis-13Q1-061       | Ítems devueltos (limit=100) / matched: 100 / NA | Rango fechas: 2024-08-04 a 2024-12-26
+   Assets: hdf, metadata, tilejson, 250m_16_days_EVI, rendered_preview, 250m_16_days_NDVI, 250m_16_days_VI_Quality, 250m_16_days_MIR_reflectance, 250m_16_days_NIR_reflectance, 250m_16_days_red_reflectance, 250m_16_days_blue_reflectance, 250m_16_days_sun_zenith_angle, 250m_16_days_pixel_reliability, 250m_16_days_view_zenith_angle, 250m_16_days_relative_azimuth_angle, 250m_16_days_composite_day_of_the_year
+modis-09A1-061       | Ítems devueltos (limit=100) / matched: 100 / NA | Rango fechas: 2024-10-15 a 2024-12-18
+   Assets: hdf, metadata, tilejson, sur_refl_b01, sur_refl_b02, sur_refl_b03, sur_refl_b04, sur_refl_b05, sur_refl_b06, sur_refl_b07, sur_refl_raz, sur_refl_szen, sur_refl_vzen, rendered_preview, sur_refl_qc_500m, sur_refl_state_500m, sur_refl_day_of_year
+io-lulc-annual-v02   | Ítems devueltos (limit=100) / matched: 16 / NA | Rango fechas: 2022-01-01 a 2023-01-01
+   Assets: data, tilejson, rendered_preview
+esa-worldcover       | Ítems devueltos (limit=100) / matched: 50 / NA | Rango fechas: 2020-01-01 a 2021-01-01
+   Assets: map, tilejson, input_quality, rendered_preview
+sentinel-2-l2a       | Ítems devueltos (limit=100) / matched: 100 / NA | Rango fechas: 2024-07-29 a 2024-07-30
+   Assets: AOT, B01, B02, B03, B04, B05, B06, B07, B08, B09, B11, B12, B8A, SCL, WVP, visual, safe-manifest, granule-metadata, inspire-metadata, product-metadata, datastrip-metadata, tilejson, rendered_preview
+
+=== 5. PILOTO OHSOME API (10 MUNICIPIOS, CORTE 2024-12-31) ===
+Columna nombre municipal: nombre_mun | Columna código 6 dígitos: cod_mun 
+Sondeo OHsome v1 (/v1/metadata): HTTP 200 -> Redirigido a: https://docs.ohsome.org/ohsome-api/v2/migration_guide.html (text/html) 
+Sondeo OHsome v2 (/v2/metadata): HTTP 200 -> {"apiVersion":"2.1.3","attribution":{"url":"https://ohsome.org/copyrights","text":"© OpenStreetMap contributors"},"temporalExtent":{"start":"2007-10-08T00:00:00Z","end":"2026-12-09T14:39:51Z"}} 
+Variable de entorno OHSOME_API_KEY presente: FALSE 
+# A tibble: 10 × 12
+   codigo departamento municipio                                     area_km2 crts_vias edi_edif edu_escuel serv_total http_codes  http_ok seg_total detalle_api
+   <chr>  <chr>        <chr>                                            <dbl>     <dbl>    <dbl>      <dbl>      <dbl> <chr>       <lgl>       <dbl> <chr>      
+ 1 020101 La Paz       Nuestra Señora de La Paz                        2046.         NA       NA         NA         NA 401/401/40… FALSE        1.1  "{ \"error…
+ 2 020105 La Paz       El Alto                                          349.         NA       NA         NA         NA 401/401/40… FALSE        1.04 "{ \"error…
+ 3 070101 Santa Cruz   Santa Cruz de la Sierra                         1304.         NA       NA         NA         NA 401/401/40… FALSE        1.05 "{ \"error…
+ 4 021703 La Paz       Tito Yupanqui                                     14          NA       NA         NA         NA 401/401/40… FALSE        0.96 "{ \"error…
+ 5 020307 La Paz       Nazacara de Pacajes                               18.3        NA       NA         NA         NA 401/401/40… FALSE        0.96 "{ \"error…
+ 6 040202 Oruro        Santuario de Quillacas                           936.         NA       NA         NA         NA 401/401/40… FALSE        1.02 "{ \"error…
+ 7 090102 Pando        Porvenir                                        1078.         NA       NA         NA         NA 401/401/40… FALSE        1.15 "{ \"error…
+ 8 051402 Potosí       Tahua                                           1294.         NA       NA         NA         NA 401/401/40… FALSE        1.19 "{ \"error…
+ 9 070301 Santa Cruz   San Ignacio                                    49569.         NA       NA         NA         NA 401/401/40… FALSE        1.33 "{ \"error…
+10 070702 Santa Cruz   Charagua (Autonomía Guaraní Charagua Iyambae)  71161.         NA       NA         NA         NA 401/401/40… FALSE        1.24 "{ \"error…
+
+--- Sondeo de respaldo abierto sin API Key: Geofabrik OSM histórico Bolivia (corte 2025-01-01) ---
+Geofabrik bolivia-250101.osm.pbf -> HTTP 200 | Bytes: 155104992 (155.1 MB) 
+Driver GDAL OSM disponible en sf: TRUE 
+
+======================================================================
+FIN FASE 1A: 2026-12-09 10:41:33 
+======================================================================

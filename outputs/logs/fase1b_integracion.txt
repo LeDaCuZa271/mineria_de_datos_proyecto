@@ -1,0 +1,100 @@
+======================================================================
+FASE 1B — INTEGRACIÓN MAESTRA BOLIVIA (343 MUNICIPIOS): 2026-12-09 13:21:18 
+======================================================================
+
+1. Cartografía cargada: 343 unidades municipales | códigos únicos: 343 
+2. WorldPop 2020 extraído: suma nacional municipal = 11643073 
+
+3A. Filas municipales extraídas Hoja '2' POBREZA.xlsx: 343 
+
+--- Encabezados completos por columna en Hoja '4' POBREZA.xlsx (filas 3 a 6) ---
+  Col  1 (...1): 
+  Col  2 (...2): (En porcentaje) | N°
+  Col  3 (...3): NIVEL
+  Col  4 (...4): DEPARTAMENTO
+  Col  5 (...5): PROVINCIA
+  Col  6 (...6): MUNICIPIO / TIOC
+  Col  7 (...7): ÁREA
+  Col  8 (...8): 2012 | VIVIENDA | Inadecuados Materiales de la Vivienda
+  Col  9 (...9): Insuficientes Espacios en la Vivienda
+  Col 10 (...10): SERVICIO E INSUMOS ENERGÉTICOS | Inadecuados Servicios de Agua y Saneamiento
+  Col 11 (...11): Inadecuados Insumos Energéticos
+  Col 12 (...12): Insuficiencia en educación
+  Col 13 (...13): Inadecuada atención en salud
+  Col 14 (...14): 2024 | VIVIENDA | Inadecuados Materiales de la Vivienda
+  Col 15 (...15): Insuficientes Espacios en la Vivienda
+  Col 16 (...16): SERVICIO E INSUMOS ENERGÉTICOS | Inadecuados Servicios de Agua y Saneamiento
+  Col 17 (...17): Inadecuados Insumos Energéticos
+  Col 18 (...18): Insuficiencia en educación
+  Col 19 (...19): Inadecuada atención en salud
+
+3B. Filas municipales extraídas Hoja '4': 343 | Columnas totales: 19 
+
+=== 4. AUDITORÍA DE RECORD LINKAGE (GEO 343 <-> INE 343) ===
+Paso 4a — Cruce directo tras normalización ASCII: 342 / 343
+Discrepancia detectada antes de diccionario explícito ( 1 caso ):
+  GeoJSON -> 031304 | Cochabamba | Mizque | TIOC-Raqaypampa | [mun_norm='tioc raqaypampa'] 
+  INE     -> COCHABAMBA | Mizque | TIOCaRaqaypampa | [mun_norm_raw='tiocaraqaypampa'] 
+Paso 4b — Emparejados finales verificados: 343 / 343
+Filas totales tras join (control 1:1 sin duplicados): 343 
+Sin emparejar en Geo: 0 | Sin emparejar en INE: 0 
+
+5. Empleo CPV-2024 unido (Hoja '3' CARACTERISTICAS_ECONOMICAS.xlsx): 343 / 343 municipios con er_2024 válido.
+
+5A. Capa satelital unida: 343 filas | Fuente: FALLBACK_ZENODO_STAC_MODIS_IOLULC 
+5B. Capa OSM unida: 343 filas.
+
+Datasets maestros guardados:
+  - data/interim/bolivia_343_integrado.rds ( 691362 bytes )
+  - data/interim/bolivia_343_integrado.csv ( 263804 bytes )
+
+=== 6. TABLA DE COMPLETITUD Y RANGOS (343 MUNICIPIOS) ===
+           variable n_obs n_na n_cero         min      mediana         media           max
+1    superficie_km2   343    0      0     12.8000    1076.6000     3100.7172  7.055870e+04
+2          area_km2   343    0      0     13.9901    1087.2956     3126.3663  7.116060e+04
+3        pop_wp2020   343    0      4      0.0000   11260.4004    33944.8181  1.739563e+06
+4      pob_nbi_2012   343    0      0    506.0000   10352.0000    28386.3440  1.399186e+06
+5          nbi_2012   343    0      0      0.1432       0.7371        0.7054  9.832000e-01
+6      pob_nbi_2024   343    0      0    863.0000   11480.0000    31770.3090  1.551843e+06
+7          nbs_2024   343    0      0      0.0016       0.1060        0.1354  6.073000e-01
+8       umbral_2024   343    0      0      0.0521       0.3609        0.3530  6.396000e-01
+9          nbi_2024   343    0      0      0.0699       0.5153        0.5116  9.463000e-01
+10   pobre_mod_2024   343    0      0      0.0679       0.4505        0.4335  8.128000e-01
+11 pobre_indig_2024   343    0      0      0.0020       0.0594        0.0756  3.981000e-01
+12  pobre_marg_2024   343    0     42      0.0000       0.0010        0.0024  3.450000e-02
+13  delta_nbi_12_24   343    0      0     -0.6469      -0.1870       -0.1939  6.320000e-02
+14     comp_mat_viv   343    0      0      0.0342       0.4114        0.4176  8.940000e-01
+15     comp_esp_viv   343    0      0      0.3987       0.6654        0.6733  9.481000e-01
+16    comp_agua_san   343    0      0      0.0482       0.5086        0.5043  9.785000e-01
+17     comp_energia   343    0      0      0.0079       0.4114        0.4189  9.158000e-01
+18        comp_educ   343    0      0      0.1061       0.4154        0.4358  8.042000e-01
+19       comp_salud   343    0      0      0.0299       0.1484        0.1632  3.919000e-01
+20          er_2012   343    0      0      0.4147       0.6769        0.6773  8.636000e-01
+21         tbp_2024   343    0      0      0.4066       0.5733        0.5671  7.087000e-01
+22         tgp_2024   343    0      0      0.6347       0.7763        0.7741  9.129000e-01
+23         ice_2024   343    0      0      0.0955       0.2882        0.2994  5.755000e-01
+24          er_2024   343    0      0      0.6163       0.7630        0.7590  9.041000e-01
+25   viirs_avg_2024   343    0      4      0.0000       0.0260        0.5684  3.244190e+01
+26   viirs_med_2024   343    0    327      0.0000       0.0000        0.1983  2.400000e+01
+27   viirs_max_2024   343    0      4      0.0000       8.0000       18.2595  2.250000e+02
+28   viirs_sum_2024   343    0      4      0.0000     156.5343     1302.3842  5.703498e+04
+29   viirs_avg_2012   343    0     27      0.0000       0.0052        0.2851  1.761920e+01
+30        ndvi_2024   343    0      0      0.0934       0.3237        0.3976  8.496000e-01
+31       mndwi_2024   343    0      0     -0.6177      -0.4905       -0.4702 -1.629000e-01
+32        m2_auo_dw   343    0      0 162200.0045 3847158.0782 12475985.8706  4.025412e+08
+33       modis_year   343    0      0   2023.0000    2023.0000     2023.0000  2.023000e+03
+34             crts   343    0      0     46.0000     781.0000     1601.3644  3.614800e+04
+35          km_vias   343    0      0     36.6832     760.6702     1285.8524  2.041451e+04
+36               ct   343    0      0     18.0000     381.0000      832.8630  1.898900e+04
+37               dt   343    0      0      0.0000       0.0012        0.0021  2.160000e-02
+38     vias_n_nodos   343    0      0     66.0000    1157.0000     2349.2245  5.267400e+04
+39   vias_n_aristas   343    0      0     45.0000     776.0000     1548.5073  3.461900e+04
+40              edi   343    0      6      0.0000     158.0000     1363.1283  9.763100e+04
+41              edu   343    0      5      0.0000      14.0000       27.0904  4.220000e+02
+42             serv   343    0      0      1.0000      35.0000      171.7551  1.067400e+04
+43               cs   343    0      0      1.0000      13.0000       20.8426  1.110000e+02
+44               ds   343    0     18      0.0000       0.1071        0.1789  1.000000e+00
+
+======================================================================
+FIN INTEGRACIÓN FASE 1B: 2026-12-09 13:21:40 
+======================================================================

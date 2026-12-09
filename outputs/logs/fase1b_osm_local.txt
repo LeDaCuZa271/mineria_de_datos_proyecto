@@ -1,0 +1,57 @@
+======================================================================
+INICIO EXTRACCIÓN OSM LOCAL BOLIVIA: 2026-12-09 12:42:48 
+======================================================================
+
+Descargando bolivia-250101.osm.pbf (~155.1 MB) desde Geofabrik...
+Descarga completada en 109.7 s
+PBF listo: data/raw/osm/bolivia-250101.osm.pbf | MB: 155.1 
+
+--- 1. Leyendo capa 'lines' (highway IS NOT NULL) ---
+Segmentos viales no vacíos en Bolivia: 554159 (34.9 s)
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  4288391 229.1   12218801 652.6 12218801 652.6
+Vcells 33287113 254.0   95983713 732.3 95983682 732.3
+Calculando endpoints y métricas de grafo vial (ct, dt) por municipio...
+          used (Mb) gc trigger  (Mb)  max used   (Mb)
+Ncells 1813757 96.9    9775041 522.1  12218801  652.6
+Vcells 6970214 53.2  116063658 885.5 134911511 1029.3
+          used (Mb) gc trigger  (Mb)  max used   (Mb)
+Ncells 1425944 76.2    7820033 417.7  12218801  652.6
+Vcells 4122516 31.5   92850927 708.4 134911511 1029.3
+Sección 1 (red vial) lista en 59.3 s
+
+--- 2. Leyendo capa 'multipolygons' (building IS NOT NULL) ---
+          used  (Mb) gc trigger  (Mb)  max used   (Mb)
+Ncells 2440480 130.4    7539232 402.7  12218801  652.6
+Vcells 7168206  54.7   59424594 453.4 134911511 1029.3
+Edificaciones (polígonos) en Bolivia: 470006 
+          used (Mb) gc trigger  (Mb)  max used   (Mb)
+Ncells 1030688 55.1    6031386 322.2  12218801  652.6
+Vcells 2939671 22.5   47539676 362.7 134911511 1029.3
+Sección 2 (edificaciones) lista en 50.6 s
+
+--- 3. Leyendo escuelas y servicios en 'points' y 'multipolygons' ---
+Total puntos/polígonos de servicios en Bolivia: 59235 
+          used (Mb) gc trigger  (Mb)  max used   (Mb)
+Ncells 1256885 67.2    4825109 257.7  12218801  652.6
+Vcells 3598499 27.5   38031741 290.2 134911511 1029.3
+Calculando grafo de proximidad de servicios (<= 1 km: cs, ds)...
+Sección 3 (escuelas y servicios) lista en 64.7 s
+
+======================================================================
+OSM 343 municipios guardado en data/interim/osm_343.csv
+Filas: 343 | Columnas: 12 | Tiempo total: 284.76 segundos
+Resumen de NAs y ceros estructurales por variable:
+         variable n_na n_cero     min   mediana        max
+1            crts    0      0 46.0000  781.0000 36148.0000
+2         km_vias    0      0 36.6832  760.6702 20414.5128
+3              ct    0      0 18.0000  381.0000 18989.0000
+4              dt    0      0  0.0000    0.0012     0.0216
+5    vias_n_nodos    0      0 66.0000 1157.0000 52674.0000
+6  vias_n_aristas    0      0 45.0000  776.0000 34619.0000
+7             edi    0      6  0.0000  158.0000 97631.0000
+8             edu    0      5  0.0000   14.0000   422.0000
+9            serv    0      0  1.0000   35.0000 10674.0000
+10             cs    0      0  1.0000   13.0000   111.0000
+11             ds    0     18  0.0000    0.1071     1.0000
+======================================================================
