@@ -1,0 +1,215 @@
+======================================================================
+FASE 3 — MODELOS ESPACIALES (A, B, C) Y VALIDACIÓN PREDICTIVA
+Ejecución: 2026-12-09 15:17:33 | Semilla: 2026
+======================================================================
+
+=== 1. DEFINICIÓN DE MUESTRAS ===
+Modelo A (réplica Peñafiel): n = 333 | Modelo B: n = 343 | Modelo C (PCA): n = 343
+
+=== 2. MCO CON ERRORES ROBUSTOS HC1 Y VIF ===
+--- MCO A (n=333): R2 = 0.6860 | R2 aj. = 0.6742 | AIC = -473.87 | BIC = -420.56 ---
+
+t test of coefficients:
+
+             Estimate Std. Error t value            Pr(>|t|)    
+(Intercept)   -0.5810     0.2048 -2.8364              0.0049 ** 
+icl_penafiel   0.4782     0.0851  5.6189 <0.0000000000000002 ***
+log_auo       -0.0004     0.0103 -0.0397              0.9683    
+ndvi_2024     -0.2599     0.0416 -6.2547 <0.0000000000000002 ***
+mndwi_2024    -0.3817     0.1016 -3.7559              0.0002 ***
+log_crts      -0.0718     0.0974 -0.7371              0.4616    
+log_edi       -0.0127     0.0057 -2.2171              0.0273 *  
+log_edu        0.0091     0.0145  0.6272              0.5310    
+log_ct        -0.1345     0.1514 -0.8887              0.3748    
+log_dt        -0.1643     0.2418 -0.6796              0.4972    
+log_cs        -0.0067     0.0162 -0.4153              0.6782    
+log_ds        -0.1661     0.0488 -3.4061              0.0007 ***
+er             1.4322     0.1283 11.1635 <0.0000000000000002 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+VIF A (n=333): max = 2017.60 (log_dt) | media = 272.29 | n(VIF>10) = 3 | n(VIF>5) = 7
+      log_dt       log_ct     log_crts       log_cs      log_edu icl_penafiel      log_auo      log_edi    ndvi_2024   mndwi_2024       log_ds           er 
+     2017.60       966.58       249.21         7.15         6.52         5.62         5.06         3.16         2.03         1.58         1.48         1.42 
+Breusch-Pagan: BP = 36.824, p = 0.0002386
+
+--- MCO B (n=343): R2 = 0.7011 | R2 aj. = 0.6884 | AIC = -500.67 | BIC = -439.27 ---
+
+t test of coefficients:
+
+                  Estimate Std. Error t value            Pr(>|t|)    
+(Intercept)        -0.7631     0.1976 -3.8614              0.0001 ***
+icl_adj             0.3447     0.0758  4.5486 <0.0000000000000002 ***
+log_viirs          -0.0060     0.0244 -0.2484              0.8040    
+delta_viirs_12_24   0.0303     0.0841  0.3602              0.7189    
+log_auo            -0.0374     0.0138 -2.7179              0.0069 ** 
+ndvi_2024          -0.2234     0.0482 -4.6371 <0.0000000000000002 ***
+mndwi_2024         -0.2960     0.1005 -2.9462              0.0034 ** 
+log_dens_vial      -0.0041     0.0193 -0.2105              0.8334    
+log_dt              0.0227     0.0102  2.2174              0.0273 *  
+log_edi_x_10k      -0.0077     0.0046 -1.6631              0.0972 .  
+log_edu_x_10k       0.0359     0.0153  2.3376              0.0200 *  
+log_serv_x_10k     -0.0511     0.0164 -3.1236              0.0019 ** 
+log_ds             -0.0641     0.0527 -1.2179              0.2242    
+er                  1.4444     0.1356 10.6488 <0.0000000000000002 ***
+log_dens_pob        0.0282     0.0144  1.9617              0.0506 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+VIF B (n=343): max = 12.32 (log_dens_pob) | media = 4.70 | n(VIF>10) = 2 | n(VIF>5) = 3
+     log_dens_pob           log_auo     log_dens_vial           icl_adj         log_viirs     log_edu_x_10k delta_viirs_12_24    log_serv_x_10k         ndvi_2024 
+            12.32             11.89              8.71              4.77              4.36              4.29              3.92              3.56              2.67 
+           log_dt     log_edi_x_10k        mndwi_2024                er            log_ds 
+             2.26              2.05              1.68              1.65              1.61 
+Breusch-Pagan: BP = 36.240, p = 0.0009606
+
+--- MCO C (PCA, n=343): R2 = 0.4946 | R2 aj. = 0.4886 | AIC = -340.47 | BIC = -317.44 ---
+
+t test of coefficients:
+
+            Estimate Std. Error  t value            Pr(>|t|)    
+(Intercept)   0.5116     0.0079  64.9731 <0.0000000000000002 ***
+PC1          -0.0445     0.0033 -13.4828 <0.0000000000000002 ***
+PC2          -0.0595     0.0050 -11.9143 <0.0000000000000002 ***
+PC3           0.0344     0.0063   5.4692 <0.0000000000000002 ***
+PC4          -0.0283     0.0075  -3.7947              0.0002 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+VIF C (PCA, n=343): max = 1.00 (PC1) | media = 1.00 | n(VIF>10) = 0 | n(VIF>5) = 0
+PC1 PC2 PC3 PC4 
+  1   1   1   1 
+Breusch-Pagan: BP = 16.047, p = 0.002956
+
+=== 3. MATRICES DE PESOS ESPACIALES ===
+Queen (A): n = 333 | vecinos medios = 5.45 | min = 0 | max = 12 | islas (0 vecinos) = 1 | regiones conectadas = 2
+Queen (B): n = 343 | vecinos medios = 5.50 | min = 0 | max = 12 | islas (0 vecinos) = 1 | regiones conectadas = 2
+kNN (k = 5) sobre centroides EPSG:32720: 5 vecinos por municipio (sin islas).
+
+=== 4. I DE MORAN GLOBAL ===
+            objeto pesos      I       z                                                           p
+1 nbi_2024 (n=343) Queen 0.4922 14.5316 0.000000000000000000000000000000000000000000000003822000000
+2 nbi_2024 (n=343)  kNN5 0.4854 15.4385 0.000000000000000000000000000000000000000000000000000004509
+3   Residuos MCO-A Queen 0.3221  9.3713 0.000000000000000000003582000000000000258012361475934426380
+4   Residuos MCO-B Queen 0.3052  9.0565 0.000000000000000000067350000000000008991418720682986531756
+5   Residuos MCO-B  kNN5 0.2597  8.3129 0.000000000000000046709999999999998747564344814264813976479
+6   Residuos MCO-C Queen 0.4432 13.0976 0.000000000000000000000000000000000000001697999999999999816
+
+=== 5. MULTIPLICADORES DE LAGRANGE (lm.RStests) ===
+   modelo pesos     test estadistico                     p
+1       A queen    RSerr      85.241 0.0000000000000000000
+2       A queen    RSlag      48.301 0.0000000000036550000
+3       A queen adjRSerr      38.405 0.0000000005747000000
+4       A queen adjRSlag       1.465 0.2260999999999999954
+5       A  knn5    RSerr      75.227 0.0000000000000000000
+6       A  knn5    RSlag      29.013 0.0000000718800000000
+7       A  knn5 adjRSerr      46.240 0.0000000000104600000
+8       A  knn5 adjRSlag       0.026 0.8726000000000000423
+9       B queen    RSerr      79.601 0.0000000000000000000
+10      B queen    RSlag      46.513 0.0000000000091030000
+11      B queen adjRSerr      34.520 0.0000000042190000000
+12      B queen adjRSlag       1.432 0.2315000000000000113
+13      B  knn5    RSerr      66.347 0.0000000000000003331
+14      B  knn5    RSlag      27.970 0.0000001232000000000
+15      B  knn5 adjRSerr      38.552 0.0000000005332000000
+16      B  knn5 adjRSlag       0.175 0.6758999999999999453
+Regla de decisión robusta: si adjRSerr es significativo y adjRSlag no, se prefiere SEM; viceversa SAR.
+
+=== 6. SEM Y SAR (MÁXIMA VEROSIMILITUD, W QUEEN) ===
+   modelo tipo pesos   n parametro  valor p_param R2_cor2 pseudoR2_Nagelkerke   logLik       AIC       BIC moran_resid moran_p
+1       A  MCO Queen 333      <NA>     NA      NA  0.6860                  NA 250.9348 -473.8695 -420.5555      0.3221  0.0000
+2       B  MCO Queen 343      <NA>     NA      NA  0.7011                  NA 266.3348 -500.6695 -439.2658      0.3052  0.0000
+3       C  MCO Queen 343      <NA>     NA      NA  0.4946                  NA 176.2326 -340.4653 -317.4389      0.4432  0.0000
+4       A  SEM Queen 333    lambda 0.6710       0  0.7858              0.7597 295.4516 -560.9032 -503.7810     -0.0101  0.5810
+5       A  SAR Queen 333       rho 0.3503       0  0.7339              0.7272 274.3365 -518.6730 -461.5509      0.1486  0.0000
+6       B  SEM Queen 343    lambda 0.6599       0  0.7904              0.7663 308.5270 -583.0540 -517.8126     -0.0055  0.5300
+7       B  SAR Queen 343       rho 0.3500       0  0.7446              0.7382 289.0573 -544.1145 -478.8731      0.1439  0.0000
+8       A  SEM  kNN5 333    lambda 0.5802       0  0.7567              0.7397 282.1470 -534.2940 -477.1719     -0.0022  0.4895
+9       A  SAR  kNN5 333       rho 0.2739       0  0.7145              0.7109 264.7058 -499.4116 -442.2894      0.1548  0.0000
+10      B  SEM  kNN5 343    lambda 0.5587       0  0.7620              0.7470 294.8815 -555.7630 -490.5216     -0.0017  0.4850
+11      B  SAR  kNN5 343       rho 0.2635       0  0.7262              0.7231 279.4280 -524.8561 -459.6146      0.1395  0.0000
+
+Modelo ganador (menor AIC entre SEM-B y SAR-B, n=343 comparable): SEM-B (AIC SEM = -583.05 | AIC SAR = -544.11 | AIC MCO-B = -500.67)
+Sensibilidad kNN5 del ganador:
+  modelo tipo pesos parametro  valor p_param   logLik      AIC       BIC moran_resid moran_p
+1      B  SEM  kNN5    lambda 0.5587       0 294.8815 -555.763 -490.5216     -0.0017   0.485
+Concordancia de signos de coeficientes Queen vs kNN5 (ganador):  93.33333 %
+
+--- Resumen completo del modelo ganador (Queen) ---
+
+Call:errorsarlm(formula = f, data = d, listw = lw, zero.policy = TRUE)
+
+Residuals:
+        Min          1Q      Median          3Q         Max 
+-0.24034137 -0.06607731 -0.00089817  0.05919865  0.31441255 
+
+Type: error 
+Regions with no neighbours included:
+ 040902 
+Coefficients: (asymptotic standard errors) 
+                    Estimate Std. Error z value              Pr(>|z|)
+(Intercept)       -0.4054985  0.1648311 -2.4601              0.013890
+icl_adj            0.2580163  0.0517756  4.9834          0.0000006249
+log_viirs         -0.0275507  0.0235959 -1.1676              0.242966
+delta_viirs_12_24  0.0056683  0.0639726  0.0886              0.929395
+log_auo           -0.0430362  0.0107951 -3.9866          0.0000670175
+ndvi_2024         -0.1360920  0.0621934 -2.1882              0.028655
+mndwi_2024        -0.0061132  0.1218152 -0.0502              0.959976
+log_dens_vial      0.0272142  0.0181463  1.4997              0.133690
+log_dt             0.0231489  0.0076895  3.0105              0.002609
+log_edi_x_10k     -0.0104098  0.0042079 -2.4739              0.013366
+log_edu_x_10k      0.0286258  0.0117530  2.4356              0.014866
+log_serv_x_10k    -0.0367178  0.0119006 -3.0854              0.002033
+log_ds            -0.1028786  0.0389187 -2.6434              0.008207
+er                 1.1787107  0.1276305  9.2353 < 0.00000000000000022
+log_dens_pob       0.0088980  0.0132471  0.6717              0.501779
+
+Lambda: 0.65991, LR test value: 84.384, p-value: < 0.000000000000000222
+Asymptotic standard error: 0.050238
+    z-value: 13.136, p-value: < 0.000000000000000222
+Wald statistic: 172.55, p-value: < 0.000000000000000222
+
+Log likelihood: 308.527 for error model
+ML residual variance (sigma squared): 0.0087429, (sigma: 0.093503)
+Nagelkerke pseudo-R-squared: 0.76631 
+Number of observations: 343 
+Number of parameters estimated: 17 
+AIC: -583.05, (AIC for lm: -500.67)
+
+
+Coeficientes SEM exportados -> outputs/tables/fase3_coeficientes_sem.csv
+   modelo           termino estimado error_est       z      p
+1   B_SEM       (Intercept)  -0.4055    0.1648 -2.4601 0.0139
+2   B_SEM           icl_adj   0.2580    0.0518  4.9834 0.0000
+3   B_SEM         log_viirs  -0.0276    0.0236 -1.1676 0.2430
+4   B_SEM delta_viirs_12_24   0.0057    0.0640  0.0886 0.9294
+5   B_SEM           log_auo  -0.0430    0.0108 -3.9866 0.0001
+6   B_SEM         ndvi_2024  -0.1361    0.0622 -2.1882 0.0287
+7   B_SEM        mndwi_2024  -0.0061    0.1218 -0.0502 0.9600
+8   B_SEM     log_dens_vial   0.0272    0.0181  1.4997 0.1337
+9   B_SEM            log_dt   0.0231    0.0077  3.0105 0.0026
+10  B_SEM     log_edi_x_10k  -0.0104    0.0042 -2.4739 0.0134
+11  B_SEM     log_edu_x_10k   0.0286    0.0118  2.4356 0.0149
+12  B_SEM    log_serv_x_10k  -0.0367    0.0119 -3.0854 0.0020
+13  B_SEM            log_ds  -0.1029    0.0389 -2.6434 0.0082
+14  B_SEM                er   1.1787    0.1276  9.2353 0.0000
+15  B_SEM      log_dens_pob   0.0089    0.0132  0.6717 0.5018
+
+=== 7. VALIDACIÓN CRUZADA 10-FOLD (ESTRATIFICADA POR MACROREGIÓN) ===
+Predicción 'signal' fuera de muestra con predict.Sarlm (TS) válida en 10/10 pliegues (si falla, se reemplaza por trend y se declara).
+Máxima diferencia |signal - trend| fuera de muestra por pliegue: 0 0 0 0 0 0 0 0 0 0
+Tamaños de pliegue B: 35 35 36 34 35 34 34 33 33 34 | A: 33 33 34 33 33 35 33 32 33 34 
+                          modelo   n   RMSE    MAE     R2
+1                  MCO-A (n=333) 333 0.1200 0.0942 0.6517
+2                  MCO-B (n=343) 343 0.1193 0.0941 0.6564
+3              MCO-C PCA (n=343) 343 0.1466 0.1219 0.4815
+4            SEM-B trend (n=343) 343 0.1208 0.0950 0.6483
+5           SEM-B signal (n=343) 343 0.1208 0.0950 0.6483
+6 MCO-B evaluado en las 333 de A 333 0.1181 0.0932 0.6626
+Control predict(): max|fit - (trend + signal)| = 1.44e-14
+
+Dataset final dashboard guardado (343 filas x 115 columnas). R2 in-sample signal = 0.7904 | RMSE signal = 0.0935
+Figura exportada -> paper/figures/fig07_modelo_espacial_residuos.png
+======================================================================
+FIN FASE 3 (MODELOS ESPACIALES): 2026-12-09 15:17:48 
+======================================================================

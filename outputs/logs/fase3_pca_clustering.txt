@@ -1,0 +1,134 @@
+======================================================================
+FASE 3 — PCA (CAP. 9) Y CLUSTERING TERRITORIAL (CAP. 10)
+Ejecución: 2026-12-09 15:04:52 | Semilla: 2026
+======================================================================
+
+=== 1. AUDITORÍA DE MATRIZ DE ENTRADA (OPCIÓN A: 14 PREDICTORES) ===
+Municipios (n): 343 | Predictores (p): 14 
+Variables seleccionadas:
+  log_viirs, delta_viirs_12_24, log_auo, ndvi_2024, mndwi_2024, icl_adj, log_dens_vial, log_dt, log_edi_x_10k, log_edu_x_10k, log_serv_x_10k, log_ds, er, log_dens_pob
+Control antifuga (0 variables nbi_*, comp_*, nbs_*, umbral_*, pobre_*): VERIFICADO OK.
+Valores no finitos / NA en X_z: 0 
+
+=== 2. PCA SOBRE MATRIZ DE CORRELACIONES R (CAPÍTULO 9) ===
+Adecuación muestral KMO global (MSA): 0.6713
+MSA individual por predictor:
+   log_serv_x_10k            log_ds     log_edi_x_10k        mndwi_2024            log_dt                er     log_edu_x_10k         ndvi_2024 
+           0.3774            0.3776            0.3867            0.4125            0.4315            0.5125            0.5394            0.5900 
+          icl_adj      log_dens_pob     log_dens_vial           log_auo         log_viirs delta_viirs_12_24 
+           0.7301            0.7360            0.7436            0.7799            0.7988            0.8602 
+
+Test de Esfericidad de Bartlett: chi2 = 3563.2085 | df = 91 | p-value = 0.000000e+00
+
+--- 2.1 Autovalores y varianza explicada ---
+   componente autovalor desv_est prop_varianza pct_varianza pct_acumulado cumple_kaiser
+1         PC1    5.0348   2.2438        0.3596        35.96         35.96          TRUE
+2         PC2    2.1083   1.4520        0.1506        15.06         51.02          TRUE
+3         PC3    1.7744   1.3321        0.1267        12.67         63.70          TRUE
+4         PC4    1.2646   1.1245        0.0903         9.03         72.73          TRUE
+5         PC5    0.9608   0.9802        0.0686         6.86         79.59         FALSE
+6         PC6    0.8983   0.9478        0.0642         6.42         86.01         FALSE
+7         PC7    0.5667   0.7528        0.0405         4.05         90.06         FALSE
+8         PC8    0.4458   0.6677        0.0318         3.18         93.24         FALSE
+9         PC9    0.3253   0.5704        0.0232         2.32         95.56         FALSE
+10       PC10    0.2163   0.4651        0.0155         1.55         97.11         FALSE
+11       PC11    0.1503   0.3876        0.0107         1.07         98.18         FALSE
+12       PC12    0.1260   0.3550        0.0090         0.90         99.08         FALSE
+13       PC13    0.0861   0.2934        0.0062         0.62         99.70         FALSE
+14       PC14    0.0423   0.2056        0.0030         0.30        100.00         FALSE
+Componentes con autovalor > 1 (Regla de Kaiser): 4 componentes (acumulan 72.73% de varianza).
+Componentes requeridos para umbral >= 75% de varianza: 5 componentes (acumulan 79.59%).
+
+--- 2.2 Vectores propios (cargas) y correlaciones variable-componente (PC1 a PC5) ---
+            variable kmo_msai     PC1     PC2     PC3     PC4     PC5 corr_PC1 corr_PC2 corr_PC3 corr_PC4
+1          log_viirs   0.7988  0.3570  0.0921 -0.2300  0.0106  0.0145   0.8010   0.1337  -0.3064   0.0119
+2  delta_viirs_12_24   0.8602  0.3787  0.0835 -0.0901 -0.0135 -0.0405   0.8497   0.1213  -0.1200  -0.0152
+3            log_auo   0.7799  0.4191  0.0533 -0.0103 -0.0836  0.0040   0.9405   0.0774  -0.0137  -0.0940
+4          ndvi_2024   0.5900 -0.1365  0.5198  0.0083 -0.3010 -0.0548  -0.3062   0.7548   0.0111  -0.3385
+5         mndwi_2024   0.4125  0.0088 -0.3153 -0.0081  0.6903  0.2097   0.0198  -0.4578  -0.0108   0.7763
+6            icl_adj   0.7301 -0.3529  0.1785 -0.1561  0.0558  0.2916  -0.7918   0.2592  -0.2080   0.0628
+7      log_dens_vial   0.7436  0.3928 -0.1575 -0.0779 -0.0403  0.1424   0.8813  -0.2287  -0.1038  -0.0454
+8             log_dt   0.4315 -0.1483 -0.1860  0.4873  0.0613 -0.3248  -0.3327  -0.2701   0.6492   0.0689
+9      log_edi_x_10k   0.3867 -0.0752  0.3348 -0.3788  0.3421  0.2565  -0.1687   0.4861  -0.5045   0.3847
+10     log_edu_x_10k   0.5394 -0.1962 -0.3956 -0.3627 -0.2584 -0.2759  -0.4402  -0.5744  -0.4831  -0.2906
+11    log_serv_x_10k   0.3774 -0.0690 -0.2438 -0.5962  0.0103 -0.3611  -0.1548  -0.3540  -0.7942   0.0116
+12            log_ds   0.3776  0.1041  0.2193  0.1206  0.4479 -0.5437   0.2335   0.3184   0.1607   0.5037
+13                er   0.5125 -0.0785 -0.3695  0.1456 -0.1375  0.4099  -0.1761  -0.5366   0.1940  -0.1547
+14      log_dens_pob   0.7360  0.4100 -0.0901  0.0673 -0.1167  0.0658   0.9201  -0.1309   0.0897  -0.1312
+
+=== 3. TENDENCIA Y COMPARACIÓN DE ALGORITMOS DE AGRUPAMIENTO (CAPÍTULO 10) ===
+Estadístico de Hopkins (factoextra v2.2.0, m = 68): H = 1.0000
+  (En factoextra >= 1.0.7, H cercano a 1 indica fuerte estructura no uniforme / alta tendencia al agrupamiento; H = 0.50 equivale a aleatoriedad espacial uniforme).
+Correlación cofenética jerárquica: Ward.D2 = 0.5877 | Complete = 0.5942 | Average = 0.7621
+
+--- 3.1 Tabla comparativa de validación interna (K = 2..6) ---
+         algoritmo K     wss     bss r2_bss_tss silueta_media silueta_min_cl pct_sil_neg n_min n_max coph_corr
+1          K-means 2 3709.31 1078.69     0.2253        0.2973         0.2173        1.46    60   283        NA
+2  PAM (k-medoids) 2 3718.75 1069.25     0.2233        0.2776         0.2030        2.33    66   277        NA
+3          Ward.D2 2 3904.92  883.08     0.1844        0.3990         0.3965        3.50    22   321    0.5877
+4          K-means 3 3146.30 1641.70     0.3429        0.1948         0.1571        2.62    50   182        NA
+5  PAM (k-medoids) 3 3234.92 1553.08     0.3244        0.1788         0.0742       13.41    63   159        NA
+6          Ward.D2 3 3371.50 1416.50     0.2958        0.1586         0.1269       10.79    22   230    0.5877
+7          K-means 4 2765.48 2022.52     0.4224        0.1862         0.0481       12.24    28   129        NA
+8  PAM (k-medoids) 4 2990.98 1797.02     0.3753        0.1293        -0.0381       30.61    46   141        NA
+9          Ward.D2 4 3014.11 1773.89     0.3705        0.1604         0.1346       10.79    22   175    0.5877
+10         K-means 5 2535.88 2252.12     0.4704        0.1717         0.0509       14.58    28   100        NA
+11 PAM (k-medoids) 5 2740.21 2047.79     0.4277        0.1438        -0.0372       23.91    39   109        NA
+12         Ward.D2 5 2734.09 2053.91     0.4290        0.1482         0.1054       13.12    22   115    0.5877
+13         K-means 6 2355.99 2432.01     0.5079        0.1789         0.0842        8.45    26    97        NA
+14 PAM (k-medoids) 6 2444.66 2343.34     0.4894        0.1570         0.0474       14.87    31    90        NA
+15         Ward.D2 6 2560.74 2227.26     0.4652        0.1280         0.0302       22.16    22    91    0.5877
+
+Índice de Rand Ajustado (ARI) K=3: PAM vs K-means = 0.5655 | PAM vs Ward.D2 = 0.2425
+Índice de Rand Ajustado (ARI) K=4: PAM vs K-means = 0.2738 | PAM vs Ward.D2 = 0.2576
+
+--- 3.2 Decisión metodológica de agrupamiento: PAM con K = 3 ---
+Justificación técnica:
+  1) Robustez ante anomalías: En Fase 2 se identificaron 40 municipios atípicos por consenso MCD+BACON
+     (núcleos metropolitanos con distancias cuadráticas D^2 > 1,000). Mientras K-means minimiza distancias
+     cuadráticas a centroides muestrales (sensibles a apalancamiento extremo), PAM utiliza medoides reales
+     observados (municipios prototipo verificables) y norma L2 no cuadrática.
+  2) Selección de K = 3: K = 2 reduce el país a una partición binaria gruesa; en K >= 3, PAM con K = 3
+     alcanza R^2 (BSS/TSS) = 0.3244 y Silueta media = 0.1788 (frente a K-means Sil = 0.1948 y Ward.D2 Sil = 0.1586),
+     evitando clústeres residuales diminutos y ofreciendo medoides municipales interpretables para política pública.
+
+Municipios medoide (prototipos reales PAM) por clúster ordenado (1 = menor NBI -> 3 = mayor NBI):
+  cl_orig cluster cod_medoide            mun_medoide
+1       1       1      030902  Sipesipe (Cochabamba)
+2       3       2      071503 El Puente (Santa Cruz)
+3       2       3      020905       Cairoma (La Paz)
+
+=== 4. PERFILAMIENTO DE POLÍTICA PÚBLICA POR CLÚSTER (VARIABLES EXTERNAS NBI Y COMPONENTES) ===
+
+--- 4.1 Resumen general y distribución macroregional por clúster ---
+  cluster            mun_medoide n_municipios pct_municipios pct_pob_2024 n_altiplano n_valles n_llanos n_outliers_bacon silueta_media PC1_media PC2_media
+1       1  Sipesipe (Cochabamba)           63          18.37        64.47          24       23       16               29        0.1648     3.627     0.593
+2       2 El Puente (Santa Cruz)          121          35.28        18.53          34       14       73                6        0.0742    -1.307     1.280
+3       3       Cairoma (La Paz)          159          46.36        16.99         106       51        2                5        0.2640    -0.442    -1.209
+
+--- 4.2 Perfil externo de pobreza NBI (2012, 2024 y cambio intercensal) ---
+  cluster n_municipios nbi_2024_media nbi_2024_mediana nbi_2012_media nbi_2012_mediana delta_nbi_media delta_nbi_mediana viirs_2024_mediana er_2024_media
+1       1           63         0.2865           0.2527         0.4713           0.4401         -0.1848           -0.1837             0.6543        0.7113
+2       2          121         0.4955           0.4765         0.7161           0.7157         -0.2206           -0.2115             0.0123        0.7417
+3       3          159         0.6130           0.6126         0.7901           0.8247         -0.1771           -0.1717             0.0204        0.7911
+
+--- 4.3 Perfil externo por los 6 componentes censales de carencia NBI 2024 (medias y medianas) ---
+  cluster comp_mat_viv_med comp_mat_viv_p50 comp_esp_viv_med comp_esp_viv_p50 comp_agua_san_med comp_agua_san_p50 comp_energia_med comp_energia_p50
+1       1           0.1962           0.1696           0.6361           0.6114            0.2984            0.2765           0.1483           0.0946
+2       2           0.4141           0.4239           0.7463           0.7666            0.4662            0.4370           0.3936           0.3785
+3       3           0.5081           0.5068           0.6325           0.6241            0.6150            0.6264           0.5454           0.5675
+  comp_educ_med comp_educ_p50 comp_salud_med comp_salud_p50
+1        0.3332        0.3305         0.1550         0.1358
+2        0.4087        0.4076         0.1424         0.1298
+3        0.4972        0.4903         0.1822         0.1688
+
+Validación externa Kruskal-Wallis (nbi_2024 ~ cluster_pam): chi2 = 112.7450 | df = 2 | p-value = 3.294048e-25
+Dataset enriquecido guardado -> data/processed/bolivia_343_con_clusters.rds ( 343 filas x 108 columnas).
+
+Figuras de Fase 3 exportadas (4.3 in = 11 cm, 300 dpi):
+  - paper/figures/fig04_pca_scree_biplot.png
+  - paper/figures/fig05_clustering_validacion.png
+  - paper/figures/fig06_mapa_tipologias_bolivia.png
+======================================================================
+FIN FASE 3 (PCA Y CLUSTERING): 2026-12-09 15:05:00 
+======================================================================
