@@ -1,0 +1,388 @@
+%  ==================================================================
+%  Sociedad Cientifica Estudiantil de Economia (SCEE - U.C.B.)
+%  Plantilla de Papers Para uso Interno
+%  Revista Económica de Estudiantes  (REDES - U.C.B.)
+%  ==================================================================
+\documentclass[b5paper,10pt,openany,xcolor=table]{book} 
+\usepackage[spanish]{babel}
+\usepackage[papersize={14cm, 21cm}, lmargin=1.5cm, rmargin=1.5cm, top=2.5cm,bottom=2cm]{geometry} 
+\usepackage{amsmath,amsfonts,amsthm} 
+\usepackage{booktabs} 
+\usepackage{float} 
+\usepackage{graphicx} 
+\usepackage{multicol}
+\usepackage{multirow} 
+\usepackage{rotating}
+\usepackage{longtable}
+\usepackage{lscape}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx}
+\usepackage[bitstream-charter]{mathdesign}  
+\usepackage{textcomp} 
+\usepackage{adjustbox}
+\usepackage{setspace}
+\setstretch{1.2} 
+\usepackage{titlesec} 
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{ragged2e} 
+\usepackage{paralist} 
+\usepackage{afterpage} 
+\usepackage{chapterbib}
+\usepackage{apacite}
+\usepackage{hyperref}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\newcommand\myshade{98} 
+\colorlet{mylinkcolor}{Black}  
+\colorlet{mycitecolor}{Black}
+\colorlet{myurlcolor}{Black}
+\hypersetup{
+  linkcolor  = mylinkcolor!\myshade!black,
+  citecolor  = mycitecolor!\myshade!black,
+  urlcolor   = myurlcolor!\myshade!black,
+  colorlinks = true,
+}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\chead[]{}
+\rhead[\leftmark]{\small\thepage} 
+\renewcommand{\headrulewidth}{0.5pt}
+\lfoot[]{}
+\cfoot[]{}
+\rfoot[]{}
+\renewcommand{\footrulewidth}{0pt} 
+\fancypagestyle{plain}{
+
+%  ==================================================================
+\fancyhead[L]{ Noviembre - 2026 }
+\fancyhead[C]{S.C.E.E.}
+\fancyhead[R]{REDES Nro. 12}
+%  ==================================================================
+
+\renewcommand{\headrulewidth}{0.5pt}
+}
+\pagestyle{fancy} 
+\newenvironment{abstract}{\normalfont\itshape\small}{}  
+\newenvironment{autor}{ \begin{flushright}\normalfont\scshape\small}{ \end{flushright}}  
+\renewcommand\thesection{\Roman{section}} 
+\renewcommand\thesubsection{\Roman{subsection}} 
+\titleformat{\section}[block]{\normalsize\scshape\centering}{\thesection.}{0pt}{} 
+\titleformat{\subsection}[block]{\normalsize\itshape}{\thesubsection.}{0pt}{} 
+\titlespacing*{\section}{0pt}{1pt}{1pt} 
+\titlespacing*{\subsection}{2pt}{1pt}{1pt}
+\titleformat{\chapter}[display]{\large\bfseries\scshape\centering}{\chaptertitlename\ \thechapter}{14pt}{\large}   
+\titlespacing*{\chapter}{0pt}{20pt}{10pt}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}} 
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{0.32cm}
+
+\begin{document}
+
+%  ==================================================================
+%                 MODIFICAR DESDE AQUÍ
+%  ==================================================================
+
+\chapter*{\textsc{TITULO}}
+\markboth{\small\textit{TITULO CORTO}}{\small\textit{}}
+\addcontentsline{toc}{chapter}{\textbf{TITULO}} 
+
+
+\begin{center}
+\footnotesize\textit{Recibido: DD-MM-AAAA  / Aceptado: DD-MM-AAAA }
+\end{center}
+
+%  ==================================================================
+%                          AUTHOR SECTION
+%  ==================================================================
+\begin{autor}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\renewcommand{\footnotesize}{\scriptsize} 
+\setcounter{footnote}{0}
+AUTOR 1\footnote{Estudiante - Carrera de Economía (U.C.B.), \href{mailto:CORREO@ucb.edu.bo}{CORREO@ucb.edu.bo}.}
+\\
+AUTOR 2\footnote{Estudiante - Carrera de Economía (U.C.B.), \href{mailto:CORREO@ucb.edu.bo}{CORREO@ucb.edu.bo}.}
+\\
+AUTOR 3\footnote{Estudiante - Carrera de Economía (U.C.B.), \href{mailto:CORREO@ucb.edu.bo}{CORREO@ucb.edu.bo}.}
+\\
+AUTOR 4\footnote{Estudiante - Carrera de Economía (U.C.B.), \href{mailto:CORREO@ucb.edu.bo}{CORREO@ucb.edu.bo}.}
+\\
+
+\end{autor}
+
+
+%  ==================================================================
+%                               ABSTRACT
+%  ==================================================================
+\begin{center}
+\textbf{\textit{Resumen}}
+\end{center}
+\vspace{-0.6cm}
+\HRule \\[0.4cm]
+\begin{abstract}
+
+
+
+Un solo párrafo (100-250 palabras). Debe sintetizar: la pregunta de investigación, la metodología, los datos principales y el principal hallazgo o conclusión.
+
+
+
+\end{abstract}
+
+\small\textit{\textbf{Palabras clave:}} \textit{PONER, LAS, PALABRAS, CLAVE, 3 a 5} \\
+\small\textbf{Codigo JEL:} D82, D86, G22 \\
+\HRule \\[0.4cm]
+
+
+\begin{center}
+\textbf{\textit{Abstract}}
+\end{center}
+\vspace{-1cm}
+\HRule \\[0.4cm]
+\begin{abstract}
+
+
+
+El resumen en ingles
+
+
+
+\end{abstract}
+
+\small\textit{\textbf{Keywords:}} \textit{PONER, LAS, PALABRAS, CLAVE, EN INGLES} \\
+\small\textbf{JEL code:} E10, C51, O40 \\
+\HRule \\[0.4cm]
+
+%  ==================================================================
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\renewcommand{\footnotesize}{\scriptsize} 
+\setcounter{footnote}{0}
+%  ==================================================================
+\lhead[\thepage]{\small{\textit{APELLIDO, I., APELLIDO, II., APELLIDO, III., APELLIDO, IV.}}}  
+%  ==================================================================
+\newpage
+
+%  ==================================================================
+\section{ Introducción} 
+%  ==================================================================
+Esta sección es la carta de presentación del paper y debe responder a:
+
+\begin{itemize}
+    \item ¿Cuál es el problema económico o tema que se busca estudiar?\\
+    \item ¿Qué se preguntan los autores sobre el tema (pregunta de investigación)?\\
+    \item ¿Qué aporta este paper que no se haya dicho antes (contribución)?\\
+    \item Hoja de ruta: Un párrafo final que describa brevemente la estructura de las secciones siguientes.\\
+\end{itemize}
+
+
+%  ==================================================================
+\section{ Revisión de literatura}
+%  ==================================================================
+
+
+No es un resumen cronológico, sino un diálogo técnico. Debe guiar al lector desde lo general a lo específico:
+
+\subsection*{\noindent \textbf {2.1 Estructura de la Revisión Contexto amplio:}}\\
+
+Identificar las grandes corrientes de investigación.
+Nicho específico: Citar los trabajos directamente relacionados con la pregunta.
+Brecha (Gap): Identificar qué falta por resolver o qué aspecto ha sido ignorado.
+Lugar de la investigación: Explicar cómo este trabajo llena esa brecha (ej. base de datos actual, metodología distinta, población diferente).
+
+
+
+
+\subsection*{\noindent \textbf {2.2 Buenas Prácticas de Redacción}}\\
+
+Síntesis temática: Agrupar los papers por hallazgos o metodologías, no autor por autor.
+Diálogo entre autores: Mostrar coincidencias y discrepancias para presentar el debate actual.
+Evitar: Copiar abstracts, hacer listas tipo “X hizo esto, Y hizo aquello” sin conexión, o citar solo autores que confirmen la hipótesis (sesgo de confirmación).
+
+
+%  ==================================================================
+\section{ Datos y Metodología}
+%  ==================================================================
+
+
+Pueden dividir esta sección en dos.
+
+\subsection*{\noindent \textbf {3.1 Datos}}\\
+
+\begin{itemize}
+    \item 
+    \item Describe la fuente (Banco Mundial, INE, etc.), el periodo de tiempo (años, trimestres), la unidad de observación (individuos, hogares, países) y define las variables.
+    \item 
+    \item Estadísticas Descriptivas: Presentar una tabla o gráfico con medias, desviaciones estándar, mínimos y máximos.
+    \item 
+    \item Formato de Tablas: Las tablas no deben llevar líneas verticales. Solo se utilizan líneas horizontales para separar encabezados y totales.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption*{\textbf{Tabla 1: Ejemplo de Formato de Tabla Bolivia 2015--2024 (expresado en porcentaje)}}
+    \resizebox{\textwidth}{!}{%
+        \begin{tabular}{lrrrrrrrrrr}
+            \toprule
+            \textbf{Variable} & \textbf{2015} & \textbf{2016} & \textbf{2017} & \textbf{2018} & \textbf{2019} & \textbf{2020} & \textbf{2021} & \textbf{2022} & \textbf{2023} & \textbf{2024} \\
+            \midrule
+            Variable 1      & 63 & 62 & 61 & 63 & 68 & 56 & 71 & 77 & 88 & 93 \\
+            Vairable 2      & 34 & 64 & 70 & 75 & 83 & 65 & 74 & 81 & 84 & 78 \\
+            Variable 3      & 34 & 23 & 39 & 45 & 42 & 34 & 33 & 54 & 24 & 30 \\
+            Variable 4      & 51 & 72 & 70 & 82 & 77 & 75 & 91 & 92 & 88 & 68 \\
+            Variable 5      & 71 & 61 & 55 & 59 & 63 & 57 & 63 & 68 & 75 & 75 \\
+            Variable 6      & 43 & 62 & 85 & 115 & 103 & 253 & 84 & 92 & 102 & 78 \\
+            Variable 7      & 77 & 62 & 69 & 70 & 91 & 57 & 76 & 80 & 31 & 88 \\
+            Variable 8      & -  & -  & -  & 16 & 76 & 54 & 74 & 49 & 54 & 74 \\
+            Variable 9      & -  & -  & -  & -  & -  & -  & -  & 22 & 63 & 101 \\
+            \midrule
+			\textbf{Total}  & 64 & 64 & 67 & 74 & 77 & 78 & 75 & 77 & 82 & 81 \\
+            \bottomrule
+        \end{tabular}%
+    }
+    \captionsetup{justification=centering, font=tiny}
+    \caption*{Elaboración propia con base en datos de \textit{Variables 2015--2024}}
+\end{table}
+
+\subsection*{\noindent \textbf {3.2 Modelo y Metodología}}\\
+
+\begin{itemize}
+    \item Presenta las ecuaciones principales y define cada variable (especialmente la dependiente e independiente principal).
+    \item Estrategia de Identificación: Explicar el manejo de endogeneidad y el por qué de la elección del modelo específico.
+    \item Resultados esperados: Mencionar brevemente qué predice la teoría o la intuición económica.
+\end{itemize}
+
+
+Caracteristicas:
+
+\begin{itemize}
+    \item caracteristica 1
+    \item caracteristica 2
+    \item caracteristica 3
+    \item dkdkd
+\end{itemize}
+
+
+
+\begin{figure}[H]
+    \caption{Titulo de la figura}
+    \centering
+    \includegraphics[width=0.1\linewidth]{UCBlogo.png}
+    \caption*{Fuente: Tomado de...}
+    \label{UCBlogo}
+\end{figure}
+
+Como se ve en la Figura \ref{UCBlogo} el logo es amarillo
+
+
+
+
+
+%  ==================================================================
+\section{ Resultados y Discusión}
+%  ==================================================================
+
+
+\begin{itemize}
+    \item Presentación: Uso de tablas y gráficos claros, debidamente numerados y referenciados en el texto.
+    \item Interpretación: Explicar qué significa el coeficiente en términos económicos reales (magnitud y signo), no solo su significancia estadística.
+    \item Robustez: Mencionar si los resultados se mantienen al cambiar variables de control o supuestos del modelo.
+\end{itemize}
+
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=\textwidth, height=7cm,
+            title={\textbf{Figura 3: Grafíco de ejemplo (2011–2024)}},
+            title style={at={(0.5,1.05)}, anchor=south},
+            ylabel={Miles de millones (R\$)},
+            ymin=0, ymax=35, ybar, bar width=14pt,
+            enlarge x limits=0.07,
+            symbolic x coords={2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024},
+            xtick=data, xticklabel style={rotate=45, font=\small, anchor=east},
+            nodes near coords,
+            every node near coord/.append style={font=\bfseries, yshift=8pt, text=black, scale=0.7},
+            axis y line*=left, axis x line*=bottom,
+            grid=none,
+        ]
+        \addplot+[ybar, fill=black!20, draw=black] coordinates {
+            (2011,13.5) (2012,15.0) (2013,17.3) (2014,19.6) (2015,20.4) (2016,21.2) (2017,21.4)
+            (2018,21.5) (2019,21.7) (2020,19.0) (2021,19.3) (2022,22.9) (2023,30.7) (2024,31.5)
+        };
+        \end{axis}
+        \begin{axis}[
+            width=\textwidth, height=7cm,
+            axis y line*=right, axis x line=none,
+            ymin=-15, ymax=45,
+            ylabel={Variación (\%)}, ytick distance=10,
+            symbolic x coords={2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024},
+            enlarge x limits=0.07,
+            ymajorgrids=false,
+        ]
+        \addplot[dashed, color=black, mark=*, thick] coordinates {
+            (2012, 11.1) (2013, 15.3) (2014, 13.3) (2015,  4.1) (2016,  3.9) (2017,  0.9) (2018,  0.5)
+            (2019,  0.9) (2020,-12.4) (2021,  1.6) (2022, 18.7) (2023, 34.1) (2024,  2.6)
+        };
+        \end{axis}
+    \end{tikzpicture}
+    \captionsetup{justification=centering, font=tiny}
+    \caption*{Elaboración propia en base a datos extraídos de gráfico 1 (2011-2024)}
+\end{figure}
+
+
+%  ==================================================================
+\section{ Conlusiones}
+%  ==================================================================
+
+
+\begin{itemize}
+    \item Síntesis: Resumir hallazgos sin repetir la introducción.
+    \item Importancia: Explicar la relevancia de los resultados para la disciplina.
+    \item Implicaciones de política: ¿Qué sugerencia se le da al tomador de decisiones?
+    \item Limitaciones: Reconocer debilidades y sugerir líneas para futuras investigaciones.
+\end{itemize}
+
+
+
+%  ==================================================================
+\newpage
+\section{ Referencias}
+%  ==================================================================
+
+
+Todas las fuentes citadas deben listarse siguiendo el estilo APA:
+
+\begin{itemize}
+    \item Jehle, G. A., \& Reny, P. J. (2011). \textit{Advanced microeconomic theory} (3ra ed., pp. 413--421). Prentice Hall.
+    \item Mas-Colell, A., Whinston, M. D., \& Green, J. R. (1995). \textit{Microeconomic theory} (pp. 479--504). Oxford University Press.
+\end{itemize}
+
+%  ==================================================================
+\newpage
+\section{ Anexos}
+%  ==================================================================
+
+
+Pruebas matemáticas, derivaciones de modelos extensos o tablas de robustez que interrumpan la fluidez del cuerpo principal.
+
+\subsection*{\noindent \textbf {Anexo 1: El Proceso de Escritura vs Orden de Presentación}}\\
+
+Es importante entender que el orden en que se lee un paper no es el orden en el que se debe escribir. La escritura económica es iterativa. Para su escritura se recomienda seguir esta secuencia cronológica:
+
+\begin{enumerate}
+    \item Revisión de Literatura: Un borrador de esta sección en el que se revisan trabajos relacionados para identificar variables relevantes, metodologías y brechas.
+    \item Datos y Metodología: Es lo más sencillo de describir mientras se realiza la investigación. Escribir esto primero ayuda a clarificar los supuestos del modelo.
+    \item Resultados: Se escriben inmediatamente después de obtener las estimaciones finales.
+    \item Revisión de Literatura: Se pule para que apunte directamente hacia la brecha que los resultados encontrados ya llenaron.
+    \item Conclusiones: Se redactan una vez que se tiene la perspectiva completa del impacto de los resultados.
+    \item Introducción: Solo puede escribirse eficazmente cuando ya se sabe exactamente qué se encontró y cuál es la contribución real del trabajo.
+    \item Abstract y Título: Deben destilar la esencia de un trabajo que ya está terminado.
+\end{enumerate}
+
+
+\end{document}

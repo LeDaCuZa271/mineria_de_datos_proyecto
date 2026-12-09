@@ -5,8 +5,8 @@ Proyecto Final de **Minería de Datos 1** (MSc. Álvaro Limber Chirino Gutiérre
 ## Enlaces clave
 - **Repositorio público:** https://github.com/LeDaCuZa271/mineria_de_datos_proyecto.git
 - **Dashboard interactivo (público):** [Pendiente de publicación en GitHub Pages — Fase 4] (URL prevista: https://ledacuza271.github.io/mineria_de_datos_proyecto/)
-- **Revista objetivo:** Revista Estudiantil de la Sociedad Científica Estudiantil de Economía (SCEE)
-- **Normas para autores:** Estilo APA 7 y formato LaTeX institucional de la SCEE (`[Agregar enlace oficial o ruta a docs/normas_scee.txt]`)
+- **Revista objetivo:** Revista Económica de Estudiantes (REDES) — Sociedad Científica Estudiantil de Economía (SCEE - U.C.B.)
+- **Normas para autores:** Estilo APA 7 y plantilla LaTeX institucional SCEE-REDES ([`docs/normas_scee.txt`](docs/normas_scee.txt) / [`paper/plantilla_scee.tex`](paper/plantilla_scee.tex))
 - **Artículo fuente:** `paper/articulo_scee.qmd` (bibliografía en `paper/references.bib`)
 
 ## Autores y contribuciones (CRediT)

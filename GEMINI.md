@@ -9,7 +9,7 @@
 - **Flujo de trabajo:** **CRISP-DM** (Comprensión del Negocio → Comprensión de los Datos → Preparación de los Datos → Modelado → Evaluación → Despliegue).
 - **Unidad territorial en Bolivia:** 343 unidades territoriales de nivel municipal (CPV-2024).
 - **Formato del artículo:** `.qmd` (Quarto: `paper/articulo_scee.qmd`, `paper/references.bib`, `paper/apa.csl`, `paper/plantilla_scee.tex`; compilación final a PDF en Overleaf).
-- **Revista objetivo:** Revista Estudiantil de la Sociedad Científica Estudiantil de Economía (SCEE) — estilo APA 7.
+- **Revista objetivo:** Revista Económica de Estudiantes (REDES) — Sociedad Científica Estudiantil de Economía (SCEE - U.C.B.), estilo APA 7 (`paper/plantilla_scee.tex` y `docs/normas_scee.txt`).
 - **Plataforma del dashboard:** Quarto Dashboard (`dashboard/index.qmd` → `docs/index.html` desplegado en GitHub Pages).
 - **Métodos de la materia integrados:** Auditoría de calidad (5 dimensiones), faltantes e imputación (`mice`/flux/Little), detección de anomalías (MCD/BACON), ingeniería de características y transformación ICL, PCA (matriz R), Clustering (Hopkins, k-means, PAM, `ward.D2`), selección de variables (`Boruta`/`glmnet`), econometría espacial (MCO, I de Moran, SEM) y validación (*k-Fold CV*, *Bootstrap*).
 
