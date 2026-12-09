@@ -15,6 +15,36 @@ execute:
   message: false
 ---
 
+```{=html}
+<style>
+.bslib-value-box {
+  min-height: 118px !important;
+}
+.bslib-value-box .value-box-grid {
+  padding: 0.55rem 0.95rem !important;
+}
+.bslib-value-box .value-box-title {
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.15rem !important;
+  white-space: nowrap;
+}
+.bslib-value-box .value-box-value {
+  font-size: 1.72rem !important;
+  line-height: 1.18 !important;
+  white-space: nowrap;
+}
+.bslib-value-box .value-box-showcase {
+  max-width: 64px !important;
+}
+table.dataTable.compact tbody td,
+table.dataTable.compact thead th {
+  padding: 4px 8px !important;
+  font-size: 0.83rem;
+}
+</style>
+```
+
 ```{r}
 #| label: setup-datos
 #| include: false
@@ -24,6 +54,7 @@ library(dplyr)
 library(tidyr)
 library(sf)
 library(leaflet)
+library(htmlwidgets)
 library(plotly)
 library(DT)
 library(htmltools)
@@ -33,16 +64,26 @@ stopifnot(file.exists(ruta_rds))
 df_raw <- readRDS(ruta_rds)
 stopifnot(nrow(df_raw) == 343L)
 
-# Etiquetas descriptivas de política pública para los 3 clústeres PAM (ordenados 1=menor NBI -> 3=mayor NBI)
+# Etiquetas completas (mapa/popups) y abreviadas (leyendas compactas y tabla DT)
 niveles_cl <- c(
   "1" = "1. Urbano-Metropolitano",
   "2" = "2. Rural Tierras Bajas en Transición",
   "3" = "3. Rural Andino-Valles de Alta Pobreza"
 )
+niveles_cl_corto <- c(
+  "1" = "1. Urbano-Metrop.",
+  "2" = "2. Rural T. Bajas",
+  "3" = "3. Rural Andino-Valles"
+)
 colores_cl <- c(
   "1. Urbano-Metropolitano" = "#1B4F72",
   "2. Rural Tierras Bajas en Transición" = "#2E86C1",
   "3. Rural Andino-Valles de Alta Pobreza" = "#D35400"
+)
+colores_cl_corto <- c(
+  "1. Urbano-Metrop." = "#1B4F72",
+  "2. Rural T. Bajas" = "#2E86C1",
+  "3. Rural Andino-Valles" = "#D35400"
 )
 
 # Identificar la carencia crítica dominante entre los 6 componentes del NBI 2024 por municipio
@@ -76,13 +117,14 @@ st_geometry(df_sf_full) <- st_as_sfc(st_as_binary(st_geometry(df_sf_full)), crs 
 df_sf_full <- df_sf_full |>
   st_make_valid() |>
   mutate(
-    cluster_desc = factor(niveles_cl[as.character(cluster_pam)], levels = unname(niveles_cl)),
-    nbi_2024_pct = round(nbi_2024 * 100, 1),
-    nbi_2012_pct = round(nbi_2012 * 100, 1),
-    delta_nbi_pp = round(delta_nbi_12_24 * 100, 1),
-    pred_sem_pct = round(nbi_pred_signal * 100, 1),
-    resid_sem_pp = round(nbi_resid_signal * 100, 1),
-    carencia_dom = paste0(nombres_comp[idx_max_comp], " (", sprintf("%.1f%%", val_max_comp * 100), ")")
+    cluster_desc  = factor(niveles_cl[as.character(cluster_pam)], levels = unname(niveles_cl)),
+    cluster_corto = factor(niveles_cl_corto[as.character(cluster_pam)], levels = unname(niveles_cl_corto)),
+    nbi_2024_pct  = round(nbi_2024 * 100, 1),
+    nbi_2012_pct  = round(nbi_2012 * 100, 1),
+    delta_nbi_pp  = round(delta_nbi_12_24 * 100, 1),
+    pred_sem_pct  = round(nbi_pred_signal * 100, 1),
+    resid_sem_pp  = round(nbi_resid_signal * 100, 1),
+    carencia_dom  = paste0(nombres_comp[idx_max_comp], " (", sprintf("%.1f%%", val_max_comp * 100), ")")
   )
 
 df_tab <- st_drop_geometry(df_sf_full)
@@ -91,20 +133,20 @@ df_sf <- df_sf_full |>
          cluster_desc, nbi_2024_pct, nbi_2012_pct, delta_nbi_pp,
          pred_sem_pct, resid_sem_pp, carencia_dom)
 
-# Métricas KPI verificadas desde los datos
+# Métricas KPI concisas en una sola línea
 kpi_n_mun    <- sprintf("%d / 343", nrow(df_tab))
 kpi_nbi_med  <- sprintf("%.1f%%", median(df_tab$nbi_2024) * 100)
 kpi_delta_pp <- sprintf("%+.1f pp", mean(df_tab$delta_nbi_12_24) * 100)
-kpi_r2_sem   <- sprintf("R² = %.3f", cor(df_tab$nbi_2024, df_tab$nbi_pred_signal)^2)
+kpi_r2_sem   <- sprintf("%.3f", cor(df_tab$nbi_2024, df_tab$nbi_pred_signal)^2)
 ```
 
 # Panorama Nacional y Mapa Territorial
 
-## Row {height=19%}
+## Row {height="135px"}
 
 ```{r}
 #| content: valuebox
-#| title: "Municipios analizados (CPV-2024)"
+#| title: "Municipios (CPV-2024)"
 list(
   icon = "geo-alt-fill",
   color = "primary",
@@ -114,7 +156,7 @@ list(
 
 ```{r}
 #| content: valuebox
-#| title: "NBI mediano municipal 2024"
+#| title: "NBI mediano 2024"
 list(
   icon = "house-exclamation-fill",
   color = "warning",
@@ -124,7 +166,7 @@ list(
 
 ```{r}
 #| content: valuebox
-#| title: "Reducción intercensal media (2012–2024)"
+#| title: "Cambio 2012–2024"
 list(
   icon = "graph-down-arrow",
   color = "success",
@@ -134,7 +176,7 @@ list(
 
 ```{r}
 #| content: valuebox
-#| title: "Ajuste Modelo Espacial SEM-B"
+#| title: "Ajuste SEM-B (R²)"
 list(
   icon = "layers-fill",
   color = "info",
@@ -142,7 +184,7 @@ list(
 )
 ```
 
-## Row {height=81%}
+## Row
 
 ```{r}
 #| title: "Mapa Territorial Interactivo: Tipología PAM, Pobreza NBI 2024 y Residuos Espaciales SEM-B"
@@ -192,67 +234,93 @@ labels_mun <- sprintf(
 
 g1 <- "Tipología Municipal PAM"
 g2 <- "Pobreza NBI 2024 (%)"
-g3 <- "Residuos Modelo SEM-B (pp)"
+g3 <- "Residuos SEM-B (pp)"
 
 leaflet(df_sf) |>
-  addProviderTiles(providers$CartoDB.Positron) |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas) |>
+  fitBounds(-69.7, -22.9, -57.4, -9.6) |>
   addPolygons(
     group = g1,
     fillColor = ~pal_pam(cluster_desc),
-    fillOpacity = 0.78,
-    color = "#FFFFFF",
-    weight = 0.7,
-    popup = popups_mun,
-    label = labels_mun,
-    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.92, bringToFront = TRUE)
-  ) |>
-  addPolygons(
-    group = g2,
-    fillColor = ~pal_nbi(nbi_2024_pct),
     fillOpacity = 0.80,
     color = "#FFFFFF",
     weight = 0.7,
     popup = popups_mun,
     label = labels_mun,
-    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.92, bringToFront = TRUE)
+    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.93, bringToFront = TRUE)
+  ) |>
+  addPolygons(
+    group = g2,
+    fillColor = ~pal_nbi(nbi_2024_pct),
+    fillOpacity = 0.82,
+    color = "#FFFFFF",
+    weight = 0.7,
+    popup = popups_mun,
+    label = labels_mun,
+    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.93, bringToFront = TRUE)
   ) |>
   addPolygons(
     group = g3,
     fillColor = ~pal_res(resid_sem_pp),
-    fillOpacity = 0.82,
+    fillOpacity = 0.84,
     color = "#444444",
     weight = 0.5,
     popup = popups_mun,
     label = labels_mun,
-    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.92, bringToFront = TRUE)
+    highlightOptions = highlightOptions(weight = 2.2, color = "#1C2833", fillOpacity = 0.93, bringToFront = TRUE)
   ) |>
   addLayersControl(
     baseGroups = c(g1, g2, g3),
+    position = "topright",
     options = layersControlOptions(collapsed = FALSE)
   ) |>
   addLegend(
-    position = "bottomleft",
+    position = "bottomright",
     pal = pal_pam,
     values = ~cluster_desc,
     title = "Tipología PAM (K = 3)",
-    opacity = 0.88
+    opacity = 0.90,
+    group = g1,
+    className = "info legend legend-pam"
   ) |>
   addLegend(
     position = "bottomright",
     pal = pal_nbi,
     values = c(0, 100),
-    title = "NBI 2024 (%)",
+    title = "Pobreza NBI 2024 (%)",
     labFormat = labelFormat(suffix = "%"),
-    opacity = 0.85
+    opacity = 0.90,
+    group = g2,
+    className = "info legend legend-nbi"
   ) |>
   addLegend(
     position = "bottomright",
     pal = pal_res,
     values = c(-lim_res, lim_res),
-    title = "Residuo SEM-B (pp)",
+    title = "Residuos SEM-B (pp)",
     labFormat = labelFormat(suffix = " pp"),
-    opacity = 0.85
-  )
+    opacity = 0.90,
+    group = g3,
+    className = "info legend legend-res"
+  ) |>
+  htmlwidgets::onRender("
+    function(el, x) {
+      var map = this;
+      function syncLegends(activeLayer) {
+        var lPam = el.querySelector('.legend-pam');
+        var lNbi = el.querySelector('.legend-nbi');
+        var lRes = el.querySelector('.legend-res');
+        if (lPam) lPam.style.display = (activeLayer === 'Tipología Municipal PAM') ? 'block' : 'none';
+        if (lNbi) lNbi.style.display = (activeLayer === 'Pobreza NBI 2024 (%)') ? 'block' : 'none';
+        if (lRes) lRes.style.display = (activeLayer === 'Residuos SEM-B (pp)') ? 'block' : 'none';
+      }
+      syncLegends('Tipología Municipal PAM');
+      setTimeout(function() { syncLegends('Tipología Municipal PAM'); }, 150);
+      map.on('baselayerchange', function(e) {
+        syncLegends(e.name);
+      });
+    }
+  ")
 ```
 
 # Diagnóstico de Carencias y Modelo Espacial
@@ -263,7 +331,7 @@ leaflet(df_sf) |>
 #| title: "Perfil de los 6 Componentes del NBI 2024 por Clúster PAM (Priorización de Política Pública)"
 
 df_comp_cl <- df_tab |>
-  group_by(cluster_desc) |>
+  group_by(cluster_corto) |>
   summarise(
     `Materiales vivienda` = round(mean(comp_mat_viv) * 100, 1),
     `Espacio / hacinamiento` = round(mean(comp_esp_viv) * 100, 1),
@@ -274,7 +342,7 @@ df_comp_cl <- df_tab |>
     .groups = "drop"
   ) |>
   pivot_longer(
-    cols = -cluster_desc,
+    cols = -cluster_corto,
     names_to = "componente",
     values_to = "carencia_pct"
   ) |>
@@ -290,17 +358,17 @@ plot_ly(
   data = df_comp_cl,
   x = ~componente,
   y = ~carencia_pct,
-  color = ~cluster_desc,
-  colors = colores_cl,
+  color = ~cluster_corto,
+  colors = colores_cl_corto,
   type = "bar",
   hovertemplate = "<b>%{x}</b><br>%{fullData.name}: <b>%{y:.1f}%</b><extra></extra>"
 ) |>
   layout(
     barmode = "group",
-    xaxis = list(title = ""),
-    yaxis = list(title = "Incidencia media municipal (%)", ticksuffix = "%", range = c(0, 85)),
-    legend = list(orientation = "h", x = 0, y = 1.15),
-    margin = list(t = 40, b = 45, l = 55, r = 15)
+    xaxis = list(title = "", tickangle = -18),
+    yaxis = list(title = "Incidencia media (%)", ticksuffix = "%", range = c(0, 88)),
+    legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 1.15, font = list(size = 11)),
+    margin = list(t = 55, b = 85, l = 55, r = 15)
   ) |>
   partial_bundle()
 ```
@@ -312,8 +380,8 @@ plot_ly(
   data = df_tab,
   x = ~pred_sem_pct,
   y = ~nbi_2024_pct,
-  color = ~cluster_desc,
-  colors = colores_cl,
+  color = ~cluster_corto,
+  colors = colores_cl_corto,
   type = "scatter",
   mode = "markers",
   marker = list(size = 7, opacity = 0.78, line = list(width = 0.4, color = "#FFFFFF")),
@@ -329,15 +397,15 @@ plot_ly(
     type = "scatter",
     mode = "lines",
     line = list(color = "#555555", dash = "dash", width = 1.3),
-    name = "Ajuste perfecto (45°)",
+    name = "45°",
     inherit = FALSE,
     hoverinfo = "skip"
   ) |>
   layout(
-    xaxis = list(title = "NBI 2024 predicho por SEM-B (%)", ticksuffix = "%", range = c(0, 100)),
-    yaxis = list(title = "NBI 2024 observado CPV-2024 (%)", ticksuffix = "%", range = c(0, 100)),
-    legend = list(orientation = "h", x = 0, y = 1.15),
-    margin = list(t = 40, b = 45, l = 55, r = 15)
+    xaxis = list(title = "NBI predicho SEM-B (%)", ticksuffix = "%", range = c(0, 100)),
+    yaxis = list(title = "NBI observado (%)", ticksuffix = "%", range = c(0, 100)),
+    legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 1.15, font = list(size = 11)),
+    margin = list(t = 55, b = 55, l = 55, r = 15)
   ) |>
   partial_bundle()
 ```
@@ -375,8 +443,8 @@ plot_ly(
     boxmode = "group",
     xaxis = list(title = "Macroregión"),
     yaxis = list(title = "Población con NBI (%)", ticksuffix = "%", range = c(0, 102)),
-    legend = list(orientation = "h", x = 0.02, y = 1.12),
-    margin = list(t = 35, b = 40, l = 55, r = 20)
+    legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 1.13),
+    margin = list(t = 45, b = 40, l = 55, r = 20)
   ) |>
   partial_bundle()
 ```
@@ -394,7 +462,7 @@ tabla_mun <- df_tab |>
     nombre_dep       = nombre_dep,
     nombre_mun       = nombre_mun,
     macroregion      = macroregion,
-    cluster_pam      = cluster_desc,
+    cluster_pam      = cluster_corto,
     pob_nbi_2024     = as.integer(round(pob_nbi_2024)),
     nbi_2024         = round(nbi_2024 * 100, 2),
     delta_nbi_12_24  = round(delta_nbi_12_24 * 100, 2),
@@ -412,6 +480,7 @@ tabla_mun <- df_tab |>
 DT::datatable(
   tabla_mun,
   rownames = FALSE,
+  class = "compact stripe hover nowrap",
   filter = "top",
   extensions = "Buttons",
   colnames = c(
