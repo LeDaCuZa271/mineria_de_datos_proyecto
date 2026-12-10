@@ -316,7 +316,7 @@ tema_redes <- theme_minimal(base_size = 7.8) +
   theme(
     panel.grid.minor = element_blank(),
     panel.grid.major = element_line(color = "grey90", linewidth = 0.25),
-    plot.title = element_text(face = "bold", size = 8.2, margin = margin(b = 3)),
+    plot.title = element_text(face = "bold", size = 7.6, margin = margin(b = 3)),
     plot.subtitle = element_text(size = 6.8, color = "grey30", margin = margin(b = 4)),
     axis.title = element_text(size = 7.3),
     axis.text = element_text(size = 6.8),
@@ -349,7 +349,7 @@ p1a <- ggplot(df_fig1_long, aes(x = nbi * 100, fill = censo, color = censo)) +
 p1b <- ggplot(df_m_tab, aes(x = macroregion, y = nbi_2024 * 100, fill = macroregion)) +
   geom_boxplot(width = 0.55, outlier.size = 0.8, outlier.alpha = 0.65, linewidth = 0.35, alpha = 0.85) +
   scale_fill_manual(values = c("Altiplano" = "#5D6D7E", "Valles" = "#D4AC0D", "Llanos" = "#2E86C1")) +
-  labs(title = "B. NBI 2024 por macroregión",
+  labs(title = "B. NBI 2024 por región",
        x = NULL, y = "NBI 2024 (%)") +
   tema_redes +
   theme(legend.position = "none")

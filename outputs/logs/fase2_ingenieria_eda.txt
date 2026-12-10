@@ -1,6 +1,6 @@
 ======================================================================
 FASE 2 (PASO 2.2) — INGENIERÍA DE CARACTERÍSTICAS, DOBLE ICL Y EDA
-Ejecución: 2026-12-09 13:24:28 | Semilla: 2026
+Ejecución: 2026-12-09 21:17:27 | Semilla: 2026
 ======================================================================
 
 1. Distribución territorial por macroregion:
@@ -87,5 +87,5 @@ Figuras EDA generadas (4.3 in = 11 cm, 300 dpi):
   - paper/figures/fig02_transformaciones_eda.png
   - paper/figures/fig03_correlacion_predictores.png
 ======================================================================
-FIN INGENIERÍA Y EDA FASE 2: 2026-12-09 13:24:30 
+FIN INGENIERÍA Y EDA FASE 2: 2026-12-09 21:17:33 
 ======================================================================

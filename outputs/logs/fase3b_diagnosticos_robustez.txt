@@ -1,0 +1,102 @@
+======================================================================
+FASE 3B — DIAGNÓSTICOS Y ROBUSTEZ ECONOMÉTRICA (MCO-B Y SEM-B)
+Ejecución: 2026-12-09 20:17:13 | Semilla: 2026
+======================================================================
+
+=== 1. VERIFICACIÓN DE REESTIMACIÓN BASE (n = 343, W Queen) ===
+MCO-B : R2 = 0.7011 | R2 aj. = 0.6884 | logLik = 266.3348 | AIC = -500.6695 | BIC = -439.2658
+SEM-B : lambda = 0.65991 (SE = 0.05024, Wald p = 0.0000e+00) | Nagelkerke R2 = 0.76631 | logLik = 308.5270 | AIC = -583.0540 | BIC = -517.8126
+
+=== 2. DIAGNÓSTICO Y CORRECCIÓN DE HETEROCEDASTICIDAD EN SEM-B ===
+Breusch-Pagan espacial sobre SEM-B (studentize = TRUE) : BP = 34.3419 | df = 14 | p-value = 0.00183781
+Breusch-Pagan espacial sobre SEM-B (studentize = FALSE): BP = 38.7301 | df = 14 | p-value = 0.000401434
+Paquete 'sphet' disponible: TRUE 
+Estimador GMM espacial empleado: sphet::spreg(model='error', het=TRUE) [Kelejian-Prucha GMM robusto a heterocedasticidad] 
+Parámetro espacial GMM: rho/lambda_het = 0.59839 | GMerrorsar lambda = 0.54160 (vs ML lambda = 0.65991)
+
+--- Comparación coeficiente a coeficiente: SEM-B (ML) vs. GMM Kelejian-Prucha Robusto (het=TRUE) ---
+             termino  est_ML  se_ML   p_ML sig_ML est_HET se_HET  p_HET sig_HET mismo_signo
+1        (Intercept) -0.4055 0.1648 0.0139      * -0.6610 0.2153 0.0021      **        TRUE
+2            icl_adj  0.2580 0.0518 0.0000    ***  0.2960 0.0727 0.0000     ***        TRUE
+3          log_viirs -0.0276 0.0236 0.2430     ns -0.0189 0.0233 0.4180      ns        TRUE
+4  delta_viirs_12_24  0.0057 0.0640 0.9294     ns  0.0308 0.0796 0.6988      ns        TRUE
+5            log_auo -0.0430 0.0108 0.0001    *** -0.0419 0.0136 0.0021      **        TRUE
+6          ndvi_2024 -0.1361 0.0622 0.0287      * -0.1885 0.0651 0.0038      **        TRUE
+7         mndwi_2024 -0.0061 0.1218 0.9600     ns -0.1782 0.1465 0.2239      ns        TRUE
+8      log_dens_vial  0.0272 0.0181 0.1337     ns  0.0082 0.0203 0.6866      ns        TRUE
+9             log_dt  0.0231 0.0077 0.0026     **  0.0215 0.0105 0.0420       *        TRUE
+10     log_edi_x_10k -0.0104 0.0042 0.0134      * -0.0087 0.0046 0.0584       .        TRUE
+11     log_edu_x_10k  0.0286 0.0118 0.0149      *  0.0331 0.0146 0.0238       *        TRUE
+12    log_serv_x_10k -0.0367 0.0119 0.0020     ** -0.0428 0.0150 0.0043      **        TRUE
+13            log_ds -0.1029 0.0389 0.0082     ** -0.0937 0.0450 0.0371       *        TRUE
+14                er  1.1787 0.1276 0.0000    ***  1.3534 0.1483 0.0000     ***        TRUE
+15      log_dens_pob  0.0089 0.0132 0.5018     ns  0.0233 0.0162 0.1508      ns        TRUE
+Concordancia de signos SEM-B (ML) vs GMM-Het (excluyendo intercepto): 100.00% (14/14 predictores)
+
+=== 3. NORMALIDAD DE INNOVACIONES Y FORMA FUNCIONAL ===
+Innovaciones residuales SEM-B (n = 343): media = 3.60e-05 | DE = 0.0936 | asimetría = 0.1238 | curtosis = 3.2554
+  - Shapiro-Wilk: W = 0.99468 | p-value = 0.281225
+  - Jarque-Bera : JB = 1.8087 | df = 2 | p-value = 0.404811
+
+Test RESET de Ramsey sobre MCO-B (power = 2:3, type = 'fitted'): RESET = 5.6909 | df1 = 2, df2 = 326 | p-value = 0.0037208
+
+--- Comparación frente a especificaciones Spatial Durbin (SDEM y SDM) ---
+                 especificacion k_params param_esp   logLik     AIC     BIC
+1   SEM-B (Error Espacial base)       17    0.6599 308.5270 -583.05 -517.81
+2 SDEM-B (Spatial Durbin Error)       31    0.5730 320.4139 -578.83 -459.86
+3    SDM-B (Spatial Durbin Lag)       31    0.5694 322.6972 -583.39 -464.42
+LR.Sarlm (SDEM-B vs SEM-B, rezagos WX): LR = 23.7737 | df = 14 | p-value = 0.0487886
+LR.Sarlm (SDM-B vs SEM-B, test de factores comunes): LR = 28.3404 | df = 14 | p-value = 0.0128178
+Criterio de parsimonia BIC: SEM-B (-517.81) vs SDEM-B (-459.86) vs SDM-B (-464.42) -> diferencia ΔBIC(SEM - SDEM) = -57.95
+
+=== 4. CONTROL DE RANGO DE PREDICCIONES Y SENSIBILIDAD ESTRUCTURAL ===
+--- 4.1 Control de acotamiento en [0, 1] (n = 343) ---
+Observado nbi_2024        : min = 0.0699 | max = 0.9463
+SEM-B predicho (full fit) : min = -0.0021 | max = 0.9797 | < 0: 1 casos | > 1: 0 casos | total fuera de [0,1]: 1 / 343
+SEM-B predicho (trend Xb) : min = -0.0284 | max = 0.9464 | < 0: 1 casos | > 1: 0 casos | total fuera de [0,1]: 1 / 343
+Municipios fuera de [0,1] en full fit:
+  cod_mun  nombre_mun nbi_obs pred_fit
+1  030905 Colcapirhua  0.0699  -0.0021
+Municipios fuera de [0,1] en trend Xb:
+  cod_mun  nombre_mun nbi_obs pred_trend
+1  030905 Colcapirhua  0.0699    -0.0284
+
+--- 4.2 Ajuste global de las especificaciones de sensibilidad ---
+SEM-B base (n=343)              : lambda = 0.6599 | Nagelkerke R2 = 0.7663 | AIC = -583.05 | BIC = -517.81
+SEM-B + FE macroregion (n=343)  : lambda = 0.6636 | Nagelkerke R2 = 0.7679 | AIC = -581.39 | BIC = -508.47
+SEM-B sin outliers BACON (n=303): lambda = 0.6406 | Nagelkerke R2 = 0.7273 | AIC = -509.01 | BIC = -445.87 (islas W_303 = 1)
+
+Efectos fijos regionales en SEM-B + macroregion (base = Altiplano):
+                  Estimate Std. Error z value Pr(>|z|)
+macroregionValles   0.0341     0.0272  1.2554   0.2093
+macroregionLlanos  -0.0037     0.0352 -0.1050   0.9164
+
+--- 4.3 Estabilidad de los 5 predictores clave (icl_adj, log_auo, ndvi_2024, log_serv_x_10k, er) ---
+         termino                 base_ML                 GMM_Het             FE_Macroreg               sin_BACON signo_estable
+1        icl_adj +0.2580 (***, p=0.0000) +0.2960 (***, p=0.0000) +0.2575 (***, p=0.0000) +0.2304 (***, p=0.0000)          TRUE
+2        log_auo -0.0430 (***, p=0.0001)  -0.0419 (**, p=0.0021) -0.0433 (***, p=0.0001) -0.0476 (***, p=0.0000)          TRUE
+3      ndvi_2024   -0.1361 (*, p=0.0287)  -0.1885 (**, p=0.0038)   -0.1337 (*, p=0.0418)   -0.1412 (*, p=0.0308)          TRUE
+4 log_serv_x_10k  -0.0367 (**, p=0.0020)  -0.0428 (**, p=0.0043)  -0.0377 (**, p=0.0015)  -0.0423 (**, p=0.0029)          TRUE
+5             er +1.1787 (***, p=0.0000) +1.3534 (***, p=0.0000) +1.1748 (***, p=0.0000) +1.1956 (***, p=0.0000)          TRUE
+
+--- 4.4 Tabla completa de sensibilidad (14 predictores + intercepto) ---
+             termino est_base sig_b est_het sig_h  est_fe sig_fe est_303 sig_303
+1        (Intercept)  -0.4055     * -0.6610    ** -0.3953      * -0.5318      **
+2            icl_adj   0.2580   ***  0.2960   ***  0.2575    ***  0.2304     ***
+3          log_viirs  -0.0276    ns -0.0189    ns -0.0271     ns -0.0907      ns
+4  delta_viirs_12_24   0.0057    ns  0.0308    ns  0.0017     ns -0.0055      ns
+5            log_auo  -0.0430   *** -0.0419    ** -0.0433    *** -0.0476     ***
+6          ndvi_2024  -0.1361     * -0.1885    ** -0.1337      * -0.1412       *
+7         mndwi_2024  -0.0061    ns -0.1782    ns  0.0129     ns -0.0705      ns
+8      log_dens_vial   0.0272    ns  0.0082    ns  0.0279     ns  0.0205      ns
+9             log_dt   0.0231    **  0.0215     *  0.0231     **  0.0170       *
+10     log_edi_x_10k  -0.0104     * -0.0087     . -0.0103      * -0.0080       .
+11     log_edu_x_10k   0.0286     *  0.0331     *  0.0272      *  0.0334       *
+12    log_serv_x_10k  -0.0367    ** -0.0428    ** -0.0377     ** -0.0423      **
+13            log_ds  -0.1029    ** -0.0937     * -0.0970      * -0.0810      ns
+14                er   1.1787   ***  1.3534   ***  1.1748    ***  1.1956     ***
+15      log_dens_pob   0.0089    ns  0.0233    ns  0.0078     ns  0.0184      ns
+
+======================================================================
+FIN DIAGNÓSTICOS Y ROBUSTEZ FASE 3B: 2026-12-09 20:17:19 
+======================================================================
