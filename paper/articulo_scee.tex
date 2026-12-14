@@ -166,6 +166,7 @@
 \usepackage{booktabs}
 \usepackage{float}
 \usepackage{graphicx}
+\graphicspath{{./}{figures/}}
 \usepackage{multicol}
 \usepackage{multirow}
 \usepackage{rotating}
@@ -299,125 +300,127 @@
 \setstretch{1.05}
 
 \chapter*{\textsc{Del Censo a los Satélites en Bolivia: Medición y Tipologías Territoriales de la Pobreza Estructural (NBI) mediante Datos Geoespaciales, PCA, Agrupamiento y Modelos Espaciales}}
-\thispagestyle{plain}
-\vspace{-0.35cm}
 \markboth{\small\textit{Del Censo a los Satélites en Bolivia}}{\small\textit{}}
+
 \begin{center}
 \footnotesize\textit{Recibido: 13-12-2026 / Aceptado: Pendiente de evaluación}
 \end{center}
-\vspace{-0.20cm}
+
+%================================================================
+%                        AUTHOR SECTION
+%================================================================
 \begin{autor}
 \renewcommand{\thefootnote}{\fnsymbol{footnote}}
 \renewcommand{\footnotesize}{\scriptsize}
 \setcounter{footnote}{0}
-Leandro David Cusicanqui Zárate\footnote{Estudiante de la Carrera de Economía, Universidad Católica Boliviana ``San Pablo'' (U.C.B.), \href{mailto:leandro.cusicanqui.z@ucb.edu.bo}{leandro.cusicanqui.z@ucb.edu.bo}. CRediT: Conceptualization, Data curation, Investigation, Software, Validation, Writing -- original draft, Writing -- review \& editing.}
+Estefanía Emily Benitez Salas\footnote{Estudiante de la Carrera de Economía, Universidad Católica Boliviana ``San Pablo'' (U.C.B.), \href{mailto:estefania.benitez@ucb.edu.bo}{estefania.benitez@ucb.edu.bo}.}%
+% CRediT: Conceptualization, Formal analysis, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.
+% Nota IA: Durante el desarrollo del estudio se emplearon herramientas de inteligencia artificial generativa (Gemini y Google Antigravity) como apoyo para depuración de código en R, estructuración metodológica y revisión editorial. Los autores diseñaron la estrategia analítica, verificaron íntegramente todas las salidas estadísticas y asumen plena responsabilidad por el contenido. El registro completo figura en el repositorio público del proyecto.
 \\
-Estefanía Emily Benitez Salas\footnote{Estudiante de la Carrera de Economía, Universidad Católica Boliviana ``San Pablo'' (U.C.B.), \href{mailto:estefania.benitez@ucb.edu.bo}{estefania.benitez@ucb.edu.bo}. CRediT: Conceptualization, Formal analysis, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.}\textsuperscript{,}\footnote{Nota de transparencia en uso de IA generativa: Durante el desarrollo del estudio se emplearon herramientas de inteligencia artificial generativa (Gemini y Google Antigravity) como apoyo para depuración de código en R, estructuración metodológica y revisión editorial. Los autores diseñaron la estrategia analítica, verificaron íntegramente todas las salidas estadísticas y asumen plena responsabilidad por el contenido. El registro completo figura en el repositorio público del proyecto.}
+Leandro David Cusicanqui Zárate\footnote{Estudiante de la Carrera de Economía, Universidad Católica Boliviana ``San Pablo'' (U.C.B.), \href{mailto:leandro.cusicanqui.z@ucb.edu.bo}{leandro.cusicanqui.z@ucb.edu.bo}.}%
+% CRediT: Conceptualization, Data curation, Investigation, Software, Validation, Writing -- original draft, Writing -- review \& editing.
 \end{autor}
-\vspace{-0.25cm}
+
+% ==================================================================
+%                               ABSTRACT
+% ==================================================================
 \begin{center}
 \textbf{\textit{Resumen}}
 \end{center}
-\vspace{-0.48cm}
-
-\HRule \\[0.06cm]
+\HRule
 
 \begin{abstractredes}
-La medición de la pobreza estructural por Necesidades Básicas Insatisfechas (NBI) depende de censos decenales que limitan el monitoreo territorial continuo para la inversión pública. Este estudio evalúa en qué medida la integración de imágenes satelitales, infraestructura colaborativa y econometría espacial permite modelar y tipificar la pobreza municipal en Bolivia. Bajo el flujo CRISP-DM, se construyó un corte transversal para las 343 unidades municipales del Censo de Población y Vivienda 2024, articulando tabulados oficiales con radiancia nocturna VIIRS (2012--2024) físicamente calibrada, cobertura construida Sentinel-2, índices MODIS y grafos viales y de equipamiento de OpenStreetMap. Para superar la indefinición logarítmica del Índice de Concentración Lumínica en territorios rurales sin señal, se formuló una versión estabilizada ($ICL_{\text{adj}}$, $r = 0.9999$) que evita el sesgo de selección ($p = 0.0037$) y preserva cobertura nacional plena. Mediante componentes principales y agrupamiento robusto de medoides (PAM, $K = 3$), sin variables de pobreza en el ajuste, emergen tres regímenes territoriales ($p = 3.29 \times 10^{-25}$): centros urbano-metropolitanos (NBI mediano 25.3\%), municipios rurales de tierras bajas en transición (47.7\%) y periferia rural andina y de valles (61.3\%). El modelo espacial de error (SEM-B) alcanza $R^2 = 0.790$ ($\hat{\lambda} = 0.660$), elimina la autocorrelación residual ($I = -0.006$) y mantiene estabilidad bajo GMM robusto y validación cruzada de diez pliegues.
-\end{abstractredes}
-
-\vspace{0.05cm}
+La medición de la pobreza mediante las Necesidades Básicas Insatisfechas (NBI) depende de censos que limitan el monitoreo territorial continuo, limitando a su vez la inversión pública. El siguiente estudio evalúa en qué medida la integración de imágenes satelitales, infraestructura colaborativa y econometría espacial permite modelar y tipificar la pobreza municipal en Bolivia. Mediante el flujo CRISP-DM se construyó un corte transversal para las 343 unidades municipales bolivianas del Censo de Población y Vivienda 2024, articulando tabulados oficiales con radiancia nocturna VIIRS (2012--2024) físicamente calibrada, Sentinel-2, índices MODIS y grafos de OpenStreetMap. Para superar la indefinición logarítmica del Índice de Concentración Lumínica en territorios rurales sin señal, se formuló una versión estabilizada ($ICL_{\text{adj}}$, $r = 0.9999$) que evita el sesgo de selección ($p = 0.0037$) y preserva cobertura nacional plena. Mediante componentes principales y agrupamiento robusto de medoides (PAM, $K = 3$), sin variables de pobreza en el ajuste, emergen tres regímenes territoriales ($p = 3.29 \times 10^{-25}$): centros urbano-metropolitanos (NBI mediano 25.3\%), municipios rurales de tierras bajas en transición (47.7\%) y periferia rural andina y de valles (61.3\%). El modelo espacial de error (SEM-B) alcanza $R^2 = 0.790$ ($\hat{\lambda} = 0.660$), elimina la autocorrelación residual ($I = -0.006$) y mantiene estabilidad bajo GMM robusto y validación cruzada de diez pliegues.
+\end{abstractredes}\\
 
 \small\textit{\textbf{Palabras clave:}} \textit{pobreza multidimensional, datos geoespaciales, minería de datos, componentes principales, modelos espaciales} \\
 \small\textbf{Códigos JEL:} I32, C21, C38, R11, O18 \\
-\HRule \\[0.08cm]
+\HRule \\[0.4cm]
 
 \begin{center}
 \textbf{\textit{Abstract}}
 \end{center}
-\vspace{-0.48cm}
-
-\HRule \\[0.06cm]
+\HRule
 
 \begin{abstractredes}
-Measuring structural poverty through Unsatisfied Basic Needs (UBN) relies on decennial censuses that constrain continuous territorial monitoring for public investment. This study assesses to what extent integrating satellite imagery, collaborative infrastructure networks, and spatial econometrics enables modeling and typifying municipal poverty in Bolivia. Under the CRISP-DM workflow, we assembled a cross-sectional dataset for all 343 municipal units from the 2024 Population and Housing Census, combining official tabulations with physically calibrated VIIRS nighttime radiance (2012--2024), Sentinel-2 built-up cover, MODIS indices, and OpenStreetMap road and facility graphs. To overcome the logarithmic indefiniteness of the Luminous Concentration Index in zero-signal rural territories, we formulated a stabilized specification ($ICL_{\text{adj}}$, $r = 0.9999$) that prevents selection bias ($p = 0.0037$) while preserving full national coverage. Through principal component analysis and robust partitioning around medoids (PAM, $K = 3$) without poverty variables in model fitting, three territorial regimes emerge ($p = 3.29 \times 10^{-25}$): urban-metropolitan hubs (median UBN 25.3\%), transitional lowland rural municipalities (47.7\%), and high-poverty Andean-valley rural peripheries (61.3\%). The spatial error model (SEM-B) reaches $R^2 = 0.790$ ($\hat{\lambda} = 0.660$), eliminates residual autocorrelation ($I = -0.006$), and remains stable under heteroskedasticity-robust GMM and ten-fold cross-validation.
+Measuring poverty via Unsatisfied Basic Needs (UBN) relies on census data, which constrains continuous territorial monitoring and, consequently, limits public investment. This study evaluates the extent to which integrating satellite imagery, collaborative infrastructure, and spatial econometrics can model and classify municipal poverty in Bolivia. Following the CRISP-DM framework, a cross-sectional dataset was constructed for 343 Bolivian municipalities---based on the 2024 Population and Housing Census---by combining official tabular data with physically calibrated VIIRS nighttime radiance (2012--2024), Sentinel-2 imagery, MODIS indices, and OpenStreetMap graph data. To address the logarithmic undefinedness of the Light Concentration Index (LCI) in rural areas with no detectable light, a stabilized version ($LCI_{\text{adj}}$, $r = 0.9999$) was developed; this version eliminates selection bias ($p = 0.0037$) while ensuring full national coverage. Using principal component analysis and Partitioning Around Medoids (PAM, $K = 3$)---without including poverty variables in the clustering process---three distinct territorial regimes emerge ($p = 3.29 \times 10^{-25}$): urban-metropolitan centers (median UBN: 25.3\%), rural lowland municipalities in transition (47.7\%), and the rural periphery of the Andean and valley regions (61.3\%). The Spatial Error Model (SEM-B) achieves an $R^2$ of 0.790 ($\hat{\lambda} = 0.660$), eliminates residual autocorrelation ($I = -0.006$), and demonstrates stability under robust GMM estimation and ten-fold cross-validation.
 \end{abstractredes}
-
-\vspace{0.05cm}
 
 \small\textit{\textbf{Keywords:}} \textit{multidimensional poverty, geospatial data, data mining, principal component analysis, spatial econometrics} \\
 \small\textbf{JEL Codes:} I32, C21, C38, R11, O18 \\
-\HRule \\[0.04cm]
+\HRule \\[0.4cm]
 \endgroup
 
 \renewcommand{\thefootnote}{\arabic{footnote}}
 \renewcommand{\footnotesize}{\scriptsize}
 \setcounter{footnote}{0}
-\lhead[\thepage]{\small{\textit{CUSICANQUI ZÁRATE, L. D. \& BENITEZ SALAS, E. E.}}}
+\lhead[\thepage]{\small{\textit{BENITEZ SALAS, E. E. \& CUSICANQUI ZÁRATE, L. D.}}}
 \newpage
 
 \section{Introducción}\label{introducciuxf3n}
 
-La focalización territorial de la inversión pública exige indicadores
-municipales actualizados de infraestructura y condiciones de vida. En
-América Latina, el método de Necesidades Básicas Insatisfechas (NBI)
-constituye el estándar institucional para medir privaciones
-estructurales en vivienda, agua, saneamiento, energía, educación y salud
-(\citeproc{ref-cepal2007}{Comisión Económica para América Latina y el
-Caribe, 2007}). No obstante, en Bolivia su medición universal depende de
-operativos censales separados por más de una década: entre 2012 y 2024
-transcurrieron doce años sin actualización municipal completa, periodo
-en que el NBI medio municipal cayó de 70.54\% a 51.16\%
-(\citeproc{ref-ine2026cpv}{Instituto Nacional de Estadística, 2026}).
-Esta latencia limita la planificación subnacional allí donde las
-encuestas de hogares carecen de representatividad.
+El indicador de Necesidades Básicas Insatisfechas (NBI) constituye el
+estándar institucional para medir privaciones estructurales en vivienda,
+servicios básicos, salud y educación (\citeproc{ref-cepal2007}{Comisión
+Económica para América Latina y el Caribe, 2007}). La medición de este
+indicador en Bolivia depende de censos separados por más de una década
+(2012 -- 2024), doce años en los que no existió actualización municipal
+completa; el NBI en ese periodo cayó de 70.54\% a 51.16\% según el
+Instituto Nacional de Estadística (INE). Dado que la inversión pública
+requiere indicadores actualizados de las condiciones de vida y la
+infraestructura, este letargo limita las planificaciones enfrentándonos
+a un problema de representatividad.
 
-En este contexto, el artículo responde a la pregunta: ¿en qué medida la
-combinación de sensores satelitales abiertos, grafos de infraestructura
-colaborativa y econometría espacial permite tipificar regímenes
-territoriales y estimar con precisión la pobreza estructural (NBI) en la
-totalidad de los municipios de Bolivia? Partiendo del enfoque propuesto
-por Peñafiel (\citeproc{ref-penafiel2026}{2026}) para Ecuador, se
-desarrolla una adaptación crítica para las 343 unidades territoriales
-municipales del Censo de Población y Vivienda 2024 (CPV-2024).
+El siguiente trabajo surge de la pregunta: ¿en qué medida la combinación
+de sensores satelitales, mapas de infraestructura abierta y econometría
+espacial permite clasificar los territorios y estimar con precisión la
+pobreza (NBI) en todos los municipios de Bolivia? Partiendo del enfoque
+propuesto por Peñafiel (\citeproc{ref-penafiel2026}{2026}) para Ecuador,
+se desarrolla una adaptación crítica para las 343 unidades territoriales
+municipales del Censo de Población y Vivienda 2024.
 
 La contribución frente a Peñafiel (\citeproc{ref-penafiel2026}{2026})
-abarca cuatro dimensiones: (i) cobertura nacional del 100\% (343/343
-unidades), superando la cobertura de 11.8\% en Ecuador (123 de 1,042
-parroquias); (ii) calibración física de las luces nocturnas VIIRS y
-formulación de un Índice de Concentración Lumínica estabilizado
-(\(ICL_{\text{adj}}\)) que elimina el sesgo de exclusión rural; (iii)
-sustitución de conteos viales colineales por ratios per cápita y
-densidades para obtener tipologías robustas de medoides (PAM) validadas
-externamente sobre los seis componentes del NBI; y (iv) modelado
-espacial de error (SEM) verificado bajo estimación GMM robusta a
-heterocedasticidad y validación cruzada estratificada. Las secciones
-siguientes presentan la revisión de literatura (Sección II), los datos y
-metodología CRISP-DM (Sección III), los resultados y pruebas de robustez
-(Sección IV), la discusión de política pública y limitaciones (Sección
-V) y las conclusiones (Sección VI).
+abarca: (i) cobertura nacional del 100\%, superando la cobertura de
+11.8\% en Ecuador (123 de 1,042 parroquias); (ii) calibración física de
+las luces nocturnas VIIRS y formulación de un Índice de Concentración
+Lumínica estabilizado (\(ICL_{\text{adj}}\)) que elimina el sesgo de
+exclusión rural; (iii) uso de ratios per cápita y densidades,
+sustituyendo conteos brutos redundantes para construir tipologías
+robustas de medoides (PAM) y validarlos frente a los componentes del
+NBI; y (iv) modelado espacial de error (SEM) verificado bajo estimación
+GMM robusta a heterocedasticidad y validación cruzada estratificada.
 
 \section{Revisión de literatura}\label{revisiuxf3n-de-literatura}
 
-A diferencia de las métricas monetarias sujetas a fluctuaciones
+A diferencia de las medidas basadas en ingresos sujetas a fluctuaciones
 coyunturales, el enfoque NBI de Comisión Económica para América Latina y
-el Caribe (\citeproc{ref-cepal2007}{2007}) cuantifica carencias físicas
-acumuladas cuya expresión territorial puede rastrearse desde el espacio.
-En un trabajo seminal, Elvidge et~al. (\citeproc{ref-elvidge2009}{2009})
-demostraron que la luminosidad nocturna satelital aproxima la
-electrificación y la actividad económica para construir mapas globales
-de pobreza, aunque con menor sensibilidad en zonas rurales oscuras. Para
-superar los pisos cero de radiancia nocturna, Jean et~al.
-(\citeproc{ref-jean2016}{2016}) introdujeron aprendizaje por
-transferencia combinando imágenes ópticas diurnas y luces nocturnas,
-mientras que Masaki et~al. (\citeproc{ref-masaki2020}{2020}) verificaron
-en aplicaciones de estimación en áreas pequeñas del Banco Mundial que
+el Caribe (\citeproc{ref-cepal2007}{2007}) cuantifica privaciones
+físicas acumuladas cuya expresión territorial puede rastrearse desde el
+espacio. Elvidge et~al. (\citeproc{ref-elvidge2009}{2009}) demostraron
+que la luminosidad nocturna satelital aproxima la electrificación y la
+actividad económica para construir mapas globales de pobreza, aunque con
+menor sensibilidad en zonas rurales oscuras advertida en literatura
+posterior por Chen \& Nordhaus (\citeproc{ref-chen2011}{2011}) y Gibson
+et~al. (\citeproc{ref-gibson2021}{2021}). Para superar los pisos cero en
+zonas rurales oscuras, Jean et~al. (\citeproc{ref-jean2016}{2016})
+introdujeron modelos que combinan imágenes ópticas diurnas con luces
+nocturnas; mientras que Masaki et~al. (\citeproc{ref-masaki2020}{2020})
+en la misma línea de estimación de áreas pequeñas verificaron que
 integrar cobertura del suelo, índices espectrales y redes viales eleva
-sustancialmente el poder predictivo sobre pobreza no monetaria. En
-América Latina y el Caribe, Andreano et~al.
-(\citeproc{ref-andreano2021}{2021}) confirmaron que el vínculo entre
-luminosidad nocturna y pobreza presenta heterogeneidad espacial marcada,
-exigiendo especificaciones que incorporen la dependencia geográfica.
+sustancialmente el poder predictivo sobre pobreza no monetaria.
+
+Desde la geografía cuantitativa, Boeing
+(\citeproc{ref-boeing2017}{2017}) sostiene que la extracción de grafos
+de plataformas como OpenStreetMap permite evaluar desde la densidad de
+equipamiento hasta la fragmentación topológica de las redes. No
+obstante, advierte que los conteos absolutos escalan de forma directa
+con el tamaño poblacional, por lo que su transformación a datos per
+cápita o densidades espaciales es indispensable para evitar colinealidad
+severa o distorsiones de escala. En América Latina y el Caribe, Andreano
+et~al. (\citeproc{ref-andreano2021}{2021}) confirmaron que el vínculo
+entre luminosidad nocturna y pobreza presenta heterogeneidad espacial
+marcada, exigiendo especificaciones que incorporen la dependencia
+geográfica.
 
 Sobre esta base, Peñafiel (\citeproc{ref-penafiel2026}{2026}) integró
 luces VIIRS, área urbana, NDVI/MNDWI y grafos de OpenStreetMap mediante
@@ -425,11 +428,11 @@ un Índice de Concentración Lumínica (ICL) y un modelo espacial de error
 (SEM) en Ecuador. Pese a su interpretabilidad económica, dicho diseño
 exhibe dos debilidades al trasladarse a geografías andino-amazónicas: la
 ecuación logarítmica cruda del ICL produce indeterminaciones ante ceros
-rurales ---excluyendo precisamente a las jurisdicciones más pobres--- y
-la incorporación simultánea de tramos viales, componentes conexos y
-densidad de grafo induce multicolinealidad severa. El presente estudio
-resuelve ambas limitaciones en Bolivia dentro de un flujo reproducible
-de minería de datos.
+rurales, excluyendo a las jurisdicciones más pobres; y la inclusión
+simultánea de conteos viales brutos, componentes conexos y densidades
+induce multicolinealidad severa. El presente estudio resuelve ambas
+limitaciones en Bolivia dentro de un flujo reproducible de minería de
+datos.
 
 \section{Datos y Metodología}\label{datos-y-metodologuxeda}
 
@@ -438,48 +441,50 @@ territoriales}\label{datos-y-fuentes-territoriales}
 
 El universo comprende las 343 unidades municipales del CPV-2024
 delimitadas por Lab TecnoSocial
-(\citeproc{ref-labtecnosocial2026}{2026}). El NBI de 2012 y 2024, sus
-seis componentes de carencia 2024 y la tasa de ocupación (\texttt{er})
-provienen de los tabulados oficiales del Instituto Nacional de
-Estadística (\citeproc{ref-ine2026cpv}{2026}), logrando un
-emparejamiento 1:1 exacto (343/343) tras normalización ASCII y
-corrección documentada de dos erratas de codificación de guiones en
-\texttt{TIOC-Raqaypampa} y \texttt{TIOC-Jatun\ Ayllu\ Yura}. Las capas
-satelitales abiertas integran: radiancia anual VIIRS VNL V2.1 (500 m,
-2012 y 2024) de Hengl (\citeproc{ref-hengl2025viirs}{2025}); área
-construida Sentinel-2 a 10 m (clase 7, 2023) de Karra et~al.
-(\citeproc{ref-karra2021lulc}{2021}); índices secos MODIS 2024 de
-vegetación (NDVI, 250 m) y agua/humedad (MNDWI, 500 m); y población
-grillada de WorldPop (\citeproc{ref-worldpop2020}{2020}) como control
-externo. Desde el extracto histórico de OpenStreetMap
-(\citeproc{ref-osm2025geofabrik}{OpenStreetMap Contributors \&
-Geofabrik, 2025}) se procesaron en \texttt{EPSG:32720} 554,159 vías,
-470,006 edificaciones y 59,235 puntos de servicio para obtener longitud
-vial, densidad de grafo (\texttt{dt}), edificaciones (\texttt{edi}),
+(\citeproc{ref-labtecnosocial2026}{2026}). Los seis componentes de
+carencia del NBI de 2012 y 2024 y la tasa de ocupación (\texttt{er})
+provienen de los tabulados oficiales del INE, logrando un emparejamiento
+1:1 exacto de 343 municipios tras normalización ASCII y corrección de
+formato en \texttt{TIOC-Raqaypampa} y \texttt{TIOC-Jatun\ Ayllu\ Yura}.
+Las capas satelitales abiertas integran cuatro fuentes principales:
+radiancia nocturna anual VIIRS VNL V2.1 a 500 m de resolución para 2012
+y 2024 (\citeproc{ref-hengl2025viirs}{Hengl, 2025}); área construida de
+Sentinel-2, correspondiente a la clase 7, a 10 m correspondiente a 2023
+(\citeproc{ref-karra2021lulc}{Karra et~al., 2021}); índices secos MODIS
+2024 de vegetación NDVI a 250 m y agua/humedad MNDWI a 500 m; y
+población grillada de WorldPop (\citeproc{ref-worldpop2020}{2020}) como
+control externo. Por otro lado, a partir del extracto histórico de
+OpenStreetMap (\citeproc{ref-osm2025geofabrik}{OpenStreetMap
+Contributors \& Geofabrik, 2025}) se procesaron en la proyección de
+\texttt{EPSG:32720} un total de 554,159 vías, 470,006 edificaciones y
+59,235 puntos de servicio. Con estos datos se obtuvo la longitud vial,
+la densidad de grafo (\texttt{dt}), edificaciones (\texttt{edi}),
 unidades educativas (\texttt{edu}) y red de servicios (\texttt{serv},
 \texttt{cs}, \texttt{ds}).
 
 La auditoría de calidad en cinco dimensiones
 (\citeproc{ref-chirino2026}{Chirino Gutiérrez, 2026}) estableció tres
-correcciones clave. Primero, los GeoTIFF de Hengl
+correcciones clave. Primero, los archivos GeoTIFF de Hengl
 (\citeproc{ref-hengl2025viirs}{2025}) almacenan décimas de radiancia
-(\(0.1\text{ nW/cm}^2\text{/sr}\)) en saltos discretos de 10 con 98.29\%
-de celdas nulas en Bolivia, lo que provocaba que la interpolación
-continua de cuantiles inflara la mediana municipal a \(5.07\); se aplicó
-el factor físico \(0.1\) y mediana discreta ponderada por cobertura.
-Segundo, se verificó 0\% de faltantes e identidades censales exactas
-(\(\max |\text{NBS}+\text{Umbral}+\text{NBI}-1|=0\)), pero se
-identificaron cuatro municipios poblados donde WorldPop
-(\citeproc{ref-worldpop2020}{2020}) asigna población cero (Uru Chipaya,
-Todos Santos, San Pedro y Santos Mercado), adoptándose la población
-CPV-2024 (\texttt{pop}, \(r = 0.9984\) con WorldPop). Tercero, los 45
-municipios con al menos un cero estructural en VIIRS u OSM presentan un
-NBI mediano superior al resto (62.15\% vs.~50.36\%; Wilcoxon
+equivalentes a \(0.1\text{ nW/cm}^2\text{/sr}\), en saltos discretos de
+10 con 98.29\% de celdas nulas en Bolivia; en consecuencia, provocaba
+que la interpolación continua de cuantiles inflara la mediana municipal
+a \(5.07\); se aplicó el factor físico de \(0.1\) y mediana discreta
+ponderada por cobertura. Segundo, aunque se verificó 0\% de faltantes e
+identidades censales exactas mediante un error máximo de 0
+(\(\max |\text{NBS}+\text{Umbral}+\text{NBI}-1|=0\)), se identificaron
+cuatro municipios poblados a los que WorldPop
+(\citeproc{ref-worldpop2020}{2020}) asigna población cero: Uru Chipaya,
+Todos Santos, San Pedro y Santos Mercado. Por ello se adoptó la
+población CPV-2024 \texttt{pop}, que mantiene una correlación
+\(r = 0.9984\) con WorldPop. Tercero, los 45 municipios con al menos un
+cero estructural en VIIRS u OSM presentan un NBI mediano superior al
+resto, alcanzando un 62.15\% frente a un 50.36\% (prueba de Wilcoxon,
 \(p = 0.0086\)). Los detectores multivariantes MCD (\(\alpha=0.75\)) y
 BACON (\(\alpha=0.05\)) coincidieron en 40 valores extremos
-correspondientes a núcleos metropolitanos reales (encabezados por El
-Alto, Colcapirhua, Cochabamba, Oruro y Santa Cruz), retenidos
-íntegramente en la muestra (\(n = 343\)).
+correspondientes a núcleos metropolitanos reales, encabezados por El
+Alto, Colcapirhua, Cochabamba, Oruro y Santa Cruz; retenidos
+íntegramente en la muestra de \(n = 343\) municipios.
 
 \subsection{Flujo CRISP-DM y estrategia
 metodológica}\label{flujo-crisp-dm-y-estrategia-metodoluxf3gica}
@@ -488,22 +493,25 @@ Siguiendo el protocolo CRISP-DM (\citeproc{ref-chapman2000}{Chapman
 et~al., 2000}; \citeproc{ref-chirino2026}{Chirino Gutiérrez, 2026}), se
 evaluó primero el ICL original de Peñafiel
 (\citeproc{ref-penafiel2026}{2026}) con radiancia reescalada a metros
-cuadrados (\(\text{viirs}_{m^2,i} = 10{,}000 \cdot \text{viirs}_i\)):
+cuadrados definida como
+\(\text{viirs}_{m^2,i} = 10{,}000 \cdot \text{viirs}_i\):
 \[ICL_{\text{Peñafiel},i} = \frac{\ln(\text{viirs}_{m^2,i} / \text{pop}_i)}{\ln(\text{edi}_i / \text{m2\_auo}_i)}, \qquad ICL_{\text{adj},i} = \frac{\ln\big((\text{viirs}_{m^2,i} + \varepsilon_1) / \text{pop}_i\big)}{\ln\big((\text{edi}_i + \varepsilon_2) / \text{m2\_auo}_i\big)}\]
-En Bolivia, \(ICL_{\text{Peñafiel}}\) colapsa a \texttt{NA} en 10
-municipios rurales con \(\text{viirs}_i=0\) o \(\text{edi}_i=0\), cuyo
-NBI mediano es 70.76\% frente a 51.00\% en los 333 restantes (Wilcoxon
-\(p = 0.0037\)). Con constantes iguales a la mitad del mínimo positivo
-(\(\varepsilon_1 = 0.0228\text{ nW/m}^2\text{/sr}\) y
-\(\varepsilon_2 = 0.50\) edificaciones), \(ICL_{\text{adj}}\) alcanza
-cobertura plena (343/343) manteniendo correlación \(r = 0.9999\) con la
-fórmula original. Estandarizando 14 predictores transformados con
-\(\ln(x)\) o \(\ln(1+x)\) y expresados en densidades o tasas por 10 mil
-habitantes ---sin incluir variable alguna de pobreza---, se ejecutaron:
-(i) PCA sobre la matriz de correlaciones \(R\) tras pruebas KMO y
-Bartlett; y (ii) agrupamiento comparativo (K-means, PAM y Ward.D2 para
-\(K \in \{2,\dots,6\}\)), priorizando PAM por su robustez ante los 40
-outliers metropolitanos.
+En Bolivia, la fórmula \(ICL_{\text{Peñafiel}}\) colapsa a \texttt{NA}
+en 10 municipios rurales con \(\text{viirs}_i=0\) o \(\text{edi}_i=0\),
+cuyo NBI mediano es 70.76\% frente a 51.00\% en los 333 restantes
+(Wilcoxon \(p = 0.0037\)). Al introducir constantes equivalentes a la
+mitad del mínimo positivo,
+\(\varepsilon_1 = 0.0228\text{ nW/m}^2\text{/sr}\) y
+\(\varepsilon_2 = 0.50\) edificaciones, el indicador ajustado
+\(ICL_{\text{adj}}\) alcanza 343 municipios manteniendo una correlación
+de \(r = 0.9999\) con la fórmula original. Posteriormente se
+estandarizaron 14 predictores transformados con \(\ln(x)\) o
+\(\ln(1+x)\) y expresados en densidades o tasas por 10 mil habitantes,
+sin incluir variable alguna de pobreza. Con esta matriz se ejecutaron
+dos análisis: (i) PCA sobre la matriz de correlaciones \(R\) tras
+pruebas KMO y Bartlett; y (ii) un agrupamiento comparativo (K-means, PAM
+y Ward.D2 para \(K \in \{2,\dots,6\}\)), priorizando PAM por su robustez
+ante los 40 outliers metropolitanos.
 
 En la etapa econométrica (\citeproc{ref-anselin1988}{Anselin, 1988}), se
 estimaron el Modelo A (réplica de Peñafiel
@@ -526,13 +534,16 @@ regionales y exclusión de outliers BACON.
 territoriales}\label{reducciuxf3n-de-dimensiuxf3n-y-tipologuxedas-territoriales}
 
 Entre 2012 y 2024 el NBI mediano municipal disminuyó de 73.71\% a
-51.53\% (\(\Delta\) medio de \(-19.39\) pp), persistiendo un marcado
-gradiente entre el Altiplano (\(n=164\)) y Valles (\(n=88\)) frente a
-Llanos (\(n=91\); Figura~\ref{fig-nbi-bolivia}). La Tabla
-\ref{tbl-descriptivos} documenta las variables centrales y la corrección
-de asimetría (\(g_1\)) tras la transformación logarítmica (por ejemplo,
-de \(11.68\) a \(0.01\) en edificaciones y de \(6.45\) a \(0.57\) en
-proporción urbana \(\text{AUO}\)).
+51.53\%, lo que representa una reducción promedio de \(-19.39\) puntos
+porcentuales. A pesar de ello, persiste un marcado gradiente territorial
+que diferencia al Altiplano (\(n=164\)) y Valles (\(n=88\)) frente a
+Llanos (\(n=91\); Figura~\ref{fig-nbi-bolivia}).
+
+La Tabla \ref{tbl-descriptivos} documenta las variables centrales y la
+corrección de asimetría (\(g_1\)) tras la transformación logarítmica.
+Destaca, por ejemplo, la caída de este coeficiente de \(11.68\) a
+\(0.01\) en edificaciones y de \(6.45\) a \(0.57\) en proporción urbana
+\(\text{AUO}\).
 
 \begin{figure}[!htb]
 
@@ -584,15 +595,16 @@ Tasa de ocupación ($\text{er}$) & 0.7590 & 0.0622 & 0.6163 & 0.7630 & 0.9041 & 
 Las correlaciones entre predictores (Figura~\ref{fig-corr-pred})
 confirman colinealidad casi exacta (\(|r| \ge 0.97\)) entre los conteos
 viales brutos del modelo base, validando la selección de los 14
-indicadores intensivos (\(\text{KMO} = 0.6713\); Bartlett
-\(\chi^2 = 3{,}563.21\), \(p < 10^{-16}\)). En el PCA
-(Figura~\ref{fig-pca}), cuatro componentes cumplen \(\lambda > 1\)
-explicando 72.73\% de la varianza (79.59\% con \texttt{PC5}):
-\texttt{PC1} (35.96\%) representa consolidación urbana, luminosidad y
-densidad vial frente a \(ICL_{\text{adj}}\); \texttt{PC2} (15.06\%)
-opone verdor amazónico-llanero (NDVI) a ocupación rural andina;
-\texttt{PC3} (12.67\%) mide equipamiento per cápita; y \texttt{PC4}
-(9.03\%) captura humedad MNDWI y diversidad de servicios.
+indicadores intensivos (\(\text{KMO} = 0.6713\); prueba de Bartlett
+\(\chi^2 = 3{,}563.21\), \(p < 10^{-16}\)). En el Análisis de
+Componentes Principales (PCA; Figura~\ref{fig-pca}), cuatro componentes
+superan el umbral \(\lambda > 1\) explicando 72.73\% de la varianza
+(79.59\% al sumar \texttt{PC5}): \texttt{PC1} (35.96\%) representa
+consolidación urbana, luminosidad y densidad vial frente a
+\(ICL_{\text{adj}}\); \texttt{PC2} (15.06\%) opone verdor
+amazónico-llanero (NDVI) a ocupación rural andina; \texttt{PC3}
+(12.67\%) mide equipamiento per cápita; y \texttt{PC4} (9.03\%) captura
+humedad MNDWI y diversidad de servicios.
 
 \begin{figure}[!htb]
 
@@ -620,23 +632,26 @@ por macroregión}
 
 \end{figure}%
 
-Dada la alta tendencia al agrupamiento (Hopkins \(H = 1.0000\)), PAM con
-\(K = 3\) ofrece particiones balanceadas (\(R^2 = 0.3244\); silueta
-media \(0.1788\) vs.~\(0.1948\) en K-means y \(0.1586\) en Ward.D2; ARI
-PAM--K-means \(= 0.5655\)) inmunes al apalancamiento de outliers. El
-perfilamiento externo sobre variables censales no usadas en el ajuste
-(Tabla \ref{tbl-clusters} y Figura~\ref{fig-mapa-pam}) separa con
-nitidez tres regímenes de pobreza (Kruskal-Wallis \(\chi^2 = 112.75\),
-\(p = 3.29 \times 10^{-25}\)): C1 (Urbano-Metropolitano, \(n=63\),
-medoide Sipesipe, 64.5\% de la población, NBI medio 28.7\% y mediano
-25.3\%), con carencia concentrada en hacinamiento (63.6\%); C2 (Tierras
-Bajas en Transición, \(n=121\), medoide El Puente, NBI medio 49.6\% y
-mediano 47.7\%), con la mayor caída intercensal (\(-22.1\) pp) pero
-déficit agudo en espacio habitacional (74.6\%) y agua/saneamiento
-(46.6\%); y C3 (Rural Andino-Valles, \(n=159\), medoide Cairoma, NBI
-medio y mediano 61.3\%), afectado por rezagos severos en agua y
-saneamiento (61.5\%), energía (54.5\%), materiales de vivienda (50.8\%),
-educación (49.7\%) y salud (18.2\%).
+Dada la alta tendencia al agrupamiento, Hopkins \(H = 1.0000\); el
+método PAM con \(K = 3\) ofrece particiones balanceadas
+(\(R^2 = 0.3244\)); la silueta media \(0.1788\) resulta comparable a la
+\(0.1948\) en K-means y superior a \(0.1586\) en Ward.D2; con un índice
+de Rand ajustado \(\text{ARI} = 0.5655\) inmunes al apalancamiento de
+outliers. El perfilamiento externo sobre variables censales no usadas en
+el ajuste (Tabla \ref{tbl-clusters} y Figura~\ref{fig-mapa-pam}) separa
+con nitidez tres regímenes de pobreza (Kruskal-Wallis
+\(\chi^2 = 112.75\), \(p = 3.29 \times 10^{-25}\)). El grupo \textbf{C1}
+(Urbano-Metropolitano, \(n=63\), medoide Sipesipe) agrupa el 64.5\% de
+la población y exhibe un NBI medio de 28.7\% (mediano de 25.3\%), con
+carencia concentrada en hacinamiento (63.6\%). \textbf{C2} (Tierras
+Bajas en Transición, \(n=121\), medoide El Puente) registra un NBI medio
+de 49.6\% (mediano 47.7\%), con la mayor caída intercensal (\(-22.1\)
+pp) pero persiste con déficits severos en espacio habitacional (74.6\%)
+y agua/saneamiento (46.6\%). Finalmente, \textbf{C3} (Rural
+Andino-Valles, \(n=159\), medoide Cairoma) alcanza un NBI medio y
+mediano 61.3\%, afectado por rezagos severos en agua y saneamiento
+(61.5\%), energía (54.5\%), materiales de vivienda (50.8\%), educación
+(49.7\%) y salud (18.2\%).
 
 \begin{table}
 
@@ -679,19 +694,20 @@ territoriales PAM en Bolivia (\(n = 343\))}
 \subsection{Econometría espacial, validación cruzada y pruebas de
 robustez}\label{econometruxeda-espacial-validaciuxf3n-cruzada-y-pruebas-de-robustez}
 
-En MCO (Tabla \ref{tbl-modelos}), el Modelo B supera al Modelo A en
-ajuste (\(R^2 = 0.7011\) vs.~\(0.6860\)) y estabilidad numérica
-(\(\text{VIF}\) medio \(4.70\) vs.~\(272.29\);
-\(\text{VIF}_{\max} = 12.32\) vs.~\(2{,}017.60\)). Empero, la fuerte
-dependencia espacial del NBI (\(I = 0.4922\),
-\(p = 3.8 \times 10^{-48}\)) persiste en los residuos MCO-B
-(\(I = 0.3052\), \(p = 6.7 \times 10^{-20}\)). Los multiplicadores de
-Lagrange robustos favorecen de forma concluyente el error espacial sobre
-el rezago espacial en \emph{Queen}
+En la estimación por MCO representada en la Tabla \ref{tbl-modelos}, el
+Modelo B supera al Modelo A tanto en bondad de ajuste (\(R^2 = 0.7011\)
+frente a \(0.6860\)) como en estabilidad numérica (\(\text{VIF}\) medio
+de \(4.70\) vs.~\(272.29\); \(\text{VIF}_{\max} = 12.32\)
+vs.~\(2{,}017.60\)). Sin embargo, la marcada dependencia espacial
+observada en el NBI (\(I = 0.4922\), \(p = 3.8 \times 10^{-48}\))
+persiste en los residuos de MCO-B (\(I = 0.3052\),
+\(p = 6.7 \times 10^{-20}\)) invalidando el supuesto de independencia.
+Los multiplicadores de Lagrange robustos favorecen el error espacial
+sobre el rezago espacial bajo contigüidad \emph{Queen}
 (\(\text{adjRS}_{\text{err}} = 34.52\), \(p = 4.2 \times 10^{-9}\)
-vs.~\(\text{adjRS}_{\text{lag}} = 1.43\), \(p = 0.2315\)) y en
-\emph{k-NN} \(k=5\) (\(38.55\), \(p = 5.3 \times 10^{-10}\)
-vs.~\(0.18\), \(p = 0.6759\)).
+vs.~\(\text{adjRS}_{\text{lag}} = 1.43\), \(p = 0.2315\)) como bajo una
+matriz de vecinos más cercanos \emph{k-NN} con \(k=5\) (\(38.55\),
+\(p = 5.3 \times 10^{-10}\) vs.~\(0.18\), \(p = 0.6759\)).
 
 \begin{table}
 
@@ -722,29 +738,37 @@ Modelo B & SAR (Queen) & 343 & 0.7382 & $-544.11$ & $-478.87$ & 0.3500 & $0.1439
 
 \end{table}%
 
-El modelo \texttt{SEM-B} alcanza el óptimo global
-(\(\text{AIC} = -583.05\); \(R^2 = 0.7904\); Nagelkerke \(= 0.7663\);
-\(\text{RMSE} = 0.0935\); \(\hat{\lambda} = 0.6599\),
-\(p < 2.2 \times 10^{-16}\)) y anula la autocorrelación residual
-(\(I = -0.0055\), \(p = 0.5300\); Figura~\ref{fig-sem-residuos}),
-mientras que \texttt{SAR-B} deja dependencia remanente (\(I = 0.1439\),
-\(p < 0.001\)). Con matriz \emph{k-NN} (\(k=5\)), \texttt{SEM-B}
-mantiene \(\hat{\lambda} = 0.5587\), residuos sin estructura espacial
+En consecuencia, el modelo de error espacial \texttt{SEM-B} alcanza el
+óptimo global de ajuste (\(\text{AIC} = -583.05\); \(R^2 = 0.7904\);
+Nagelkerke \(= 0.7663\); \(\text{RMSE} = 0.0935\);
+\(\hat{\lambda} = 0.6599\), \(p < 2.2 \times 10^{-16}\)) y anula por
+completo la autocorrelación residual (\(I = -0.0055\), \(p = 0.5300\);
+Figura~\ref{fig-sem-residuos}), mientras que la alternativa
+autorregresiva \texttt{SAR-B} retiene dependencia remanente
+(\(I = 0.1439\), \(p < 0.001\)). Esta especificación demuestra alta
+sensibilidad robusta al reestimarse con la matriz \emph{k-NN} (\(k=5\)):
+\texttt{SEM-B} mantiene un parámetro espacial significativo
+\(\hat{\lambda} = 0.5587\), residuos sin estructura espacial
 (\(I = -0.0017\), \(p = 0.4850\)) y 93.33\% de concordancia de signos.
-Los determinantes significativos en \texttt{SEM-B} muestran que la
-pobreza NBI disminuye con el área urbana \(\ln(\text{AUO})\)
-(\(-0.0430\), \(p < 0.001\)), NDVI (\(-0.1361\), \(p = 0.0287\)),
-edificaciones por 10 mil hab. (\(-0.0104\), \(p = 0.0134\)), servicios
-por 10 mil hab. (\(-0.0367\), \(p = 0.0020\)) y densidad de red de
-servicios (\(-0.1029\), \(p = 0.0082\)), e incrementa con
-\(ICL_{\text{adj}}\) (\(+0.2580\), \(p < 0.001\)), densidad vial de
-grafo \(\ln(\text{dt})\) (\(+0.0231\), \(p = 0.0026\)) y ocupación
-\(\text{er}\) (\(+1.1787\), \(p < 0.001\)). En 10-fold CV estratificada,
-\texttt{MCO-B} alcanza \(\text{RMSE}_{\text{CV}} = 0.1193\)
-(\(\text{MAE} = 0.0941\); \(\text{RMSE}_{\text{CV}} = 0.1181\) evaluado
-en las 333 unidades de A, mejorando el \(0.1200\) de \texttt{MCO-A}), y
-\texttt{SEM-B} obtiene \(\text{RMSE}_{\text{CV}} = 0.1208\)
-(\(\text{MAE} = 0.0950\), \(R^2_{\text{CV}} = 0.6483\)).
+
+Respecto a los determinantes significativos en \texttt{SEM-B}, muestran
+que la incidencia de pobreza por NBI disminuye ante aumentos en el área
+urbana \(\ln(\text{AUO})\) (\(-0.0430\), \(p < 0.001\)), el vigor
+vegetal NDVI (\(-0.1361\), \(p = 0.0287\)), edificaciones por 10 mil
+hab. (\(-0.0104\), \(p = 0.0134\)), servicios por 10 mil hab.
+(\(-0.0367\), \(p = 0.0020\)) y densidad de red de servicios
+(\(-0.1029\), \(p = 0.0082\)). Por el contrario, incrementa con el
+índice lumínico ajustado \(ICL_{\text{adj}}\) (\(+0.2580\),
+\(p < 0.001\)), la densidad vial del grafo \(\ln(\text{dt})\)
+(\(+0.0231\), \(p = 0.0026\)) y la tasa de ocupación \(\text{er}\)
+(\(+1.1787\), \(p < 0.001\)). Finalmente, en 10-fold CV estratificada,
+\texttt{MCO-B} registra un \(\text{RMSE}_{\text{CV}} = 0.1193\)
+(\(\text{MAE} = 0.0941\); alcanzando
+\(\text{RMSE}_{\text{CV}} = 0.1181\) evaluado sobre las 333 unidades del
+dominio común de A, mejorando el \(0.1200\) de \texttt{MCO-A}), y
+\texttt{SEM-B} obtiene un desempeño predictivo consistente de
+\(\text{RMSE}_{\text{CV}} = 0.1208\) (\(\text{MAE} = 0.0950\),
+\(R^2_{\text{CV}} = 0.6483\)).
 
 \begin{figure}[!htb]
 
@@ -762,43 +786,49 @@ de residuos espaciales del modelo ganador SEM-B}
 \subsubsection{Pruebas de robustez}\label{pruebas-de-robustez}
 
 Cinco diagnósticos complementarios respaldan la validez de
-\texttt{SEM-B}: (i) las innovaciones espaciales satisfacen normalidad
-(Shapiro-Wilk \(W = 0.9947\), \(p = 0.2812\); Jarque-Bera \(= 1.8087\),
-\(p = 0.4048\)); (ii) frente a heterocedasticidad espacial
+\texttt{SEM-B}. En primer lugar, las innovaciones espaciales satisfacen
+normalidad tanto bajo la prueba de Shapiro-Wilk (\(W = 0.9947\),
+\(p = 0.2812\)) como en el contraste de Jarque-Bera (\(1.8087\),
+\(p = 0.4048\)). En segundo lugar, frente a heterocedasticidad espacial
 (Breusch-Pagan \(= 34.34\), \(p = 0.0018\)), la estimación GMM de
 Kelejian-Prucha robusta a heterocedasticidad
 (\(\hat{\lambda}_{\text{GMM}} = 0.5984\)) preserva el 100\% de los
-signos en los 14 predictores y la significancia de \(ICL_{\text{adj}}\)
-(\(+0.2960\), \(p < 0.001\)), \(\ln(\text{AUO})\) (\(-0.0419\),
-\(p = 0.0021\)), NDVI (\(-0.1885\), \(p = 0.0038\)), servicios per
-cápita (\(-0.0428\), \(p = 0.0043\)) y \(\text{er}\) (\(+1.3534\),
-\(p < 0.001\)); (iii) ante especificaciones Durbin \texttt{SDEM-B} y
-\texttt{SDM-B}, el BIC favorece ampliamente la parsimonia de
-\texttt{SEM-B} (\(-517.81\) vs.~\(-459.86\) y \(-464.42\);
-\(\Delta\text{BIC} = -57.95\)); (iv) 342 de 343 predicciones se ubican
-dentro de \([0,1]\), con un único borde inferior leve en Colcapirhua
-(\(-0.0021\), menor NBI nacional con \(0.0699\)); y (v) al añadir
-efectos fijos de macroregión (no significativos, \(p > 0.20\)) o excluir
-los 40 outliers BACON (\(n = 303\), \(\hat{\lambda} = 0.6406\)), los
-cinco predictores clave conservan signo y significancia (\(p < 0.05\)).
+signos en los 14 predictores y mantiene la significancia estadística de
+\(ICL_{\text{adj}}\) (\(+0.2960\), \(p < 0.001\)), \(\ln(\text{AUO})\)
+(\(-0.0419\), \(p = 0.0021\)), NDVI (\(-0.1885\), \(p = 0.0038\)),
+servicios per cápita (\(-0.0428\), \(p = 0.0043\)) y \(\text{er}\)
+(\(+1.3534\), \(p < 0.001\)). En tercer lugar, ante especificaciones
+Durbin \texttt{SDEM-B} y \texttt{SDM-B}, el BIC favorece ampliamente la
+parsimonia de \texttt{SEM-B} (\(-517.81\) vs.~\(-459.86\) y \(-464.42\)
+respectivamente; \(\Delta\text{BIC} = -57.95\)). En cuarto lugar, 342 de
+343 predicciones se ubican dentro de \([0,1]\), con un único borde
+inferior leve en Colcapirhua (\(-0.0021\), municipio con el menor NBI
+nacional, \(0.0699\)). Finalmente, al añadir efectos fijos por
+macroregión (estadísticamente no significativos, \(p > 0.20\)) o excluir
+los 40 outliers identificados por BACON (\(n = 303\),
+\(\hat{\lambda} = 0.6406\)), los cinco predictores clave conservan signo
+y significancia (\(p < 0.05\)).
 
 \section{Discusión y Limitaciones}\label{discusiuxf3n-y-limitaciones}
 
-Los hallazgos aportan tres elementos sustantivos frente a Peñafiel
-(\citeproc{ref-penafiel2026}{2026}). Primero, reemplazar conteos de red
-por densidades normalizadas e introducir \(ICL_{\text{adj}}\) erradica
-tanto la multicolinealidad severa (\(\text{VIF}_{\max}\) de
-\(2{,}017.6\) a \(12.3\)) como la pérdida de municipios rurales pobres,
-reduciendo el error fuera de muestra sobre el dominio común. Segundo, la
-asociación positiva entre tasa de ocupación (\(\text{er}\)) y NBI
-evidencia una paradoja estructural del empleo rural en Bolivia: en
+Respecto al marco de Peñafiel (\citeproc{ref-penafiel2026}{2026}), los
+resultados obtenidos aportan tres principales contribuciones. Primero,
+reemplazar conteos de red por densidades normalizadas e introducir
+\(ICL_{\text{adj}}\) erradica tanto la multicolinealidad severa
+(\(\text{VIF}_{\max}\) de \(2{,}017.6\) a \(12.3\)) como la pérdida de
+municipios rurales pobres, reduciendo el error fuera de muestra sobre el
+dominio común.
+
+Segundo, la asociación positiva entre tasa de ocupación (\(\text{er}\))
+y NBI evidencia una paradoja estructural del empleo rural en Bolivia: en
 economías campesinas de subsistencia sin seguridad social, toda la
 fuerza laboral doméstica trabaja por necesidad precisamente donde las
 carencias físicas de vivienda y agua son más agudas, advirtiendo que la
-ocupación censal bruta no equivale a empleo digno. Tercero, las
-tipologías PAM orientan políticas diferenciadas: densificación
-habitacional y transporte en \textbf{C1} (hacinamiento 63.6\%);
-ordenamiento periurbano y expansión sanitaria en \textbf{C2}
+ocupación censal bruta no equivale a empleo digno.
+
+Tercero, las tipologías PAM orientan políticas diferenciadas:
+densificación habitacional y transporte en \textbf{C1} (hacinamiento
+63.6\%); ordenamiento periurbano y expansión sanitaria en \textbf{C2}
 (hacinamiento 74.6\%, agua/saneamiento 46.6\%); e inversión prioritaria
 en agua segura (61.5\%), electrificación rural (54.5\%) y mejoramiento
 de vivienda (50.8\%) en \textbf{C3}.
@@ -815,15 +845,44 @@ Earth Engine prescinde de la frecuencia nubosa anual de VIIRS.
 
 \section{Conclusiones}\label{conclusiones}
 
-La fusión reproducible de datos del CPV-2024, luces nocturnas VIIRS
-calibradas, cobertura construida Sentinel-2, índices MODIS e
-infraestructura de OpenStreetMap modela el 79.0\% de la variabilidad
-municipal de la pobreza estructural en Bolivia sin excluir
-jurisdicciones rurales. La formulación \(ICL_{\text{adj}}\), las tres
-tipologías PAM y el modelo \texttt{SEM-B} validado con GMM robusto
-proveen una herramienta abierta y auditable para monitorear brechas
-intercensales, identificar municipios con pobreza superior a la esperada
-por su dotación física y focalizar la inversión pública territorial.
+La integración reproducible de tabulados oficiales del CPV-2024,
+radiancia nocturna VIIRS físicamente calibrada, cobertura urbana
+construida Sentinel-2, índices MODIS e infraestructura vial y de
+servicios de OpenStreetMap permite modelar el 79.0\% de la variabilidad
+municipal de la pobreza estructural por NBI en Bolivia sin excluir
+jurisdicciones rurales. En el plano metodológico, la formulación
+estabilizada \(ICL_{\text{adj}}\) y la normalización intensiva de los
+predictores resuelven simultáneamente el sesgo de selección por censura
+en cero y la multicolinealidad severa presentes en aplicaciones previas,
+mientras que la especificación de error espacial \texttt{SEM-B}
+neutraliza la autocorrelación espacial residual e identifica una fuerte
+transmisión geográfica de factores no observados
+(\(\hat{\lambda} = 0.6599\)).
+
+Desde la perspectiva de la gestión pública y el ordenamiento
+territorial, el estudio demuestra que los indicadores convencionales de
+ocupación censal bruta resultan insuficientes para diagnosticar el
+bienestar en contextos rurales de subsistencia, donde tasas elevadas de
+empleo coexisten con profundas privaciones materiales. En este sentido,
+las tres tipologías obtenidas mediante particionamiento robusto
+alrededor de medoides (PAM) ofrecen una estratificación operativa para
+focalizar la inversión pública según el perfil de cada territorio:
+déficit habitacional y hacinamiento en los núcleos urbano-metropolitanos
+(\textbf{C1}), presión demográfica y expansión sanitaria en las tierras
+bajas en transición (\textbf{C2}), y cierre de brechas básicas en agua
+segura, electrificación rural, vivienda y educación en los municipios
+andinos y de valles (\textbf{C3}).
+
+En conjunto, el flujo abierto y auditable desarrollado en esta
+investigación constituye una herramienta para el monitoreo intercensal
+de brechas socioeconómicas y la detección de municipios cuya pobreza
+supera lo esperado dada su dotación física. Futuras extensiones podrán
+incorporar paneles longitudinales intercensales para capturar dinámicas
+causales de convergencia territorial, así como especificaciones
+espaciales fraccionales o de regresión Beta que acoten de forma nativa
+las predicciones dentro del intervalo unitario.
+
+\newpage
 
 \section*{Referencias}\label{referencias}
 \addcontentsline{toc}{section}{Referencias}
@@ -841,10 +900,22 @@ Research}, \emph{156}, 533-562.
 Anselin, L. (1988). \emph{Spatial Econometrics: Methods and Models}.
 Kluwer Academic Publishers.
 
+\bibitem[\citeproctext]{ref-boeing2017}
+Boeing, G. (2017). {OSMnx}: New methods for acquiring, constructing,
+analyzing, and visualizing complex street networks. \emph{Computers,
+Environment and Urban Systems}, \emph{65}, 126-139.
+\url{https://doi.org/10.1016/j.compenvurbsys.2017.05.004}
+
 \bibitem[\citeproctext]{ref-chapman2000}
 Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T.,
 Shearer, C., \& Wirth, R. (2000). \emph{{CRISP-DM} 1.0: Step-by-step
 data mining guide}. SPSS Inc.
+
+\bibitem[\citeproctext]{ref-chen2011}
+Chen, X., \& Nordhaus, W. D. (2011). Using luminosity data as a proxy
+for economic statistics. \emph{Proceedings of the National Academy of
+Sciences}, \emph{108}(21), 8589-8594.
+\url{https://doi.org/10.1073/pnas.1017031108}
 
 \bibitem[\citeproctext]{ref-chirino2026}
 Chirino Gutiérrez, Á. L. (2026). \emph{Miner{í}a de Datos}. Edici{ó}n
@@ -864,16 +935,16 @@ Bhaduri, B., \& Bright, E. (2009). A global poverty map derived from
 satellite data. \emph{Computers \& Geosciences}, \emph{35}(8),
 1652-1660. \url{https://doi.org/10.1016/j.cageo.2009.01.009}
 
+\bibitem[\citeproctext]{ref-gibson2021}
+Gibson, J., Olivia, S., Boe-Gibson, G., \& Li, C. (2021). Which night
+lights data should we use in economics, and where? \emph{Journal of
+Development Economics}, \emph{149}, 102602.
+\url{https://doi.org/10.1016/j.jdeveco.2020.102602}
+
 \bibitem[\citeproctext]{ref-hengl2025viirs}
 Hengl, T. (2025). \emph{Annual time series of global {VIIRS} nighttime
 lights for 2000--2024 at 500-m spatial resolution}. OpenGeoHub / Zenodo.
 \url{https://doi.org/10.5281/zenodo.17294744}
-
-\bibitem[\citeproctext]{ref-ine2026cpv}
-Instituto Nacional de Estadística. (2026). \emph{Censo de Poblaci{ó}n y
-Vivienda 2024: Tabulados de Pobreza por Necesidades B{á}sicas
-Insatisfechas ({NBI}) y Caracter{í}sticas Econ{ó}micas}. Estado
-Plurinacional de Bolivia. \url{https://cpv2024.ine.gob.bo/}
 
 \bibitem[\citeproctext]{ref-jean2016}
 Jean, N., Burke, M., Xie, M., Davis, W. M., Lobell, D. B., \& Ermon, S.
